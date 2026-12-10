@@ -1,0 +1,4683 @@
+{
+  "_meta": {
+    "game": "Serpent Isle / Silver Seed",
+    "source": "Ultima_7_SI/patch/usecode.zh",
+    "source_sha256": "28e139606d7abd4cb06096a2d6bc59cbb4eda5d0a0dd304b33e6d735b17b7852",
+    "language": "zh-TW",
+    "status": "draft_requires_review",
+    "total_npcs": 124,
+    "total_designs": 124,
+    "unique_designs": 5,
+    "group_designs": 0,
+    "narrator_designs": 0,
+    "pending_cast": 119,
+    "total_candidate_dialogue_keys": 10408,
+    "keys_with_unresolved_occurrences": 1360,
+    "attribution_notes": "靜態擷取結果。SI 的頭像、函式歸屬和呼叫關係是說話者候選，尚未經遊戲驗證。共同聲線尚未分配。"
+  },
+  "designs": {
+    "npc_dupre": {
+      "npc": "Dupre",
+      "npc_number": 1,
+      "si_symbol": "DUPRE",
+      "type": "individual",
+      "npcs": [
+        "Dupre"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。成年男性，低音，共鳴飽滿，說話俐落。",
+      "ref_zh_text": "現在不是閒聊的時候。我們正在進行任務！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 134,
+      "reference_candidates": [
+        {
+          "func_id": "0x0401",
+          "offset_key": "0x326",
+          "segment": 0,
+          "text": "現在不是閒聊的時候。我們正在進行任務！",
+          "attribution": "si_npc_function_candidate"
+        },
+        {
+          "func_id": "0x0445",
+          "offset_key": "0x1151",
+          "segment": 0,
+          "text": "但沒有人知道哥布林村莊在哪裡。這是一個邪惡的謎團…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0448",
+          "offset_key": "0xd0b",
+          "segment": 0,
+          "text": "女士，我對妳所有的刺青很感興趣。也許我們可以走進…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x03f7",
+          "offset_key": "0x7af",
+          "segment": 0,
+          "text": "你是最高指揮部的成員嗎？你是大祭司嗎？我看不是！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_shamino": {
+      "npc": "Shamino",
+      "npc_number": 2,
+      "si_symbol": "SHAMINO",
+      "type": "individual",
+      "npcs": [
+        "Shamino"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。成年男性，中音，清楚沉穩，語速適中。",
+      "ref_zh_text": "僧侶們來了並把我帶到這裡，說我在這裡是非常重要的事。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 131,
+      "reference_candidates": [
+        {
+          "func_id": "0x07fc",
+          "offset_key": "0x186f",
+          "segment": 0,
+          "text": "現在我仔細看他，他看起來似乎配我女兒年紀太大了點。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0402",
+          "offset_key": "0x4f3",
+          "segment": 0,
+          "text": "僧侶們來了並把我帶到這裡，說我在這裡是非常重要的事。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0402",
+          "offset_key": "0x980",
+          "segment": 0,
+          "text": "這些耳環是古代設計的，我被告知它們會非常適合妳。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_iolo": {
+      "npc": "Iolo",
+      "npc_number": 3,
+      "si_symbol": "IOLO",
+      "type": "individual",
+      "npcs": [
+        "Iolo"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。年長男中音，溫暖，略帶沙啞，語速從容。",
+      "ref_zh_text": "你想讓我重唱一首你已經聽過的歌嗎？還是想聽首新歌？",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 105,
+      "reference_candidates": [
+        {
+          "func_id": "0x0403",
+          "offset_key": "0x1017",
+          "segment": 0,
+          "text": "你想讓我重唱一首你已經聽過的歌嗎？還是想聽首新歌？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0403",
+          "offset_key": "0x11d8",
+          "segment": 0,
+          "text": "我想你突然離開對他的打擊比他願意表現出來的還要大。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0403",
+          "offset_key": "0x12f7",
+          "segment": 0,
+          "text": "聖者！你為什麼在我的夢裡？我在找 Gwenno …",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_andrio": {
+      "npc": "Andrio",
+      "npc_number": 4,
+      "si_symbol": "ANDRIO",
+      "type": "pending_cast",
+      "npcs": [
+        "Andrio"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我很高興你能成功地應付他，而沒讓他佔了你的便宜！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 45,
+      "reference_candidates": [
+        {
+          "func_id": "0x0404",
+          "offset_key": "0x14e9",
+          "segment": 0,
+          "text": "我很高興你能成功地應付他，而沒讓他佔了你的便宜！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0404",
+          "offset_key": "0x612",
+          "segment": 0,
+          "text": "你的敵人是凡夫俗子，還是法師？你認為呢？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0404",
+          "offset_key": "0x5d2",
+          "segment": 0,
+          "text": "目前，我們暫且假設我是對的，而你錯了…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_bucia": {
+      "npc": "Bucia",
+      "npc_number": 13,
+      "si_symbol": "BUCIA",
+      "type": "pending_cast",
+      "npcs": [
+        "Bucia"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "從你的描述來看，這種長襪只有一種可能——月絲長襪。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 250,
+      "reference_candidates": [
+        {
+          "func_id": "0x040d",
+          "offset_key": "0x1dbb",
+          "segment": 0,
+          "text": "從你的描述來看，這種長襪只有一種可能——月絲長襪。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x040d",
+          "offset_key": "0x40e",
+          "segment": 0,
+          "text": "我不確定我是否知道什麼有用的事，但你對什麼感興趣？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x040d",
+          "offset_key": "0x4c5",
+          "segment": 0,
+          "text": "所以請不要告訴任何人！你想知道鎮民的事，還是訪客？",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_columna": {
+      "npc": "Columna",
+      "npc_number": 14,
+      "si_symbol": "COLUMNA",
+      "type": "pending_cast",
+      "npcs": [
+        "Columna"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "如果不能實際看到你提到的物品，我什麼也無法告訴你。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 79,
+      "reference_candidates": [
+        {
+          "func_id": "0x040e",
+          "offset_key": "0x46e",
+          "segment": 0,
+          "text": "如果不能實際看到你提到的物品，我什麼也無法告訴你。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x040e",
+          "offset_key": "0x7c0",
+          "segment": 0,
+          "text": "我個人沒見過，但我知道 Gustacio 有。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x040e",
+          "offset_key": "0x915",
+          "segment": 0,
+          "text": "噢，你別擔心。我可不會讓我的需求得不到滿足。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_ducio": {
+      "npc": "Ducio",
+      "npc_number": 15,
+      "si_symbol": "DUCIO",
+      "type": "pending_cast",
+      "npcs": [
+        "Ducio"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "這的確是一把魔法劍。我就姑且相信你說的惡魔這回事…",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 172,
+      "reference_candidates": [
+        {
+          "func_id": "0x040f",
+          "offset_key": "0x18c9",
+          "segment": 0,
+          "text": "這的確是一把魔法劍。我就姑且相信你說的惡魔這回事…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x040f",
+          "offset_key": "0x1961",
+          "segment": 0,
+          "text": "你必須找一位法師來幫助你，如果還有活著的法師的話…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x040f",
+          "offset_key": "0x4e",
+          "segment": 0,
+          "text": "你還活著！你在那場大災難中活下來了！好多人都死了…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_edrin": {
+      "npc": "Edrin",
+      "npc_number": 16,
+      "si_symbol": "EDRIN",
+      "type": "pending_cast",
+      "npcs": [
+        "Edrin"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我是個人！我是個人！我無法告訴你當一隻鳥有多麼悲慘。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 35,
+      "reference_candidates": [
+        {
+          "func_id": "0x0410",
+          "offset_key": "0xb6",
+          "segment": 0,
+          "text": "我是個人！我是個人！我無法告訴你當一隻鳥有多麼悲慘。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0410",
+          "offset_key": "0x841",
+          "segment": 0,
+          "text": "他是那艘…那艘…那艘船叫什麼名字來著的船長？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0410",
+          "offset_key": "0xd75",
+          "segment": 0,
+          "text": "我想知道他再次見到我會有什麼反應。我希望他沒有離家太遠。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_fedabiblio": {
+      "npc": "Fedabiblio",
+      "npc_number": 17,
+      "si_symbol": "FEDABIBLIO",
+      "type": "pending_cast",
+      "npcs": [
+        "Fedabiblio"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "是的，這是浮石——顏色是黑的，質地粗糙，重量很輕。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 107,
+      "reference_candidates": [
+        {
+          "func_id": "0x0411",
+          "offset_key": "0x249d",
+          "segment": 0,
+          "text": "是的，這是浮石——顏色是黑的，質地粗糙，重量很輕。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0411",
+          "offset_key": "0x2799",
+          "segment": 0,
+          "text": "啊，是的。暴風雨過後，我們有時會在海灘上發現這些。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0411",
+          "offset_key": "0x2861",
+          "segment": 0,
+          "text": "如你所見，這個毬果仍有種子。它剛從樹上掉下來不久。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_filbercio": {
+      "npc": "Filbercio",
+      "npc_number": 18,
+      "si_symbol": "FILBERCIO",
+      "type": "pending_cast",
+      "npcs": [
+        "Filbercio"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你竟敢誹謗好女人 Bucia ——我善良摯愛的朋友！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 108,
+      "reference_candidates": [
+        {
+          "func_id": "0x01c7",
+          "offset_key": "0x7da",
+          "segment": 0,
+          "text": "你竟敢誹謗好女人 Bucia ——我善良摯愛的朋友！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x01c7",
+          "offset_key": "0xb74",
+          "segment": 0,
+          "text": "各位同道法師，我相信你們都能看穿這個罪犯的狡辯！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0412",
+          "offset_key": "0x16ba",
+          "segment": 0,
+          "text": "我對你還有最後一個希望，但我必須先跟你分享一個秘密…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_freli": {
+      "npc": "Freli",
+      "npc_number": 19,
+      "si_symbol": "FRELI",
+      "type": "pending_cast",
+      "npcs": [
+        "Freli"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你看過之後，回來找我，我會解讀你所看到的景象。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 57,
+      "reference_candidates": [
+        {
+          "func_id": "0x0411",
+          "offset_key": "0x2f86",
+          "segment": 0,
+          "text": "你看過之後，回來找我，我會解讀你所看到的景象。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0413",
+          "offset_key": "0x98a",
+          "segment": 0,
+          "text": "哎呀， Andrio 甚至在早上九點前都不敢經過他家。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0413",
+          "offset_key": "0xf2",
+          "segment": 0,
+          "text": "我需要你的幫忙！我需要你的幫忙！我有大麻煩了…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_frigidazzi": {
+      "npc": "Frigidazzi",
+      "npc_number": 20,
+      "si_symbol": "FRIGIDAZZI",
+      "type": "individual",
+      "npcs": [
+        "Frigidazzi"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。成年女性，中高音，清晰冷靜，咬字俐落。",
+      "ref_zh_text": "那個噁心的笨蛋！他想向我買巨蛇遺物，但我沒賣給他！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 73,
+      "reference_candidates": [
+        {
+          "func_id": "0x01c7",
+          "offset_key": "0x11a7",
+          "segment": 0,
+          "text": "我要求法師議會懲處這個罪犯。即刻召集法師法定人數！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0414",
+          "offset_key": "0x4a6",
+          "segment": 0,
+          "text": "那個噁心的笨蛋！他想向我買巨蛇遺物，但我沒賣給他！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x00e6",
+          "offset_key": "0x701",
+          "segment": 0,
+          "text": "你是來向我學習法術的，但我能教你的，可是真正的魔力…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_gustacio": {
+      "npc": "Gustacio",
+      "npc_number": 22,
+      "si_symbol": "GUSTACIO",
+      "type": "pending_cast",
+      "npcs": [
+        "Gustacio"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "喔，我多麼羨慕你！但我現在老了，只能安於我的研究。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 60,
+      "reference_candidates": [
+        {
+          "func_id": "0x0416",
+          "offset_key": "0x352",
+          "segment": 0,
+          "text": "喔，我多麼羨慕你！但我現在老了，只能安於我的研究。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0416",
+          "offset_key": "0x571",
+          "segment": 1,
+          "text": "把它放在這裡並啟動它。當機器運轉時，對著劍使用它。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0416",
+          "offset_key": "0x8a",
+          "segment": 0,
+          "text": "我認識你！你就是領主法師舉辦宴會招待的那個冒險者。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_julia": {
+      "npc": "Julia",
+      "npc_number": 23,
+      "si_symbol": "JULIA",
+      "type": "pending_cast",
+      "npcs": [
+        "Julia"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "而懲罰可能小到只是口頭訓斥，也可能大到要了你的命。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 164,
+      "reference_candidates": [
+        {
+          "func_id": "0x0417",
+          "offset_key": "0x18a2",
+          "segment": 0,
+          "text": "而懲罰可能小到只是口頭訓斥，也可能大到要了你的命。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0417",
+          "offset_key": "0x1a0c",
+          "segment": 0,
+          "text": "去了解它們不是我的工作。那是法師議會要執行的事。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0417",
+          "offset_key": "0x1c4f",
+          "segment": 0,
+          "text": "這通常是在選舉新的議會成員，或是新的領主法師時。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_melino": {
+      "npc": "Melino",
+      "npc_number": 24,
+      "si_symbol": "MELINO",
+      "type": "pending_cast",
+      "npcs": [
+        "Melino"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我相信我們沒見過面。很高興能認識一位年輕的新法師。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 114,
+      "reference_candidates": [
+        {
+          "func_id": "0x0418",
+          "offset_key": "0x110",
+          "segment": 0,
+          "text": "我相信我們沒見過面。很高興能認識一位年輕的新法師。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0418",
+          "offset_key": "0x2410",
+          "segment": 0,
+          "text": "你可以去找其他的法術，不需要訴諸於那些受限制的法術。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0418",
+          "offset_key": "0xac3",
+          "segment": 0,
+          "text": "不見了！一眨眼的功夫！沒有給任何人留下隻字片語…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_auto_messenger": {
+      "npc": "Auto Messenger",
+      "npc_number": 25,
+      "si_symbol": "AUTO_MESSENGER",
+      "type": "pending_cast",
+      "npcs": [
+        "Auto Messenger"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "她對待敵人非常可怕，但對待幫助她的人卻很寬容。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 16,
+      "reference_candidates": [
+        {
+          "func_id": "0x0419",
+          "offset_key": "0x27f",
+          "segment": 0,
+          "text": "她對待敵人非常可怕，但對待幫助她的人卻很寬容。",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x0419",
+          "offset_key": "0x2cb",
+          "segment": 0,
+          "text": "正如你現在所知，她對那些不屈服於她意志的人，是最為可怕的。",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x0419",
+          "offset_key": "0x21e",
+          "segment": 0,
+          "text": "我的女主人掌握著許多強大而奇特的魔法，而且是法師議會的成員。",
+          "attribution": "single_caller_guess"
+        }
+      ]
+    },
+    "npc_mortegro": {
+      "npc": "Mortegro",
+      "npc_number": 26,
+      "si_symbol": "MORTEGRO",
+      "type": "pending_cast",
+      "npcs": [
+        "Mortegro"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我失去了聯繫——有一股奇怪的力量與這個靈魂相連！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 105,
+      "reference_candidates": [
+        {
+          "func_id": "0x041a",
+          "offset_key": "0x122c",
+          "segment": 0,
+          "text": "我失去了聯繫——有一股奇怪的力量與這個靈魂相連！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x041a",
+          "offset_key": "0x1d22",
+          "segment": 0,
+          "text": "是的，這島上的痕跡顯示，直到最近這裡都還有東西存在。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x041a",
+          "offset_key": "0x285",
+          "segment": 0,
+          "text": "也許你在這座建築裡找找，就能找到放下吊橋的方法…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_mosh": {
+      "npc": "Mosh",
+      "npc_number": 27,
+      "si_symbol": "MOSH",
+      "type": "pending_cast",
+      "npcs": [
+        "Mosh"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "噢，是我的朋友！你有帶東西給我嗎？沒有，我想也是…",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 48,
+      "reference_candidates": [
+        {
+          "func_id": "0x041b",
+          "offset_key": "0x1d4",
+          "segment": 0,
+          "text": "噢，是我的朋友！你有帶東西給我嗎？沒有，我想也是…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x041b",
+          "offset_key": "0x835",
+          "segment": 0,
+          "text": "很好！那麼隨著時間的推移，也許我們能學著去喜歡你。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x041b",
+          "offset_key": "0x595",
+          "segment": 0,
+          "text": "別對我竊笑！我有足夠的陪伴——我家的客人比你家還多。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_petra": {
+      "npc": "Petra",
+      "npc_number": 28,
+      "si_symbol": "PETRA",
+      "type": "pending_cast",
+      "npcs": [
+        "Petra"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "然而，這種魔法並不是 Torrissio 首創的…",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 146,
+      "reference_candidates": [
+        {
+          "func_id": "0x041c",
+          "offset_key": "0xe1e",
+          "segment": 0,
+          "text": "然而，這種魔法並不是 Torrissio 首創的…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x041e",
+          "offset_key": "0x2269",
+          "segment": 0,
+          "text": "但你可以去問問 Bucia 。她可能會賣這類東西。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x041c",
+          "offset_key": "0x18c5",
+          "segment": 0,
+          "text": "如果你希望，那我就陪你。也許危險能讓我忘記悲傷。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_pothos": {
+      "npc": "Pothos",
+      "npc_number": 29,
+      "si_symbol": "POTHOS",
+      "type": "pending_cast",
+      "npcs": [
+        "Pothos"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "要呼叫那隻生物，去碼頭。在那裡，你會找到一個船鐘。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 234,
+      "reference_candidates": [
+        {
+          "func_id": "0x041d",
+          "offset_key": "0x24ac",
+          "segment": 0,
+          "text": "要呼叫那隻生物，去碼頭。在那裡，你會找到一個船鐘。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x041d",
+          "offset_key": "0x2658",
+          "segment": 0,
+          "text": "唉——就像通常的情況一樣，使用力量並不需要了解它。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x041d",
+          "offset_key": "0x1184",
+          "segment": 0,
+          "text": "她堅信有某種外部力量應該為這些可惡的風暴負責。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_rocco": {
+      "npc": "Rocco",
+      "npc_number": 30,
+      "si_symbol": "ROCCO",
+      "type": "pending_cast",
+      "npcs": [
+        "Rocco"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我們提供的食物並不華麗，但能填飽肚子、溫暖靈魂。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 136,
+      "reference_candidates": [
+        {
+          "func_id": "0x041e",
+          "offset_key": "0x15f3",
+          "segment": 0,
+          "text": "我們提供的食物並不華麗，但能填飽肚子、溫暖靈魂。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0860",
+          "offset_key": "0x954",
+          "segment": 0,
+          "text": "Petra ，快來聽聽這個！這位客人在跟我開玩笑呢！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x041e",
+          "offset_key": "0x105b",
+          "segment": 0,
+          "text": "確實有這樣的一個人來過這裡，大概是兩個月前吧。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_rotoluncia": {
+      "npc": "Rotoluncia",
+      "npc_number": 31,
+      "si_symbol": "ROTOLUNCIA",
+      "type": "pending_cast",
+      "npcs": [
+        "Rotoluncia"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "世界分為兩種人——那些能使用魔法的人，以及普通人。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 38,
+      "reference_candidates": [
+        {
+          "func_id": "0x041f",
+          "offset_key": "0x9a4",
+          "segment": 0,
+          "text": "世界分為兩種人——那些能使用魔法的人，以及普通人。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x032e",
+          "offset_key": "0x148",
+          "segment": 0,
+          "text": "你竟敢干涉我的法術！法師領主，我要求你訓斥這個巫師。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x041f",
+          "offset_key": "0x785",
+          "segment": 0,
+          "text": "或者…也許你向我的感官隱藏了你的能力？這就非常有趣了…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_topo": {
+      "npc": "Topo",
+      "npc_number": 32,
+      "si_symbol": "TOPO",
+      "type": "pending_cast",
+      "npcs": [
+        "Topo"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "天啊，我不知道…這看起來不像我以前見過的任何東西。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 107,
+      "reference_candidates": [
+        {
+          "func_id": "0x0420",
+          "offset_key": "0x1e15",
+          "segment": 0,
+          "text": "天啊，我不知道…這看起來不像我以前見過的任何東西。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0420",
+          "offset_key": "0x23b9",
+          "segment": 0,
+          "text": "如果你在我工作時來找我談，我很樂意賣給你一些東西。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0420",
+          "offset_key": "0x1053",
+          "segment": 0,
+          "text": "而老天知道我夠有耐心了…應付我那個像鼻涕蟲一樣的師傅！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_torrissio": {
+      "npc": "Torrissio",
+      "npc_number": 33,
+      "si_symbol": "TORRISSIO",
+      "type": "pending_cast",
+      "npcs": [
+        "Torrissio"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "畢竟， Columna 比你所能指望的更像個女人。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 122,
+      "reference_candidates": [
+        {
+          "func_id": "0x0421",
+          "offset_key": "0x1b1c",
+          "segment": 0,
+          "text": "畢竟， Columna 比你所能指望的更像個女人。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0421",
+          "offset_key": "0x2354",
+          "segment": 0,
+          "text": "你已經付出了代價，我將滿足你的願望。你儘管開口。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0421",
+          "offset_key": "0x834",
+          "segment": 0,
+          "text": "如果你有那件物品，我肯定能告訴你更多關於它的事。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_boydon": {
+      "npc": "Boydon",
+      "npc_number": 34,
+      "si_symbol": "BOYDON",
+      "type": "pending_cast",
+      "npcs": [
+        "Boydon"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "但你的旅行隊伍裡有這麼多人！我不習慣人群。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 35,
+      "reference_candidates": [
+        {
+          "func_id": "0x0422",
+          "offset_key": "0x11ea",
+          "segment": 0,
+          "text": "但你的旅行隊伍裡有這麼多人！我不習慣人群。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0422",
+          "offset_key": "0x4a",
+          "segment": 0,
+          "text": "主人，我很感激你還活著！我已經對你產生了感情，就像兒子看待父母一樣…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0422",
+          "offset_key": "0xb7",
+          "segment": 0,
+          "text": "你可能會很高興知道有好消息！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_erstam": {
+      "npc": "Erstam",
+      "npc_number": 35,
+      "si_symbol": "ERSTAM",
+      "type": "pending_cast",
+      "npcs": [
+        "Erstam"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "沒錯， Vasel ！你應該回去做你被指定的工作！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 92,
+      "reference_candidates": [
+        {
+          "func_id": "0x0424",
+          "offset_key": "0x909",
+          "segment": 0,
+          "text": "沒錯， Vasel ！你應該回去做你被指定的工作！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0423",
+          "offset_key": "0x25c6",
+          "segment": 0,
+          "text": "是的，我看到你已經找到了進入我儲藏室並回來的路。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0423",
+          "offset_key": "0xbbf",
+          "segment": 0,
+          "text": "是的，當你環顧莊園時，你會看到很多他們散落一地。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_vasel": {
+      "npc": "Vasel",
+      "npc_number": 36,
+      "si_symbol": "VASEL",
+      "type": "pending_cast",
+      "npcs": [
+        "Vasel"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "與你在這裡能找到的東西相比，蛇就顯得令人愉快多了…",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 33,
+      "reference_candidates": [
+        {
+          "func_id": "0x0424",
+          "offset_key": "0x10b6",
+          "segment": 0,
+          "text": "與你在這裡能找到的東西相比，蛇就顯得令人愉快多了…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0423",
+          "offset_key": "0x114c",
+          "segment": 0,
+          "text": "但是主人，你確實知道一些關於傳送的事情！那…呢？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0424",
+          "offset_key": "0x71e",
+          "segment": 0,
+          "text": "再也不會了！再也不會了！我保證！不要打我，主人！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_argus": {
+      "npc": "Argus",
+      "npc_number": 38,
+      "si_symbol": "ARGUS",
+      "type": "pending_cast",
+      "npcs": [
+        "Argus"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "如果你等我們開門營業時再來，我會賣給你一杯飲料！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 126,
+      "reference_candidates": [
+        {
+          "func_id": "0x0426",
+          "offset_key": "0x2a4f",
+          "segment": 0,
+          "text": "如果你等我們開門營業時再來，我會賣給你一杯飲料！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0426",
+          "offset_key": "0xcd7",
+          "segment": 0,
+          "text": "他現在成天擺出一副貴族的派頭，充滿了自以為是的野心。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0820",
+          "offset_key": "0x282",
+          "segment": 0,
+          "text": "我們只希望讓客人滿意！記得跟你的朋友多宣傳沉睡公牛旅店！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_byrin": {
+      "npc": "Byrin",
+      "npc_number": 39,
+      "si_symbol": "BYRIN",
+      "type": "pending_cast",
+      "npcs": [
+        "Byrin"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "有人說這些生物是適應了寒冷的某個失落的人類部落。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 170,
+      "reference_candidates": [
+        {
+          "func_id": "0x0427",
+          "offset_key": "0xfbc",
+          "segment": 0,
+          "text": "有人說這些生物是適應了寒冷的某個失落的人類部落。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04da",
+          "offset_key": "0x115d",
+          "segment": 0,
+          "text": "後來土之蛇失去了力量。火蛇與冰蛇為爭奪霸權而戰。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04da",
+          "offset_key": "0x15a6",
+          "segment": 0,
+          "text": "為了妳，勇敢的女士，我會歌唱夢境，或者歌唱悲劇。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_hawk": {
+      "npc": "Hawk",
+      "npc_number": 40,
+      "si_symbol": "HAWK",
+      "type": "pending_cast",
+      "npcs": [
+        "Hawk"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我有三名要去月影城( Moonshade )的乘客。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 85,
+      "reference_candidates": [
+        {
+          "func_id": "0x0428",
+          "offset_key": "0x57e",
+          "segment": 0,
+          "text": "我有三名要去月影城( Moonshade )的乘客。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0428",
+          "offset_key": "0xedc",
+          "segment": 0,
+          "text": "他們以為可以逼我付錢換取釋放，但我根本沒什麼錢…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0428",
+          "offset_key": "0x805",
+          "segment": 1,
+          "text": "如果他覺得能從中賺錢，他甚至會在你最後一杯酒裡吐口水！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_devra": {
+      "npc": "Devra",
+      "npc_number": 41,
+      "si_symbol": "DEVRA",
+      "type": "pending_cast",
+      "npcs": [
+        "Devra"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "每人費用是 8 個金幣。你需要訂一間今晚的房間嗎？",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 165,
+      "reference_candidates": [
+        {
+          "func_id": "0x0429",
+          "offset_key": "0x214e",
+          "segment": 0,
+          "text": "每人費用是 8 個金幣。你需要訂一間今晚的房間嗎？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0429",
+          "offset_key": "0x64b",
+          "segment": 0,
+          "text": "我一直希望風暴能早點結束，否則我們都要關門大吉了…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0429",
+          "offset_key": "0x219a",
+          "segment": 0,
+          "text": "3 號房現在有空。我想你一定會喜歡的。這是鑰匙。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_flindo": {
+      "npc": "Flindo",
+      "npc_number": 42,
+      "si_symbol": "FLINDO",
+      "type": "pending_cast",
+      "npcs": [
+        "Flindo"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你這個吹牛大王，還說自己能航行穿過地獄之火再回來！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 185,
+      "reference_candidates": [
+        {
+          "func_id": "0x0428",
+          "offset_key": "0xa09",
+          "segment": 0,
+          "text": "你這個吹牛大王，還說自己能航行穿過地獄之火再回來！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x042a",
+          "offset_key": "0x2a24",
+          "segment": 0,
+          "text": "可憐的女人，先是 Theron ，然後是她的丈夫…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x042a",
+          "offset_key": "0x2b34",
+          "segment": 0,
+          "text": "很難想像 Angus 的失蹤竟然和他祖父一模一樣…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_kane": {
+      "npc": "Kane",
+      "npc_number": 43,
+      "si_symbol": "KANE",
+      "type": "pending_cast",
+      "npcs": [
+        "Kane"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "而 Edrin 自己一個人就能舉起兩隻成年的母羊！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 103,
+      "reference_candidates": [
+        {
+          "func_id": "0x042b",
+          "offset_key": "0x108d",
+          "segment": 1,
+          "text": "而 Edrin 自己一個人就能舉起兩隻成年的母羊！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x042b",
+          "offset_key": "0x108d",
+          "segment": 0,
+          "text": "他不是又高又壯嗎？俺敢打賭他的力氣比俺哥哥還大。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x042b",
+          "offset_key": "0x1121",
+          "segment": 0,
+          "text": "俺看得出 Argus 老爺是…或曾經是…一名長槍兵。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_selina": {
+      "npc": "Selina",
+      "npc_number": 44,
+      "si_symbol": "SELINA",
+      "type": "pending_cast",
+      "npcs": [
+        "Selina"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "月光絲襪！喔，我多麼渴望能擁有一雙屬於我自己的！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 110,
+      "reference_candidates": [
+        {
+          "func_id": "0x042c",
+          "offset_key": "0x24aa",
+          "segment": 0,
+          "text": "月光絲襪！喔，我多麼渴望能擁有一雙屬於我自己的！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x042c",
+          "offset_key": "0x2cf6",
+          "segment": 0,
+          "text": "盡情得意吧！就算你在這裡殺了我，你也並未真正擊敗我！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x042c",
+          "offset_key": "0x8cf",
+          "segment": 0,
+          "text": "他人不在這裡，而且看起來也不打算遵守諾言。男人！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_wilfred": {
+      "npc": "Wilfred",
+      "npc_number": 45,
+      "si_symbol": "WILFRED",
+      "type": "pending_cast",
+      "npcs": [
+        "Wilfred"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "不像我那兄弟 Argus，他竟然跑回家來接管客棧。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 89,
+      "reference_candidates": [
+        {
+          "func_id": "0x042d",
+          "offset_key": "0xc29",
+          "segment": 0,
+          "text": "不像我那兄弟 Argus，他竟然跑回家來接管客棧。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x042d",
+          "offset_key": "0x1225",
+          "segment": 0,
+          "text": "一個是深膚色的戰士，非常強壯，但似乎沒什麼頭腦。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x042d",
+          "offset_key": "0x4d7",
+          "segment": 0,
+          "text": "啊，我看出你是蒙利多城( Monitor )的騎士！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_alyssand": {
+      "npc": "Alyssand",
+      "npc_number": 46,
+      "si_symbol": "ALYSSAND",
+      "type": "pending_cast",
+      "npcs": [
+        "Alyssand"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你的思想比我期望的還要進步！但你肯定還有疑問吧…？",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 236,
+      "reference_candidates": [
+        {
+          "func_id": "0x042e",
+          "offset_key": "0x1024",
+          "segment": 0,
+          "text": "你的思想比我期望的還要進步！但你肯定還有疑問吧…？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x042e",
+          "offset_key": "0x19cd",
+          "segment": 0,
+          "text": "你該不會想為了幾句草率的話，就佔一個女孩的便宜吧？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x042e",
+          "offset_key": "0xa08",
+          "segment": 0,
+          "text": "你沒有見過風暴襲來時，東西就在你眼前消失的景象吧？",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_delin": {
+      "npc": "Delin",
+      "npc_number": 47,
+      "si_symbol": "DELIN",
+      "type": "pending_cast",
+      "npcs": [
+        "Delin"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "等一下，等一下…我要花點時間。他的字寫得太糟糕了！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 151,
+      "reference_candidates": [
+        {
+          "func_id": "0x042f",
+          "offset_key": "0x2f9d",
+          "segment": 0,
+          "text": "等一下，等一下…我要花點時間。他的字寫得太糟糕了！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x07fb",
+          "offset_key": "0x418",
+          "segment": 0,
+          "text": "…我放棄繼續提問！謝謝你…Delin…你可以走了。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x07fc",
+          "offset_key": "0x15cb",
+          "segment": 0,
+          "text": "哦…我不習慣像這樣站在群眾面前…人群讓我感到緊張…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_delphynia": {
+      "npc": "Delphynia",
+      "npc_number": 48,
+      "si_symbol": "DELPHYNIA",
+      "type": "pending_cast",
+      "npcs": [
+        "Delphynia"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "能再見到你真是高興，聖者。有什麼我可以為你效勞的嗎？",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 145,
+      "reference_candidates": [
+        {
+          "func_id": "0x0430",
+          "offset_key": "0x222",
+          "segment": 0,
+          "text": "能再見到你真是高興，聖者。有什麼我可以為你效勞的嗎？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x07fc",
+          "offset_key": "0x2765",
+          "segment": 0,
+          "text": "但…你並沒有親眼看到，他真的做出任何邪惡的行為？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0430",
+          "offset_key": "0xc83",
+          "segment": 0,
+          "text": "而友誼會又重新被允許在城裡公開出現！我不知道該怎麼想。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_garth": {
+      "npc": "Garth",
+      "npc_number": 49,
+      "si_symbol": "GARTH",
+      "type": "pending_cast",
+      "npcs": [
+        "Garth"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "但風暴似乎被水吸引。它們也把船隻一艘一艘地帶走了。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 117,
+      "reference_candidates": [
+        {
+          "func_id": "0x0431",
+          "offset_key": "0x1a55",
+          "segment": 1,
+          "text": "但風暴似乎被水吸引。它們也把船隻一艘一艘地帶走了。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0431",
+          "offset_key": "0x1f77",
+          "segment": 0,
+          "text": "她怎麼能忍受 Ruggs 那傢伙？他是如此地醜陋…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0431",
+          "offset_key": "0x27e",
+          "segment": 0,
+          "text": "我是大船長 Garth，但你可以叫我 Garth。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_joth": {
+      "npc": "Joth",
+      "npc_number": 50,
+      "si_symbol": "JOTH",
+      "type": "pending_cast",
+      "npcs": [
+        "Joth"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你傻了嗎？我說過我從未見過這個人。我無法發表意見。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 44,
+      "reference_candidates": [
+        {
+          "func_id": "0x07fc",
+          "offset_key": "0x29b",
+          "segment": 0,
+          "text": "你傻了嗎？我說過我從未見過這個人。我無法發表意見。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0432",
+          "offset_key": "0x3e5",
+          "segment": 0,
+          "text": "從那之後我的生活就不一樣了。我真的很想念大海！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x07fc",
+          "offset_key": "0x1bf",
+          "segment": 0,
+          "text": "很難相信像 Dupre 這樣的好人會跟惡魔不列顛勾結…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_voldin": {
+      "npc": "Voldin",
+      "npc_number": 51,
+      "si_symbol": "VOLDIN",
+      "type": "pending_cast",
+      "npcs": [
+        "Voldin"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我們當然這麼做了，祭司。男人總是比弱女子更有優勢…",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 101,
+      "reference_candidates": [
+        {
+          "func_id": "0x0436",
+          "offset_key": "0x710",
+          "segment": 0,
+          "text": "我們當然這麼做了，祭司。男人總是比弱女子更有優勢…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x06e0",
+          "offset_key": "0xbb",
+          "segment": 0,
+          "text": "小姑娘，我敢肯定你是靠著同伴的幫助才能走到這裡的。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x06e0",
+          "offset_key": "0x12",
+          "segment": 0,
+          "text": "Kylista，拉桿都已設定好，叛徒的命運已成定局…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_jendon": {
+      "npc": "Jendon",
+      "npc_number": 52,
+      "si_symbol": "JENDON",
+      "type": "pending_cast",
+      "npcs": [
+        "Jendon"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "但如果你想知道的話，我可以告訴你關於其他城鎮的事。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 335,
+      "reference_candidates": [
+        {
+          "func_id": "0x0434",
+          "offset_key": "0x1de4",
+          "segment": 0,
+          "text": "但如果你想知道的話，我可以告訴你關於其他城鎮的事。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0434",
+          "offset_key": "0x22ab",
+          "segment": 0,
+          "text": "這在妳身上看起來非常漂亮。妳一定是個喜歡冒險的人…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0434",
+          "offset_key": "0x2933",
+          "segment": 0,
+          "text": "這些是很精緻的物品，不是你在漁村婦女那裡能找到的。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_jorvin": {
+      "npc": "Jorvin",
+      "npc_number": 53,
+      "si_symbol": "JORVIN",
+      "type": "pending_cast",
+      "npcs": [
+        "Jorvin"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "聽起來你描述的是哥布林使用的髮刷。它是用人骨製成的…",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 81,
+      "reference_candidates": [
+        {
+          "func_id": "0x0435",
+          "offset_key": "0x2f79",
+          "segment": 0,
+          "text": "聽起來你描述的是哥布林使用的髮刷。它是用人骨製成的…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0435",
+          "offset_key": "0x3263",
+          "segment": 0,
+          "text": "某個長槍兵( Pikeman )正在找這個東西。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x07fb",
+          "offset_key": "0x11cf",
+          "segment": 0,
+          "text": "在神殿內請保持安靜！除非被問話，否則你不得發言。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_kylista": {
+      "npc": "Kylista",
+      "npc_number": 54,
+      "si_symbol": "KYLISTA",
+      "type": "pending_cast",
+      "npcs": [
+        "Kylista"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "安靜，Voldin。你已經跌到谷底了，就像我一樣。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 91,
+      "reference_candidates": [
+        {
+          "func_id": "0x0436",
+          "offset_key": "0x762",
+          "segment": 0,
+          "text": "安靜，Voldin。你已經跌到谷底了，就像我一樣。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0436",
+          "offset_key": "0x870",
+          "segment": 0,
+          "text": "Voldin 不算——他是個野獸。我需要的是陪伴…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0433",
+          "offset_key": "0x7da",
+          "segment": 0,
+          "text": "閉上你的嘴，Voldin，不然我就把你的眼睛抓出來！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_yelinda": {
+      "npc": "Yelinda",
+      "npc_number": 55,
+      "si_symbol": "YELINDA",
+      "type": "pending_cast",
+      "npcs": [
+        "Yelinda"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我很高興你來了…但善良的吟遊詩人 Iolo 呢？",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 95,
+      "reference_candidates": [
+        {
+          "func_id": "0x0437",
+          "offset_key": "0x69f",
+          "segment": 0,
+          "text": "我很高興你來了…但善良的吟遊詩人 Iolo 呢？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0437",
+          "offset_key": "0x81e",
+          "segment": 0,
+          "text": "在你朋友的清白或有罪被證明之前，聖者，我們不能說話。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x093a",
+          "offset_key": "0xb31",
+          "segment": 0,
+          "text": "再向偉大的神諭請教一次又有何妨呢，Kylista ？",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_leon": {
+      "npc": "Leon",
+      "npc_number": 56,
+      "si_symbol": "LEON",
+      "type": "pending_cast",
+      "npcs": [
+        "Leon"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "很遺憾你錯過了他。他已經前往內陸傳播友誼會的福音了。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 83,
+      "reference_candidates": [
+        {
+          "func_id": "0x0438",
+          "offset_key": "0x19c2",
+          "segment": 0,
+          "text": "很遺憾你錯過了他。他已經前往內陸傳播友誼會的福音了。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0438",
+          "offset_key": "0x153b",
+          "segment": 0,
+          "text": "我聽說他為了自己的利益而挪用艦隊的資金。但誰敢肯定呢？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0438",
+          "offset_key": "0x1c2",
+          "segment": 0,
+          "text": "雖然不列顛王闡述的美德都很好，但普通人幾乎不可能做到。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_kalen": {
+      "npc": "Kalen",
+      "npc_number": 57,
+      "si_symbol": "KALEN",
+      "type": "pending_cast",
+      "npcs": [
+        "Kalen"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "乖乖跑回鎮上吧。我相信夫人會覺得你是個有趣的寵物。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 14,
+      "reference_candidates": [
+        {
+          "func_id": "0x0439",
+          "offset_key": "0x22e",
+          "segment": 0,
+          "text": "乖乖跑回鎮上吧。我相信夫人會覺得你是個有趣的寵物。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0439",
+          "offset_key": "0x17a",
+          "segment": 0,
+          "text": "綠色的傢伙。很好客。你一定要接受他們的晚餐邀請。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0439",
+          "offset_key": "0x1e2",
+          "segment": 0,
+          "text": "我可以保護妳的安全，親愛的。妳應該來我的小屋…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_olon": {
+      "npc": "Olon",
+      "npc_number": 58,
+      "si_symbol": "OLON",
+      "type": "pending_cast",
+      "npcs": [
+        "Olon"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "這不是你常見的愛情故事，不是。這是關於龍的，冰龍。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 106,
+      "reference_candidates": [
+        {
+          "func_id": "0x043a",
+          "offset_key": "0x206b",
+          "segment": 0,
+          "text": "這不是你常見的愛情故事，不是。這是關於龍的，冰龍。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x043a",
+          "offset_key": "0x41c",
+          "segment": 0,
+          "text": "歡迎回來，老朋友。這真是令人渴望痛飲的時光，對吧？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x043a",
+          "offset_key": "0x46e",
+          "segment": 0,
+          "text": "來跟我喝一杯吧，姑娘。我很喜歡有刺青的丫頭作伴！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_ruggs": {
+      "npc": "Ruggs",
+      "npc_number": 59,
+      "si_symbol": "RUGGS",
+      "type": "pending_cast",
+      "npcs": [
+        "Ruggs"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "自從我們被困在這裡後，他是唯一讓我們保持理智的人。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 106,
+      "reference_candidates": [
+        {
+          "func_id": "0x043b",
+          "offset_key": "0x1108",
+          "segment": 0,
+          "text": "自從我們被困在這裡後，他是唯一讓我們保持理智的人。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x043b",
+          "offset_key": "0x255b",
+          "segment": 0,
+          "text": "我擔心我的同伴和我將成為哥布林燉鍋裡的下一道佳餚。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x043b",
+          "offset_key": "0x263d",
+          "segment": 0,
+          "text": "黛爾菲妮亞知道我的愛，雖然她對自己的感覺還不確定。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_scots": {
+      "npc": "Scots",
+      "npc_number": 60,
+      "si_symbol": "SCOTS",
+      "type": "pending_cast",
+      "npcs": [
+        "Scots"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "Jorvin，如果那個人再說一句話，就用你的法杖轟他！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 33,
+      "reference_candidates": [
+        {
+          "func_id": "0x07fb",
+          "offset_key": "0x1c5d",
+          "segment": 0,
+          "text": "Jorvin，如果那個人再說一句話，就用你的法杖轟他！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x07fb",
+          "offset_key": "0x1b95",
+          "segment": 0,
+          "text": "異端！離開這座神殿，永遠別再回到我們美麗的城市，否則死路一條！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x07fb",
+          "offset_key": "0x1bf9",
+          "segment": 0,
+          "text": "而且不列顛王不是惡魔！他是個好人，並經常委託我為他繪製新地圖…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_zulith": {
+      "npc": "Zulith",
+      "npc_number": 61,
+      "si_symbol": "ZULITH",
+      "type": "pending_cast",
+      "npcs": [
+        "Zulith"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "沒見過這個人，我對他沒什麼好說的。他需要刮鬍子了。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 133,
+      "reference_candidates": [
+        {
+          "func_id": "0x07fc",
+          "offset_key": "0xf5a",
+          "segment": 0,
+          "text": "沒見過這個人，我對他沒什麼好說的。他需要刮鬍子了。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x043d",
+          "offset_key": "0x10c5",
+          "segment": 0,
+          "text": "如果知道你要讓自己陷入危險，我會非常心煩意亂的。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x043d",
+          "offset_key": "0x3da",
+          "segment": 0,
+          "text": "再說，你做了什麼虧心事，讓你擔心我可能會跟蹤你？",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_andral": {
+      "npc": "Andral",
+      "npc_number": 62,
+      "si_symbol": "ANDRAL",
+      "type": "pending_cast",
+      "npcs": [
+        "Andral"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "蒙利多城人不是迷信的民族，但我們害怕那些古代遺跡。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 52,
+      "reference_candidates": [
+        {
+          "func_id": "0x043e",
+          "offset_key": "0x11bd",
+          "segment": 0,
+          "text": "蒙利多城人不是迷信的民族，但我們害怕那些古代遺跡。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x043e",
+          "offset_key": "0x15fe",
+          "segment": 0,
+          "text": "Wilfred 是蒙利多城的騎士，但他的家在睡牛旅店。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x043e",
+          "offset_key": "0x980",
+          "segment": 0,
+          "text": "我不確定我是否想談論那次事件。那非常令人不快。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_caladin": {
+      "npc": "Caladin",
+      "npc_number": 63,
+      "si_symbol": "CALADIN",
+      "type": "pending_cast",
+      "npcs": [
+        "Caladin"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "恭喜你通過了騎士考驗！我幾乎把你當作兄弟般迎接你。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 128,
+      "reference_candidates": [
+        {
+          "func_id": "0x043f",
+          "offset_key": "0x29c2",
+          "segment": 0,
+          "text": "恭喜你通過了騎士考驗！我幾乎把你當作兄弟般迎接你。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x043f",
+          "offset_key": "0xa4e",
+          "segment": 0,
+          "text": "死者的骨灰保存在山洞裡，野獸無法在那裡褻瀆骨灰甕。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0445",
+          "offset_key": "0x3e8e",
+          "segment": 0,
+          "text": "不要忘了那個在我們已故長槍兵的葬禮中出現的附魔師！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_cantra": {
+      "npc": "Cantra",
+      "npc_number": 64,
+      "si_symbol": "CANTRA",
+      "type": "pending_cast",
+      "npcs": [
+        "Cantra"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我的父親是一名騎士，而且非常優秀。但他現在已經死了。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 43,
+      "reference_candidates": [
+        {
+          "func_id": "0x0440",
+          "offset_key": "0x63e",
+          "segment": 0,
+          "text": "我的父親是一名騎士，而且非常優秀。但他現在已經死了。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0440",
+          "offset_key": "0xcf8",
+          "segment": 0,
+          "text": "不要回頭看，否則爆炸會吞噬你。一開始要迅速移動。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0440",
+          "offset_key": "0xe09",
+          "segment": 0,
+          "text": "除了用眼睛，也要用手去搜索，因為有些東西是看不見的。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_cellia": {
+      "npc": "Cellia",
+      "npc_number": 65,
+      "si_symbol": "CELLIA",
+      "type": "pending_cast",
+      "npcs": [
+        "Cellia"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "當你成為一名騎士後，我才能為你服務。在那之前，請便吧。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 88,
+      "reference_candidates": [
+        {
+          "func_id": "0x0441",
+          "offset_key": "0x70",
+          "segment": 0,
+          "text": "當你成為一名騎士後，我才能為你服務。在那之前，請便吧。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0441",
+          "offset_key": "0x119",
+          "segment": 0,
+          "text": "當你成為一名騎士後，我才能為你服務。在那之前，請離開吧。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0441",
+          "offset_key": "0x3a1",
+          "segment": 0,
+          "text": "回到騎士考驗，把被殺的狼帶給我。否則你無法獲得騎士頭銜！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_g_simon": {
+      "npc": "G Simon",
+      "npc_number": 66,
+      "si_symbol": "G_SIMON",
+      "type": "pending_cast",
+      "npcs": [
+        "G Simon"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "通道被一扇鐵門封鎖著，但你會在我脖子上找到綁著的鑰匙。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 16,
+      "reference_candidates": [
+        {
+          "func_id": "0x0442",
+          "offset_key": "0x7e5",
+          "segment": 0,
+          "text": "通道被一扇鐵門封鎖著，但你會在我脖子上找到綁著的鑰匙。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0442",
+          "offset_key": "0x83d",
+          "segment": 0,
+          "text": "那麼詛咒你吧！我會把哥布林的秘密帶進我的墳墓…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0442",
+          "offset_key": "0x5a",
+          "segment": 0,
+          "text": "靠近點，好讓我在死前誇耀一下我的事蹟。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_harnna": {
+      "npc": "Harnna",
+      "npc_number": 67,
+      "si_symbol": "HARNNA",
+      "type": "pending_cast",
+      "npcs": [
+        "Harnna"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我強烈懷疑，你感染的來源…就是你被刺上的那個刺青。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 245,
+      "reference_candidates": [
+        {
+          "func_id": "0x0443",
+          "offset_key": "0x1adf",
+          "segment": 0,
+          "text": "我強烈懷疑，你感染的來源…就是你被刺上的那個刺青。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0443",
+          "offset_key": "0x4b65",
+          "segment": 0,
+          "text": "聽起來你描述的是熊的頭骨。熊通常在南部和西部出沒。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0443",
+          "offset_key": "0x515c",
+          "segment": 0,
+          "text": "且慢…我感覺到原始力量正在逼近…我聽到虛空的聲音…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_krayg": {
+      "npc": "Krayg",
+      "npc_number": 68,
+      "si_symbol": "KRAYG",
+      "type": "pending_cast",
+      "npcs": [
+        "Krayg"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "好吧，獵豹的愚蠢領袖現在死了。我想知道誰會取代他？",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 129,
+      "reference_candidates": [
+        {
+          "func_id": "0x0444",
+          "offset_key": "0xbc1",
+          "segment": 0,
+          "text": "好吧，獵豹的愚蠢領袖現在死了。我想知道誰會取代他？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0444",
+          "offset_key": "0xe33",
+          "segment": 0,
+          "text": "Luther 是最糟的！你聽到了！他指責我是叛徒。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0444",
+          "offset_key": "0x1c7",
+          "segment": 0,
+          "text": "我甚至不喝酒。但大家都知道 Luther 喜歡縱酒…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_marsten": {
+      "npc": "Marsten",
+      "npc_number": 69,
+      "si_symbol": "MARSTEN",
+      "type": "pending_cast",
+      "npcs": [
+        "Marsten"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "最後，不是人類就是哥布林——我們不能同時住在這裡。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 130,
+      "reference_candidates": [
+        {
+          "func_id": "0x0445",
+          "offset_key": "0x14cb",
+          "segment": 0,
+          "text": "最後，不是人類就是哥布林——我們不能同時住在這裡。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0445",
+          "offset_key": "0x2638",
+          "segment": 0,
+          "text": "那裡不缺對手，特別是如果你在接近中午或下午去的話。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0445",
+          "offset_key": "0x367d",
+          "segment": 0,
+          "text": "如果你願意擔保你朋友未來的行為，那麼我將讓他自由。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_lucilla": {
+      "npc": "Lucilla",
+      "npc_number": 70,
+      "si_symbol": "LUCILLA",
+      "type": "pending_cast",
+      "npcs": [
+        "Lucilla"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "難道你不知道男人都是人渣嗎？但我們又不能不理他們…",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 168,
+      "reference_candidates": [
+        {
+          "func_id": "0x0446",
+          "offset_key": "0x103b",
+          "segment": 0,
+          "text": "難道你不知道男人都是人渣嗎？但我們又不能不理他們…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0446",
+          "offset_key": "0x1845",
+          "segment": 0,
+          "text": "對你這樣的懦夫來說太危險了？我還以為你有多了不起…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0446",
+          "offset_key": "0x15ae",
+          "segment": 0,
+          "text": "如果不謙虛地說，我是烹飪家禽的大師。或者像他們說的…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_luther": {
+      "npc": "Luther",
+      "npc_number": 71,
+      "si_symbol": "LUTHER",
+      "type": "pending_cast",
+      "npcs": [
+        "Luther"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "他知道女人比較喜歡我而不是他，所以他密謀對付我！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 82,
+      "reference_candidates": [
+        {
+          "func_id": "0x0447",
+          "offset_key": "0x11a3",
+          "segment": 0,
+          "text": "他知道女人比較喜歡我而不是他，所以他密謀對付我！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0447",
+          "offset_key": "0x2c6",
+          "segment": 0,
+          "text": "看看這位新騎士！你帶著刺青看起來確實很迷人。哈！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0936",
+          "offset_key": "0x4d2",
+          "segment": 0,
+          "text": "我簡直不敢相信…你居然在光明正大的對決中…打敗了我…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_lydia": {
+      "npc": "Lydia",
+      "npc_number": 72,
+      "si_symbol": "LYDIA",
+      "type": "pending_cast",
+      "npcs": [
+        "Lydia"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "如果你在我工作時來我的店裡，我很樂意賜予你騎士標記。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 54,
+      "reference_candidates": [
+        {
+          "func_id": "0x0448",
+          "offset_key": "0x12b2",
+          "segment": 0,
+          "text": "如果你在我工作時來我的店裡，我很樂意賜予你騎士標記。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0448",
+          "offset_key": "0x1307",
+          "segment": 0,
+          "text": "是的，我下毒害你，但我不會說是誰指使我這麼做的！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0448",
+          "offset_key": "0x22",
+          "segment": 0,
+          "text": "是的，我下毒害你，但我不會說是誰指示我這麼做的！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_renfry": {
+      "npc": "Renfry",
+      "npc_number": 73,
+      "si_symbol": "RENFRY",
+      "type": "pending_cast",
+      "npcs": [
+        "Renfry"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "不，不，我不和陌生人說話…我只和我的騎士同伴說話。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 45,
+      "reference_candidates": [
+        {
+          "func_id": "0x0449",
+          "offset_key": "0x130",
+          "segment": 0,
+          "text": "不，不，我不和陌生人說話…我只和我的騎士同伴說話。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0449",
+          "offset_key": "0x246",
+          "segment": 0,
+          "text": "火焰( Flame )？喔，是的，我們讓火一直燒著。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0449",
+          "offset_key": "0x979",
+          "segment": 0,
+          "text": "如果你不這麼做，死者的鬼魂會折磨你直到你死的那一天！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_shazzana": {
+      "npc": "Shazzana",
+      "npc_number": 74,
+      "si_symbol": "SHAZZANA",
+      "type": "pending_cast",
+      "npcs": [
+        "Shazzana"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你殺了哥布林國王 Pomdirgun 。太棒了！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 42,
+      "reference_candidates": [
+        {
+          "func_id": "0x044a",
+          "offset_key": "0x32a",
+          "segment": 0,
+          "text": "你殺了哥布林國王 Pomdirgun 。太棒了！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x044a",
+          "offset_key": "0x529",
+          "segment": 0,
+          "text": "這關你什麼事？如果你想和我一起訓練，中午在比武場見。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x044a",
+          "offset_key": "0x850",
+          "segment": 0,
+          "text": "既然你質疑我的技巧，我向你發起比賽的挑戰。你接受嗎？",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_shmed": {
+      "npc": "Shmed",
+      "npc_number": 75,
+      "si_symbol": "SHMED",
+      "type": "pending_cast",
+      "npcs": [
+        "Shmed"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "所有蒙利多城人必須通過考驗才能被授予騎士頭銜。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 25,
+      "reference_candidates": [
+        {
+          "func_id": "0x044b",
+          "offset_key": "0x2d0",
+          "segment": 0,
+          "text": "所有蒙利多城人必須通過考驗才能被授予騎士頭銜。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x044b",
+          "offset_key": "0x7e3",
+          "segment": 0,
+          "text": "我不能改變考驗的規則。因此，我不能允許你進入，陌生人。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x044b",
+          "offset_key": "0x1e4",
+          "segment": 0,
+          "text": "我的名字是 Shmed 。我是蒙利多城的騎士，為你服務…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_simon": {
+      "npc": "Simon",
+      "npc_number": 76,
+      "si_symbol": "SIMON",
+      "type": "pending_cast",
+      "npcs": [
+        "Simon"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "沒錯。我在散步。有時候我想運動一下，享受新鮮空氣。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 49,
+      "reference_candidates": [
+        {
+          "func_id": "0x044c",
+          "offset_key": "0x158f",
+          "segment": 0,
+          "text": "沒錯。我在散步。有時候我想運動一下，享受新鮮空氣。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x044c",
+          "offset_key": "0x171c",
+          "segment": 0,
+          "text": "呃，不，完全沒有。我只是說我當時沒有看到任何哥布林。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x044c",
+          "offset_key": "0xad2",
+          "segment": 0,
+          "text": "如果你在我營業的時候來我的旅店，我可以給你一個房間！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_spektor": {
+      "npc": "Spektor",
+      "npc_number": 77,
+      "si_symbol": "SPEKTOR",
+      "type": "pending_cast",
+      "npcs": [
+        "Spektor"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你沒有 30 Monetari ！你想騙我嗎！呸！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 116,
+      "reference_candidates": [
+        {
+          "func_id": "0x044d",
+          "offset_key": "0x1d37",
+          "segment": 0,
+          "text": "你沒有 30 Monetari ！你想騙我嗎！呸！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0446",
+          "offset_key": "0x19bd",
+          "segment": 0,
+          "text": "現在時機不對。我現在不能見你。改天吧，我的愛人…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x044d",
+          "offset_key": "0x1500",
+          "segment": 0,
+          "text": "一個我永遠不會去的地方！我不信任任何形式的魔法。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_standarr": {
+      "npc": "Standarr",
+      "npc_number": 78,
+      "si_symbol": "STANDARR",
+      "type": "pending_cast",
+      "npcs": [
+        "Standarr"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我是盔甲匠 Standarr 。你找我有什麼事？",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 113,
+      "reference_candidates": [
+        {
+          "func_id": "0x044e",
+          "offset_key": "0x45",
+          "segment": 0,
+          "text": "我是盔甲匠 Standarr 。你找我有什麼事？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x044e",
+          "offset_key": "0x194",
+          "segment": 0,
+          "text": "Simon 是個哥布林間諜！我怎麼也想不到…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x044e",
+          "offset_key": "0x12d",
+          "segment": 0,
+          "text": "感謝你從哥布林手中解放了蒙利多頭盔。你確實贏得了冠軍騎士的頭銜。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_templar": {
+      "npc": "Templar",
+      "npc_number": 79,
+      "si_symbol": "TEMPLAR",
+      "type": "pending_cast",
+      "npcs": [
+        "Templar"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "但我不能和陌生人談論這些事情。你可能是他們的間諜…",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 80,
+      "reference_candidates": [
+        {
+          "func_id": "0x044f",
+          "offset_key": "0x969",
+          "segment": 0,
+          "text": "但我不能和陌生人談論這些事情。你可能是他們的間諜…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x044f",
+          "offset_key": "0x143b",
+          "segment": 0,
+          "text": "在他們得到它之前它是從哪裡來的，沒有人能說清楚。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x044f",
+          "offset_key": "0x144",
+          "segment": 0,
+          "text": "那是一個哥布林梳子！傳說是由他們受害者的骨頭製成的。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_flicken": {
+      "npc": "Flicken",
+      "npc_number": 80,
+      "si_symbol": "FLICKEN",
+      "type": "pending_cast",
+      "npcs": [
+        "Flicken"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "又是一個陌生人！真是太可疑了。最近很少有旅行者經過。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 58,
+      "reference_candidates": [
+        {
+          "func_id": "0x0450",
+          "offset_key": "0xc7",
+          "segment": 0,
+          "text": "又是一個陌生人！真是太可疑了。最近很少有旅行者經過。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x01c3",
+          "offset_key": "0x534",
+          "segment": 0,
+          "text": "你覺得騎士考驗如何？有沒有遭遇什麼驚險的情況？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0450",
+          "offset_key": "0x178b",
+          "segment": 0,
+          "text": "我們每個指揮部都提供人力來守衛那些保護貿易路線的高塔。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_ensorcio": {
+      "npc": "Ensorcio",
+      "npc_number": 81,
+      "si_symbol": "ENSORCIO",
+      "type": "pending_cast",
+      "npcs": [
+        "Ensorcio"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我想巴特林發現了它的秘密…並製造了這些該死的風暴。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 164,
+      "reference_candidates": [
+        {
+          "func_id": "0x0451",
+          "offset_key": "0x1af9",
+          "segment": 0,
+          "text": "我想巴特林發現了它的秘密…並製造了這些該死的風暴。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0451",
+          "offset_key": "0x951",
+          "segment": 0,
+          "text": "儘管他是 Devra 的兒子，但他骨子裡還是條狗！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0451",
+          "offset_key": "0x1d6b",
+          "segment": 0,
+          "text": "他是個非常偉大的人。他的名字是 Vasculio 。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_lord_of_discipline": {
+      "npc": "Lord Of Discipline",
+      "npc_number": 82,
+      "si_symbol": "LORD_OF_DISCIPLINE",
+      "type": "pending_cast",
+      "npcs": [
+        "Lord Of Discipline"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "主人…懲罰…沒有秩序( Order )…",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 4,
+      "reference_candidates": [
+        {
+          "func_id": "0x0452",
+          "offset_key": "0x59",
+          "segment": 0,
+          "text": "主人…懲罰…沒有秩序( Order )…",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x0452",
+          "offset_key": "0x8a",
+          "segment": 0,
+          "text": "壁龕…痛苦…無法成功…",
+          "attribution": "single_caller_guess"
+        }
+      ]
+    },
+    "npc_acid_automaton": {
+      "npc": "Acid Automaton",
+      "npc_number": 83,
+      "si_symbol": "ACID_AUTOMATON",
+      "type": "pending_cast",
+      "npcs": [
+        "Acid Automaton"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "尋找( Seek )…溫順( Meek )…",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 4,
+      "reference_candidates": [
+        {
+          "func_id": "0x0453",
+          "offset_key": "0x78",
+          "segment": 0,
+          "text": "尋找( Seek )…溫順( Meek )…",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x0453",
+          "offset_key": "0xa1",
+          "segment": 0,
+          "text": "在酸液中死吧！…魔導人偶( automaton )…取水！",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x0453",
+          "offset_key": "0xe5",
+          "segment": 0,
+          "text": "圓滑( Sleek )…說話( Speak )…吱吱叫( Squeak )…",
+          "attribution": "single_caller_guess"
+        }
+      ]
+    },
+    "npc_murder1": {
+      "npc": "Murder1",
+      "npc_number": 94,
+      "si_symbol": "MURDER1",
+      "type": "pending_cast",
+      "npcs": [
+        "Murder1"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我擔心有人摧毀了七號( Number 7 )，那是鑰匙的保管者！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 14,
+      "reference_candidates": [
+        {
+          "func_id": "0x045e",
+          "offset_key": "0x199",
+          "segment": 0,
+          "text": "我擔心有人摧毀了七號( Number 7 )，那是鑰匙的保管者！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x045e",
+          "offset_key": "0x56c",
+          "segment": 0,
+          "text": "你沒有證據！二號和六號都可以證明，當七號消失時，我和他們在一起！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x045e",
+          "offset_key": "0x33e",
+          "segment": 0,
+          "text": "我被限制不能對我的同伴採取行動，所以只能由你來查明鑰匙保管者發生了什麼事。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_murder2": {
+      "npc": "Murder2",
+      "npc_number": 95,
+      "si_symbol": "MURDER2",
+      "type": "pending_cast",
+      "npcs": [
+        "Murder2"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "誰知道現在有什麼邪惡被釋放到了這個世界上！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 18,
+      "reference_candidates": [
+        {
+          "func_id": "0x045f",
+          "offset_key": "0x4b4",
+          "segment": 0,
+          "text": "誰知道現在有什麼邪惡被釋放到了這個世界上！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x045f",
+          "offset_key": "0x719",
+          "segment": 0,
+          "text": "你錯了！一號可以告訴你七號消失時我在哪裡！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x045f",
+          "offset_key": "0x300",
+          "segment": 0,
+          "text": "我能告訴你的就是他們有三個人。其中一個非常高大，而且穿著厚重的斗篷。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_murder3": {
+      "npc": "Murder3",
+      "npc_number": 96,
+      "si_symbol": "MURDER3",
+      "type": "pending_cast",
+      "npcs": [
+        "Murder3"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我擔心我們現在可能永遠也找不到噴泉室的鑰匙了。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 14,
+      "reference_candidates": [
+        {
+          "func_id": "0x0460",
+          "offset_key": "0x382",
+          "segment": 0,
+          "text": "我擔心我們現在可能永遠也找不到噴泉室的鑰匙了。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0460",
+          "offset_key": "0x1a1",
+          "segment": 0,
+          "text": "我不配當三號( Number 3 )！保管鑰匙的七號在哪裡？！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0460",
+          "offset_key": "0x501",
+          "segment": 0,
+          "text": "你瘋了！七號消失時，我和五號在一起！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_murder4": {
+      "npc": "Murder4",
+      "npc_number": 97,
+      "si_symbol": "MURDER4",
+      "type": "pending_cast",
+      "npcs": [
+        "Murder4"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你在說什麼？！七號消失的時候，我和二號在一起！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 14,
+      "reference_candidates": [
+        {
+          "func_id": "0x0461",
+          "offset_key": "0x40e",
+          "segment": 0,
+          "text": "你在說什麼？！七號消失的時候，我和二號在一起！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0461",
+          "offset_key": "0x4a",
+          "segment": 0,
+          "text": "七號( Number 7 )拋棄了他的崗位！鑰匙不見了！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0461",
+          "offset_key": "0x4c7",
+          "segment": 0,
+          "text": "你抓到我了！好吧…鑰匙是你的了。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_murder5": {
+      "npc": "Murder5",
+      "npc_number": 98,
+      "si_symbol": "MURDER5",
+      "type": "pending_cast",
+      "npcs": [
+        "Murder5"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我只希望我和同伴們的失職沒有讓這個世界陷入太大的危險。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 18,
+      "reference_candidates": [
+        {
+          "func_id": "0x0462",
+          "offset_key": "0x575",
+          "segment": 0,
+          "text": "我只希望我和同伴們的失職沒有讓這個世界陷入太大的危險。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0462",
+          "offset_key": "0x5cd",
+          "segment": 0,
+          "text": "也許那個法師攔截了七號( Number 7 )並偷走了鑰匙…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0462",
+          "offset_key": "0x7d1",
+          "segment": 0,
+          "text": "謊言！三號可以證明七號消失時我們在一起！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_murder6": {
+      "npc": "Murder6",
+      "npc_number": 99,
+      "si_symbol": "MURDER6",
+      "type": "pending_cast",
+      "npcs": [
+        "Murder6"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "自從我和一號( Number 1 )在一起的那天後，我們就再也沒有人見過七號了。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 12,
+      "reference_candidates": [
+        {
+          "func_id": "0x0463",
+          "offset_key": "0x276",
+          "segment": 0,
+          "text": "自從我和一號( Number 1 )在一起的那天後，我們就再也沒有人見過七號了。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0463",
+          "offset_key": "0x57f",
+          "segment": 0,
+          "text": "你會為這些話後悔的！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0463",
+          "offset_key": "0xc0",
+          "segment": 0,
+          "text": "使用鑰匙來獲取邏輯之水( waters of Logic )吧。你理應獲得這份榮譽。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_eth_automaton": {
+      "npc": "Eth Automaton",
+      "npc_number": 100,
+      "si_symbol": "ETH_AUTOMATON",
+      "type": "pending_cast",
+      "npcs": [
+        "Eth Automaton"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你已學會珍視倫理性勝於金錢…你已值得繼續接受測試！請看！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 23,
+      "reference_candidates": [
+        {
+          "func_id": "0x0464",
+          "offset_key": "0xd29",
+          "segment": 0,
+          "text": "你已學會珍視倫理性勝於金錢…你已值得繼續接受測試！請看！",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x0464",
+          "offset_key": "0xbdd",
+          "segment": 0,
+          "text": "你必須再進行更多的冥想，才能再次進行測試…",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x0464",
+          "offset_key": "0xccb",
+          "segment": 0,
+          "text": "你真正學到了拯救他人的倫理性！你已值得繼續接受測試…請看！",
+          "attribution": "single_caller_guess"
+        }
+      ]
+    },
+    "npc_butler": {
+      "npc": "Butler",
+      "npc_number": 125,
+      "si_symbol": "BUTLER",
+      "type": "pending_cast",
+      "npcs": [
+        "Butler"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "抱歉，我剛才是不是聽到你說你是教父？你真的是秩序教父嗎？",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 9,
+      "reference_candidates": [
+        {
+          "func_id": "0x047d",
+          "offset_key": "0x2f7",
+          "segment": 0,
+          "text": "抱歉，我剛才是不是聽到你說你是教父？你真的是秩序教父嗎？",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x047d",
+          "offset_key": "0x352",
+          "segment": 0,
+          "text": "你終於回來了！自從你上次離開後，這幾百年來我一直妥善保管著它！",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x047d",
+          "offset_key": "0x3b6",
+          "segment": 0,
+          "text": "教父，這是你的巨蛇權杖( Serpent Sceptre )！",
+          "attribution": "single_caller_guess"
+        }
+      ]
+    },
+    "npc_guard_11": {
+      "npc": "Guard 11",
+      "npc_number": 126,
+      "si_symbol": "GUARD_11",
+      "type": "pending_cast",
+      "npcs": [
+        "Guard 11"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "來吧！來見證我力量的崛起。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 4,
+      "reference_candidates": [
+        {
+          "func_id": "0x047e",
+          "offset_key": "0x175",
+          "segment": 0,
+          "text": "來吧！來見證我力量的崛起。",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x047e",
+          "offset_key": "0x1a3",
+          "segment": 0,
+          "text": "來吧，聖者…來受死吧！",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x047e",
+          "offset_key": "0x2a",
+          "segment": 0,
+          "text": "聖者，你注定要失敗！",
+          "attribution": "single_caller_guess"
+        }
+      ]
+    },
+    "npc_brunt": {
+      "npc": "Brunt",
+      "npc_number": 127,
+      "si_symbol": "BRUNT",
+      "type": "pending_cast",
+      "npcs": [
+        "Brunt"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "殘廢就夠了，強大的 Brunt 。但隨你高興…",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 4,
+      "reference_candidates": [
+        {
+          "func_id": "0x013e",
+          "offset_key": "0x418",
+          "segment": 0,
+          "text": "殘廢就夠了，強大的 Brunt 。但隨你高興…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_deadeye": {
+      "npc": "Deadeye",
+      "npc_number": 128,
+      "si_symbol": "DEADEYE",
+      "type": "pending_cast",
+      "npcs": [
+        "Deadeye"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "啊，是的…我幾乎忘了。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 4,
+      "reference_candidates": [
+        {
+          "func_id": "0x013e",
+          "offset_key": "0x5c1",
+          "segment": 0,
+          "text": "啊，是的…我幾乎忘了。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_password": {
+      "npc": "Password",
+      "npc_number": 129,
+      "si_symbol": "PASSWORD",
+      "type": "pending_cast",
+      "npcs": [
+        "Password"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你不該在這裡逗留。你必須立即離開這個地方。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 9,
+      "reference_candidates": [
+        {
+          "func_id": "0x0481",
+          "offset_key": "0x37e",
+          "segment": 0,
+          "text": "你不該在這裡逗留。你必須立即離開這個地方。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0481",
+          "offset_key": "0x34a",
+          "segment": 0,
+          "text": "那不是正確的密碼！禁止你進入！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0481",
+          "offset_key": "0x199",
+          "segment": 0,
+          "text": "那麼你就不能進入這座地下城。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_guard12": {
+      "npc": "Guard12",
+      "npc_number": 130,
+      "si_symbol": "GUARD12",
+      "type": "pending_cast",
+      "npcs": [
+        "Guard12"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "沒有合適的鑰匙，這些門是不會打開的。連我們也沒有鑰匙。這不是一個出口。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 5,
+      "reference_candidates": [
+        {
+          "func_id": "0x0482",
+          "offset_key": "0x209",
+          "segment": 0,
+          "text": "沒有合適的鑰匙，這些門是不會打開的。連我們也沒有鑰匙。這不是一個出口。",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x0482",
+          "offset_key": "0x190",
+          "segment": 0,
+          "text": "如你所見，或你肯定會看到的，這不是一個能維持生命的地方。這裡沒有安全的出路。",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x0482",
+          "offset_key": "0x27",
+          "segment": 0,
+          "text": "站住！盤問你是我們的職責。你侍奉秩序( Order )還是侍奉混沌( Chaos )？",
+          "attribution": "single_caller_guess"
+        }
+      ]
+    },
+    "npc_baiyanda": {
+      "npc": "Baiyanda",
+      "npc_number": 143,
+      "si_symbol": "BAIYANDA",
+      "type": "pending_cast",
+      "npcs": [
+        "Baiyanda"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "冰龍血救了 Neyobi 的命。非常感謝你，聖者。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 39,
+      "reference_candidates": [
+        {
+          "func_id": "0x048f",
+          "offset_key": "0xccc",
+          "segment": 0,
+          "text": "冰龍血救了 Neyobi 的命。非常感謝你，聖者。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x048f",
+          "offset_key": "0xd2f",
+          "segment": 0,
+          "text": "我不知道確切的位置。我們已經好幾年沒有任何消息了。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x048f",
+          "offset_key": "0x36e",
+          "segment": 0,
+          "text": "Baiyanda 很高興 Gwenno 又活過來了！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_bwundiai": {
+      "npc": "Bwundiai",
+      "npc_number": 144,
+      "si_symbol": "BWUNDIAI",
+      "type": "pending_cast",
+      "npcs": [
+        "Bwundiai"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你可以看出這生物說你的語言時顯然有很大的困難。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 9,
+      "reference_candidates": [
+        {
+          "func_id": "0x0490",
+          "offset_key": "0x151",
+          "segment": 1,
+          "text": "你可以看出這生物說你的語言時顯然有很大的困難。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0490",
+          "offset_key": "0x1f5",
+          "segment": 1,
+          "text": "他若有所思地停頓了一下，然後再次對你說話。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0490",
+          "offset_key": "0x1f5",
+          "segment": 0,
+          "text": "我們村莊近。但是，你找 Gwenno …",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_mwaerno": {
+      "npc": "Mwaerno",
+      "npc_number": 145,
+      "si_symbol": "MWAERNO",
+      "type": "pending_cast",
+      "npcs": [
+        "Mwaerno"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你看起來像聖者，」這隻猿怪用結巴的語氣說道。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 5,
+      "reference_candidates": [
+        {
+          "func_id": "0x0491",
+          "offset_key": "0x141",
+          "segment": 0,
+          "text": "你看起來像聖者，」這隻猿怪用結巴的語氣說道。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0491",
+          "offset_key": "0x1c7",
+          "segment": 0,
+          "text": "我們村莊近。去跟 Yenani 說。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0491",
+          "offset_key": "0x19c",
+          "segment": 0,
+          "text": "Mwaerno 。意思是『雨雲』。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_myauri": {
+      "npc": "Myauri",
+      "npc_number": 146,
+      "si_symbol": "MYAURI",
+      "type": "pending_cast",
+      "npcs": [
+        "Myauri"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "所有猿怪都非常高興知道 Gwenno 又活過來了！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 21,
+      "reference_candidates": [
+        {
+          "func_id": "0x0492",
+          "offset_key": "0x9b3",
+          "segment": 0,
+          "text": "所有猿怪都非常高興知道 Gwenno 又活過來了！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0492",
+          "offset_key": "0xb2a",
+          "segment": 0,
+          "text": "我感謝你殺了陷阱獵人。也許現在我們可以和平地生活了！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0492",
+          "offset_key": "0xc34",
+          "segment": 0,
+          "text": "多虧了你，對猿怪的巨大威脅結束了！我們很感激！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_neyobi": {
+      "npc": "Neyobi",
+      "npc_number": 147,
+      "si_symbol": "NEYOBI",
+      "type": "pending_cast",
+      "npcs": [
+        "Neyobi"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "Baiyanda 教我關於植物和各種事物。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 10,
+      "reference_candidates": [
+        {
+          "func_id": "0x0493",
+          "offset_key": "0x3e0",
+          "segment": 0,
+          "text": "Baiyanda 教我關於植物和各種事物。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0493",
+          "offset_key": "0x17b",
+          "segment": 0,
+          "text": "它的意思是『小露珠』，也是我的名字。 Neyobi ！就是我！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0493",
+          "offset_key": "0x31e",
+          "segment": 0,
+          "text": "她是治療師，而且是全世界最聰明的人！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_yenani": {
+      "npc": "Yenani",
+      "npc_number": 148,
+      "si_symbol": "YENANI",
+      "type": "pending_cast",
+      "npcs": [
+        "Yenani"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "記住，猿怪一族欠你的人情。也許有一天我們能報答你。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 27,
+      "reference_candidates": [
+        {
+          "func_id": "0x0494",
+          "offset_key": "0x52b",
+          "segment": 0,
+          "text": "記住，猿怪一族欠你的人情。也許有一天我們能報答你。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0494",
+          "offset_key": "0xbc5",
+          "segment": 0,
+          "text": "現在，如我所承諾的，我要用一個有價值的秘密來獎勵你。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0494",
+          "offset_key": "0x9e0",
+          "segment": 0,
+          "text": "我們是熱愛和平的人民，選擇遠離哥布林和人類的種族生活。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_gwenno": {
+      "npc": "Gwenno",
+      "npc_number": 149,
+      "si_symbol": "GWENNO",
+      "type": "individual",
+      "npcs": [
+        "Gwenno"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。成年女性，中音偏低，沉著柔和，語速適中。",
+      "ref_zh_text": "這裡所有人民的祖先都是反對不列顛王統治的異議分子。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 88,
+      "reference_candidates": [
+        {
+          "func_id": "0x0495",
+          "offset_key": "0x128d",
+          "segment": 0,
+          "text": "這裡所有人民的祖先都是反對不列顛王統治的異議分子。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0495",
+          "offset_key": "0x98a",
+          "segment": 0,
+          "text": "我不覺得你會需要我，聖者。看看你那些優秀的同伴們！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0495",
+          "offset_key": "0x1302",
+          "segment": 0,
+          "text": "在我的旅行中，我在許多地方發現了一個文明的廢墟。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_brendann": {
+      "npc": "Brendann",
+      "npc_number": 150,
+      "si_symbol": "BRENDANN",
+      "type": "pending_cast",
+      "npcs": [
+        "Brendann"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "好吧，如果你是這麼想的…去吧。證明你的價值！去吧！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 122,
+      "reference_candidates": [
+        {
+          "func_id": "0x0496",
+          "offset_key": "0x213b",
+          "segment": 0,
+          "text": "好吧，如果你是這麼想的…去吧。證明你的價值！去吧！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0496",
+          "offset_key": "0x8d0",
+          "segment": 0,
+          "text": "到那時，榮耀將屬於我。女士們也將真正對我阿諛奉承！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0235",
+          "offset_key": "0x382",
+          "segment": 0,
+          "text": "現在不是好時機，我的愛。也許你可以改天早晨再來。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_sethys": {
+      "npc": "Sethys",
+      "npc_number": 152,
+      "si_symbol": "SETHYS",
+      "type": "pending_cast",
+      "npcs": [
+        "Sethys"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我完蛋了——我走出了神殿，現在歲月的重擔壓倒了我…",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 38,
+      "reference_candidates": [
+        {
+          "func_id": "0x0718",
+          "offset_key": "0x0",
+          "segment": 0,
+          "text": "我完蛋了——我走出了神殿，現在歲月的重擔壓倒了我…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0498",
+          "offset_key": "0x1161",
+          "segment": 0,
+          "text": "啊，但你的同伴已經夠多了！我只會是你的麻煩而已…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0498",
+          "offset_key": "0x338",
+          "segment": 0,
+          "text": "看看你要如何使用這力量…去殺死一個手無寸鐵的人！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_gilwoyai": {
+      "npc": "Gilwoyai",
+      "npc_number": 153,
+      "si_symbol": "GILWOYAI",
+      "type": "pending_cast",
+      "npcs": [
+        "Gilwoyai"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "要找冰龍巢穴，往北走。搭乘冰筏越過水道。小心正面入口！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 7,
+      "reference_candidates": [
+        {
+          "func_id": "0x0499",
+          "offset_key": "0x1bf",
+          "segment": 0,
+          "text": "要找冰龍巢穴，往北走。搭乘冰筏越過水道。小心正面入口！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0499",
+          "offset_key": "0x176",
+          "segment": 0,
+          "text": "兇猛的野獸！這頭冰龍是在保護牠的幼崽的母龍。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0499",
+          "offset_key": "0x90",
+          "segment": 0,
+          "text": "我是 Gilwoyai ，意思是『乘風者』。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_kapyundi": {
+      "npc": "Kapyundi",
+      "npc_number": 154,
+      "si_symbol": "KAPYUNDI",
+      "type": "pending_cast",
+      "npcs": [
+        "Kapyundi"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我們有三個人死在冰龍巢穴。我們兩個受傷了。必須羞愧地回到村莊。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 8,
+      "reference_candidates": [
+        {
+          "func_id": "0x049a",
+          "offset_key": "0x19b",
+          "segment": 0,
+          "text": "我們有三個人死在冰龍巢穴。我們兩個受傷了。必須羞愧地回到村莊。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x049a",
+          "offset_key": "0x167",
+          "segment": 0,
+          "text": "正門太危險了！一定有其他入口！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x049a",
+          "offset_key": "0x2ca",
+          "segment": 0,
+          "text": "我不知道神殿在哪裡。Gwani 的死亡之地在冰龍巢穴的西邊。神殿就在那裡的某個地方。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_beryl": {
+      "npc": "Beryl",
+      "npc_number": 155,
+      "si_symbol": "BERYL",
+      "type": "pending_cast",
+      "npcs": [
+        "Beryl"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "然後我們就能找到他力量的秘密，並阻止他妨礙我逃跑。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 50,
+      "reference_candidates": [
+        {
+          "func_id": "0x049b",
+          "offset_key": "0x587",
+          "segment": 0,
+          "text": "然後我們就能找到他力量的秘密，並阻止他妨礙我逃跑。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x049b",
+          "offset_key": "0x7e9",
+          "segment": 0,
+          "text": "然後我們就能找到他力量的秘密，並阻止他妨礙我逃跑！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x049b",
+          "offset_key": "0x83b",
+          "segment": 0,
+          "text": "不要給我虛假的希望，陌生人！我沒看到任何王者救星。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_draygan": {
+      "npc": "Draygan",
+      "npc_number": 156,
+      "si_symbol": "DRAYGAN",
+      "type": "pending_cast",
+      "npcs": [
+        "Draygan"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "別管我如何得知這種力量，只要知道我不會死就夠了。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 27,
+      "reference_candidates": [
+        {
+          "func_id": "0x049c",
+          "offset_key": "0xc87",
+          "segment": 0,
+          "text": "別管我如何得知這種力量，只要知道我不會死就夠了。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x049c",
+          "offset_key": "0xa9c",
+          "segment": 0,
+          "text": "嗯，這一切都過去了，死人是無能為力的。而且我們有財寶…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x049c",
+          "offset_key": "0x429",
+          "segment": 0,
+          "text": "我只獲得了一半的遺產…雖然我已經擁有了力量！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_morghrim": {
+      "npc": "Morghrim",
+      "npc_number": 159,
+      "si_symbol": "MORGHRIM",
+      "type": "pending_cast",
+      "npcs": [
+        "Morghrim"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "直到我的法球，伊勒里昂之心歸還之前，我都無法幫助你…",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 53,
+      "reference_candidates": [
+        {
+          "func_id": "0x049f",
+          "offset_key": "0x1daf",
+          "segment": 0,
+          "text": "直到我的法球，伊勒里昂之心歸還之前，我都無法幫助你…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x049f",
+          "offset_key": "0x1400",
+          "segment": 0,
+          "text": "不幸的是，我的大多數其他魔法力量都出現了問題。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x049f",
+          "offset_key": "0x15f",
+          "segment": 0,
+          "text": "我是 Morghrim，這些森林的主人。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_jail_01": {
+      "npc": "Jail 01",
+      "npc_number": 160,
+      "si_symbol": "JAIL_01",
+      "type": "pending_cast",
+      "npcs": [
+        "Jail 01"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我是這裡的看守人。我的職責是記錄你的名字和罪行。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 20,
+      "reference_candidates": [
+        {
+          "func_id": "0x04a0",
+          "offset_key": "0x2be",
+          "segment": 0,
+          "text": "我是這裡的看守人。我的職責是記錄你的名字和罪行。",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x04a0",
+          "offset_key": "0x9b6",
+          "segment": 0,
+          "text": "記住，如果你能找到出去的路，你就會重獲自由！",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x04a0",
+          "offset_key": "0x3ed",
+          "segment": 0,
+          "text": "看你這種態度，我明白你為什麼會在這裡了。",
+          "attribution": "single_caller_guess"
+        }
+      ]
+    },
+    "npc_jail_02": {
+      "npc": "Jail 02",
+      "npc_number": 161,
+      "si_symbol": "JAIL_02",
+      "type": "pending_cast",
+      "npcs": [
+        "Jail 02"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "這些物品在這裡非常珍貴，重罪犯。你可能會覺得價格有點高…",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 6,
+      "reference_candidates": [
+        {
+          "func_id": "0x04a1",
+          "offset_key": "0x6b",
+          "segment": 0,
+          "text": "這些物品在這裡非常珍貴，重罪犯。你可能會覺得價格有點高…",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x04a1",
+          "offset_key": "0x102",
+          "segment": 0,
+          "text": "這裡隨時歡迎你，重罪犯…只要你有錢的話。",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x04a1",
+          "offset_key": "0xc6",
+          "segment": 0,
+          "text": "你想要什麼，食物還是治療？",
+          "attribution": "single_caller_guess"
+        }
+      ]
+    },
+    "npc_jail_03": {
+      "npc": "Jail 03",
+      "npc_number": 162,
+      "si_symbol": "JAIL_03",
+      "type": "pending_cast",
+      "npcs": [
+        "Jail 03"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你竟然能走到這一步…你想要購買食物或治療藥水嗎？",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 6,
+      "reference_candidates": [
+        {
+          "func_id": "0x04a2",
+          "offset_key": "0xf",
+          "segment": 0,
+          "text": "你竟然能走到這一步…你想要購買食物或治療藥水嗎？",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x04a2",
+          "offset_key": "0x5e",
+          "segment": 0,
+          "text": "這些物品在這裡非常珍貴，重罪犯。你可能會覺得價格有點高…",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x04a2",
+          "offset_key": "0xb9",
+          "segment": 0,
+          "text": "你想要什麼，食物還是治療藥水？",
+          "attribution": "single_caller_guess"
+        }
+      ]
+    },
+    "npc_prison2": {
+      "npc": "Prison2",
+      "npc_number": 165,
+      "si_symbol": "PRISON2",
+      "type": "pending_cast",
+      "npcs": [
+        "Prison2"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "但現在我們又結合在一起，我會一直跟著你，直到你釋放我為止！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 13,
+      "reference_candidates": [
+        {
+          "func_id": "0x04a5",
+          "offset_key": "0x0",
+          "segment": 1,
+          "text": "但現在我們又結合在一起，我會一直跟著你，直到你釋放我為止！",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x0614",
+          "offset_key": "0x610",
+          "segment": 0,
+          "text": "看看我是如何獎賞那些…讓我失望的人的！",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x0614",
+          "offset_key": "0x77c",
+          "segment": 0,
+          "text": "你以為你能將秩序巨蛇鎖在平衡的監獄裡嗎？絕不！秩序的侍從們，進攻！",
+          "attribution": "single_caller_guess"
+        }
+      ]
+    },
+    "npc_stefano": {
+      "npc": "Stefano",
+      "npc_number": 168,
+      "si_symbol": "STEFANO",
+      "type": "pending_cast",
+      "npcs": [
+        "Stefano"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "讓我把這個給你，作為我對你救命之恩的崇高敬意的象徵。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 110,
+      "reference_candidates": [
+        {
+          "func_id": "0x04a8",
+          "offset_key": "0x2f57",
+          "segment": 0,
+          "text": "讓我把這個給你，作為我對你救命之恩的崇高敬意的象徵。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04a8",
+          "offset_key": "0x5c7",
+          "segment": 0,
+          "text": "好吧，事實上，這是真的。這是一個我很想改掉的壞習慣。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04a8",
+          "offset_key": "0x9b",
+          "segment": 0,
+          "text": "事實上，我想我會緊緊跟著你——那對我來說最安全！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_zhelkas": {
+      "npc": "Zhelkas",
+      "npc_number": 170,
+      "si_symbol": "ZHELKAS",
+      "type": "pending_cast",
+      "npcs": [
+        "Zhelkas"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你說你從試煉中回來了，正如夢境中說英雄會做的那樣。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 107,
+      "reference_candidates": [
+        {
+          "func_id": "0x04aa",
+          "offset_key": "0x176",
+          "segment": 0,
+          "text": "你說你從試煉中回來了，正如夢境中說英雄會做的那樣。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04aa",
+          "offset_key": "0x1815",
+          "segment": 0,
+          "text": "想問你是否願意接受試煉。證明你就是我們夢中的英雄。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04aa",
+          "offset_key": "0x2368",
+          "segment": 0,
+          "text": "拒絕給你巨蛇之戒。要求你提交更多你擁有美德的證明。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_clone_iolo": {
+      "npc": "Clone Iolo",
+      "npc_number": 178,
+      "si_symbol": "CLONE_IOLO",
+      "type": "pending_cast",
+      "npcs": [
+        "Clone Iolo"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你要跟我來嗎？我可以幫你逃離這裡，去拯救你所愛的人。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 26,
+      "reference_candidates": [
+        {
+          "func_id": "0x04b2",
+          "offset_key": "0x96e",
+          "segment": 0,
+          "text": "你要跟我來嗎？我可以幫你逃離這裡，去拯救你所愛的人。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04b2",
+          "offset_key": "0xc95",
+          "segment": 0,
+          "text": "你現在願意跟我來了嗎？我確定你終於可以回家了。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04b2",
+          "offset_key": "0x3c9",
+          "segment": 0,
+          "text": "當你聽到守護者說了些什麼，你就會重新考慮的…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_clone_shamino": {
+      "npc": "Clone Shamino",
+      "npc_number": 179,
+      "si_symbol": "CLONE_SHAMINO",
+      "type": "pending_cast",
+      "npcs": [
+        "Clone Shamino"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "當我想按左邊那個按鈕時，這些漂亮的人們求我不要按。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 10,
+      "reference_candidates": [
+        {
+          "func_id": "0x04b3",
+          "offset_key": "0x72e",
+          "segment": 0,
+          "text": "當我想按左邊那個按鈕時，這些漂亮的人們求我不要按。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04b3",
+          "offset_key": "0x84e",
+          "segment": 0,
+          "text": "我發現這些人中某些人是多麼的寂寞——特別是那些女人…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04b3",
+          "offset_key": "0x787",
+          "segment": 0,
+          "text": "是的，懇求。但他們不願意解釋，我確定他們瞞著我什麼事…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_clone_dupre": {
+      "npc": "Clone Dupre",
+      "npc_number": 180,
+      "si_symbol": "CLONE_DUPRE",
+      "type": "pending_cast",
+      "npcs": [
+        "Clone Dupre"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "蠕蟲只能用槌子殺死。每隻蠕蟲都只能被槌擊消滅。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 27,
+      "reference_candidates": [
+        {
+          "func_id": "0x04b4",
+          "offset_key": "0x610",
+          "segment": 0,
+          "text": "蠕蟲只能用槌子殺死。每隻蠕蟲都只能被槌擊消滅。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04b4",
+          "offset_key": "0x2e1",
+          "segment": 0,
+          "text": "這實在很無聊。我要把你留在遊戲裡了，聖者。我要去探索了…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04b4",
+          "offset_key": "0x0",
+          "segment": 0,
+          "text": "沒時間說話了，聖者。還有很多地方要探索呢！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_rabindrinath": {
+      "npc": "Rabindrinath",
+      "npc_number": 181,
+      "si_symbol": "RABINDRINATH",
+      "type": "pending_cast",
+      "npcs": [
+        "Rabindrinath"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "天譴那汝所謂真理的虛假倒影！汝不曾飛翔至被詆毀聖者的拱頂陵墓，攫取太陽韁繩…",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 8,
+      "reference_candidates": [
+        {
+          "func_id": "0x04b5",
+          "offset_key": "0x378",
+          "segment": 0,
+          "text": "天譴那汝所謂真理的虛假倒影！汝不曾飛翔至被詆毀聖者的拱頂陵墓，攫取太陽韁繩…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04b5",
+          "offset_key": "0x1f2",
+          "segment": 0,
+          "text": "汝是否持有愛的玻璃花瓣，以束縛汝之夢境？汝是否能穿越死亡之海，成為力量的締造者？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04b5",
+          "offset_key": "0x271",
+          "segment": 0,
+          "text": "千咒加身於汝所謂愛的腐爛花朵！汝不曾漫步於夢境的雲端之上，收割弱者那凋零的靈魂…",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_siranush": {
+      "npc": "Siranush",
+      "npc_number": 182,
+      "si_symbol": "SIRANUSH",
+      "type": "pending_cast",
+      "npcs": [
+        "Siranush"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "如果你願意承擔我請求的任務，我將以巨蛇項鍊作為回報。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 67,
+      "reference_candidates": [
+        {
+          "func_id": "0x04b6",
+          "offset_key": "0x12ec",
+          "segment": 0,
+          "text": "如果你願意承擔我請求的任務，我將以巨蛇項鍊作為回報。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04b6",
+          "offset_key": "0x1410",
+          "segment": 0,
+          "text": "你是唯一有望拯救這片土地免於分崩離析的人，聖者。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04b6",
+          "offset_key": "0x231f",
+          "segment": 0,
+          "text": "你願意把夢境水晶給我，好讓我們終於能找到平靜嗎？",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_murder7": {
+      "npc": "Murder7",
+      "npc_number": 184,
+      "si_symbol": "MURDER7",
+      "type": "pending_cast",
+      "npcs": [
+        "Murder7"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "喔，卑鄙的背叛！4 號謀殺了我，並拿走了鑰匙！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 4,
+      "reference_candidates": [
+        {
+          "func_id": "0x04b8",
+          "offset_key": "0x8a",
+          "segment": 0,
+          "text": "喔，卑鄙的背叛！4 號謀殺了我，並拿走了鑰匙！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04b8",
+          "offset_key": "0x25",
+          "segment": 0,
+          "text": "發生…什麼事了？我…在哪裡？我是誰？",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04b8",
+          "offset_key": "0xd2",
+          "segment": 0,
+          "text": "絕不能讓他持有那把神聖的鑰匙！！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_guard18": {
+      "npc": "Guard18",
+      "npc_number": 186,
+      "si_symbol": "GUARD18",
+      "type": "pending_cast",
+      "npcs": [
+        "Guard18"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "現在我必須殺了你，以免巨蛇認為我不配。祝福我的劍吧，主人！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 2,
+      "reference_candidates": [
+        {
+          "func_id": "0x04ba",
+          "offset_key": "0x9d",
+          "segment": 0,
+          "text": "現在我必須殺了你，以免巨蛇認為我不配。祝福我的劍吧，主人！",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x04ba",
+          "offset_key": "0x1b",
+          "segment": 0,
+          "text": "這些門已經被秩序巨蛇封印，任何人不得進入。既然你已來到這裡，就證明了你是我的敵人。",
+          "attribution": "single_caller_guess"
+        }
+      ]
+    },
+    "npc_guard20": {
+      "npc": "Guard20",
+      "npc_number": 188,
+      "si_symbol": "GUARD20",
+      "type": "pending_cast",
+      "npcs": [
+        "Guard20"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你無權進入這裡。這裡很危險。門後的力量不是凡人所能理解的。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 1,
+      "reference_candidates": [
+        {
+          "func_id": "0x04bc",
+          "offset_key": "0x18",
+          "segment": 0,
+          "text": "你無權進入這裡。這裡很危險。門後的力量不是凡人所能理解的。",
+          "attribution": "single_caller_guess"
+        }
+      ]
+    },
+    "npc_guard17": {
+      "npc": "Guard17",
+      "npc_number": 190,
+      "si_symbol": "GUARD17",
+      "type": "pending_cast",
+      "npcs": [
+        "Guard17"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "啊哈！那就去死吧，混沌的子嗣( Spawn of Chaos )！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 5,
+      "reference_candidates": [
+        {
+          "func_id": "0x04be",
+          "offset_key": "0x142",
+          "segment": 0,
+          "text": "啊哈！那就去死吧，混沌的子嗣( Spawn of Chaos )！",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x04be",
+          "offset_key": "0x197",
+          "segment": 0,
+          "text": "你說謊！現在我絕對要殺了你。",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x04be",
+          "offset_key": "0x1e9",
+          "segment": 0,
+          "text": "那就去死吧，混沌的子嗣！",
+          "attribution": "single_caller_guess"
+        }
+      ]
+    },
+    "npc_metal_man": {
+      "npc": "Metal Man",
+      "npc_number": 202,
+      "si_symbol": "METAL_MAN",
+      "type": "pending_cast",
+      "npcs": [
+        "Metal Man"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "啊，所以你是真正的秩序侍從。我將允許你進入大聖殿。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 27,
+      "reference_candidates": [
+        {
+          "func_id": "0x04ca",
+          "offset_key": "0x8a8",
+          "segment": 0,
+          "text": "啊，所以你是真正的秩序侍從。我將允許你進入大聖殿。",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x04ca",
+          "offset_key": "0x1bf",
+          "segment": 0,
+          "text": "也許吧，但在我允許你進入大聖殿之前，我必須測試你的知識。",
+          "attribution": "single_caller_guess"
+        },
+        {
+          "func_id": "0x04ca",
+          "offset_key": "0xb7d",
+          "segment": 0,
+          "text": "事實上，我相信他們是冒牌貨，雖然他們通過了我對他們的測試。",
+          "attribution": "single_caller_guess"
+        }
+      ]
+    },
+    "npc_karnax": {
+      "npc": "Karnax",
+      "npc_number": 207,
+      "si_symbol": "KARNAX",
+      "type": "pending_cast",
+      "npcs": [
+        "Karnax"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "操縱時間和空間需要比一名僧侶所能引導的更多力量。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 114,
+      "reference_candidates": [
+        {
+          "func_id": "0x04cf",
+          "offset_key": "0x160a",
+          "segment": 0,
+          "text": "操縱時間和空間需要比一名僧侶所能引導的更多力量。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04cf",
+          "offset_key": "0x2a11",
+          "segment": 0,
+          "text": "某種東西嚴重影響了她，因為我不相信她會無故如此不安。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04cf",
+          "offset_key": "0x1046",
+          "segment": 0,
+          "text": "我很抱歉。你必須自己去尋找它。恐怕我幫不上忙。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_miggim": {
+      "npc": "Miggim",
+      "npc_number": 209,
+      "si_symbol": "MIGGIM",
+      "type": "pending_cast",
+      "npcs": [
+        "Miggim"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "她預言了將你帶到我們土地上的風暴，並看見了世界末日。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 49,
+      "reference_candidates": [
+        {
+          "func_id": "0x04d1",
+          "offset_key": "0x829",
+          "segment": 0,
+          "text": "她預言了將你帶到我們土地上的風暴，並看見了世界末日。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04d1",
+          "offset_key": "0xa4e",
+          "segment": 0,
+          "text": "我不知道…不過我大膽猜測，它指的是善與惡的力量。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04d1",
+          "offset_key": "0x12e",
+          "segment": 0,
+          "text": "我是 Miggim，這裡是僧侶島的圖書管理員。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_thoxa": {
+      "npc": "Thoxa",
+      "npc_number": 211,
+      "si_symbol": "THOXA",
+      "type": "pending_cast",
+      "npcs": [
+        "Thoxa"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我現在必須走了，免得那些反對我的人發現我來過這裡。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 85,
+      "reference_candidates": [
+        {
+          "func_id": "0x0363",
+          "offset_key": "0x101c",
+          "segment": 0,
+          "text": "我現在必須走了，免得那些反對我的人發現我來過這裡。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x0363",
+          "offset_key": "0x66f",
+          "segment": 0,
+          "text": "你必須找到他們，英雄！然後永遠別讓他們離開你身邊…",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04d3",
+          "offset_key": "0x24d",
+          "segment": 0,
+          "text": "我將作為力量的引導渠道，讓你的隊伍恢復應有的陣容。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_braccus": {
+      "npc": "Braccus",
+      "npc_number": 212,
+      "si_symbol": "BRACCUS",
+      "type": "pending_cast",
+      "npcs": [
+        "Braccus"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "是她掌握了虛空能量，直到最後她已不再屬於這個世界。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 42,
+      "reference_candidates": [
+        {
+          "func_id": "0x04d4",
+          "offset_key": "0x5c8",
+          "segment": 0,
+          "text": "是她掌握了虛空能量，直到最後她已不再屬於這個世界。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04d4",
+          "offset_key": "0xb94",
+          "segment": 0,
+          "text": "只有在鹽潮合適的時候，才能在沼澤地裡找到曼陀羅根。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04d4",
+          "offset_key": "0x780",
+          "segment": 0,
+          "text": "玉米高大翠綠，是草中之王，烤熟後的果實甜美無比。",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_draxta": {
+      "npc": "Draxta",
+      "npc_number": 213,
+      "si_symbol": "DRAXTA",
+      "type": "pending_cast",
+      "npcs": [
+        "Draxta"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "你的朋友 Gwenno 看起來不太對勁，偉大的人。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 41,
+      "reference_candidates": [
+        {
+          "func_id": "0x04d5",
+          "offset_key": "0x12be",
+          "segment": 0,
+          "text": "你的朋友 Gwenno 看起來不太對勁，偉大的人。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04d5",
+          "offset_key": "0xeda",
+          "segment": 0,
+          "text": "隨你的便。但請記住，這些幻象可能會對你有所幫助。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04d5",
+          "offset_key": "0x7f2",
+          "segment": 0,
+          "text": "我不會尋求與你交朋友，因為我不想引發世界末日！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_xenka": {
+      "npc": "Xenka",
+      "npc_number": 215,
+      "si_symbol": "XENKA",
+      "type": "pending_cast",
+      "npcs": [
+        "Xenka"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "還不如試圖站在一塊落下的巨石下，命令它停下來。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 54,
+      "reference_candidates": [
+        {
+          "func_id": "0x04d7",
+          "offset_key": "0x7a0",
+          "segment": 0,
+          "text": "還不如試圖站在一塊落下的巨石下，命令它停下來。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04d7",
+          "offset_key": "0xdc1",
+          "segment": 0,
+          "text": "難怪他們無法忍受在一個誠實的人的統治下生活？！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04d7",
+          "offset_key": "0x20c",
+          "segment": 0,
+          "text": "沒有時間了！前往晨曦島( Sunrise Isle )！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_d_ensorcio": {
+      "npc": "D Ensorcio",
+      "npc_number": 219,
+      "si_symbol": "D_ENSORCIO",
+      "type": "pending_cast",
+      "npcs": [
+        "D Ensorcio"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "我是法師領主( MageLord )，而這個人是邪惡的。",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 4,
+      "reference_candidates": [
+        {
+          "func_id": "0x04db",
+          "offset_key": "0x11c",
+          "segment": 1,
+          "text": "我是法師領主( MageLord )，而這個人是邪惡的。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04db",
+          "offset_key": "0x18d",
+          "segment": 1,
+          "text": "他所做的一切惡行，被折磨也是罪有應得。",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x04db",
+          "offset_key": "0x11c",
+          "segment": 0,
+          "text": "不要插手你不懂的事，英雄！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    },
+    "npc_avatar": {
+      "npc": "Avatar",
+      "npc_number": 356,
+      "si_symbol": "AVATAR",
+      "type": "pending_cast",
+      "npcs": [
+        "Avatar"
+      ],
+      "voice_desc_zh": "使用自然的台灣標準國語，咬字清楚。",
+      "ref_zh_text": "聖者！這瓶酒和你在蒙利多城的客棧喝的那瓶一模一樣！",
+      "voice_desc_en": "",
+      "ref_en_text": "",
+      "status": "draft_requires_review",
+      "dialogue_keys": 90,
+      "reference_candidates": [
+        {
+          "func_id": "0x06ad",
+          "offset_key": "0xc",
+          "segment": 0,
+          "text": "聖者！這瓶酒和你在蒙利多城的客棧喝的那瓶一模一樣！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x06ad",
+          "offset_key": "0xea",
+          "segment": 0,
+          "text": "也許如果我們能找到這瓶酒的主人，我們就能找到叛徒！",
+          "attribution": "si_face_or_npc_function"
+        },
+        {
+          "func_id": "0x07fa",
+          "offset_key": "0xde",
+          "segment": 0,
+          "text": "來吧，讓我們為友誼乾杯，並希望這趟旅程能早日結束！",
+          "attribution": "si_face_or_npc_function"
+        }
+      ]
+    }
+  }
+}
