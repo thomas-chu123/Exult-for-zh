@@ -1,4 +1,4 @@
-"""Install generated companion WAVs into the matching Serpent Isle patch."""
+"""Install generated NPC WAVs into the matching Serpent Isle patch."""
 
 import argparse
 import hashlib
@@ -8,7 +8,7 @@ import re
 import shutil
 import tempfile
 
-from generate_companion_voices import NPCS, valid_wav
+from generate_companion_voices import valid_wav
 from pack_voice import read_idx
 
 
@@ -31,8 +31,7 @@ def main():
         parser.error(f"{patch / 'usecode.zh'} differs from the script used to generate these clips")
 
     filenames = [job["filename"] for job in manifest["jobs"]]
-    npc_ids = "|".join(map(str, NPCS.values()))
-    pattern = rf"[0-9a-f]{{4,}}_(?:[0-9a-f]+_)+[0-9]+_npc(?:{npc_ids})\.wav"
+    pattern = r"[0-9a-f]{4,}_(?:[0-9a-f]+_)+[0-9]+_npc[1-9][0-9]*\.wav"
     if len(filenames) != len(set(filenames)) or any(not re.fullmatch(pattern, name) for name in filenames):
         parser.error("the manifest contains duplicate or invalid WAV filenames")
 

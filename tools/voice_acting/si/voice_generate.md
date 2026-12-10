@@ -106,3 +106,54 @@ python tools/voice_acting/si/deploy_companion_voices.py \
 ```
 
 預設遊戲目錄是 `~/games/U7-dual/Ultima_7_SI`，可用 `--game-dir` 指定其他安裝位置。部署後以繁中語音進入 SI，觸發對話並核對 `voice_acting_log.csv`。
+
+## 選擇 MLX 或原生 CUDA
+
+兩支生成腳本都接受 `--backend mlx` 和 `--backend cuda`。兩者沿用相同的參考 WAV、逐字稿、簡體朗讀稿和 Exult 檔名。
+
+| 後端 | 執行環境 | 預設模型 |
+|---|---|---|
+| `mlx`（預設） | Apple Silicon，安裝 `mlx-audio soundfile zhconv` | `mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit` |
+| `cuda` | NVIDIA GPU 與 CUDA 版 PyTorch，另安裝 `qwen-tts soundfile zhconv` | `Qwen/Qwen3-TTS-12Hz-1.7B-Base`，BF16、SDPA、預設 `cuda:0` |
+
+CUDA 會為每份參考音建立一次聲線提示，再逐句複用。兩個後端都可以用 `--model` 指定相容的本機 Base 模型路徑。CUDA 可用 `--device cuda:1` 改選 GPU。首次需要模型權重；快取齊全後可用 `HF_HUB_OFFLINE=1`。兩個後端的預設輸出目錄各自獨立，方便試聽比較與續跑。
+
+```bash
+si_usecode="$HOME/games/U7-dual/Ultima_7_SI/patch/usecode.zh"
+python tools/voice_acting/si/generate_companion_voices.py \
+  --usecode "$si_usecode" --backend cuda --limit 1
+```
+
+## 為 SI 所有可辨識的 NPC 生成固定台詞
+
+[全 NPC 腳本](generate_all_npc_voices.py) 讀取 SI 的 NPC 與頭像編號，擷取各 NPC 的主對話及可由頭像辨識的共用函式台詞。預覽會列出 NPC slug、段數、檔名和原文，並統計未能歸屬、動態變數或其他被排除的台詞。書本函式、無法確定說話者的台詞和含動態變數的台詞需另外處理。
+
+```bash
+si_usecode="$HOME/games/U7-dual/Ultima_7_SI/patch/usecode.zh"
+python tools/voice_acting/si/generate_all_npc_voices.py \
+  --usecode "$si_usecode" --dry-run
+```
+
+預設按 NPC slug 尋找同名參考音，例如 `iolo` 讀 `iolo_ref.wav` 及 `transcripts.json` 的 `iolo.ref_text`。要共用聲線，可用 `--casting` 指定 JSON 物件，例如 `{"marsten": "dupre"}`。以預覽列出的 slug 為準。要快速試作，也可明確加 `--fallback-ref dupre`，讓沒有指定聲線的 NPC 暫用 Dupre 的參考；工程驗收後再按類型分配聲線。
+
+```bash
+python tools/voice_acting/si/generate_all_npc_voices.py \
+  --usecode "$si_usecode" --backend mlx --fallback-ref dupre --limit 1
+
+python tools/voice_acting/si/generate_all_npc_voices.py \
+  --usecode "$si_usecode" --backend cuda --casting voice/si/casting.json --limit 1
+```
+
+有獨立或共用聲線設定的正式批次，移除 `--limit 1` 後即可續跑。先完成全部聲線分配再開始長批次，因為改動聲線配置需要新的輸出目錄。全 NPC 的預設輸出是 `voice/si/all_npcs`（MLX）或 `voice/si/all_npcs_cuda`（CUDA）。同一支部署腳本可以安裝兩種輸出，例如 `python tools/voice_acting/si/deploy_companion_voices.py --source voice/si/all_npcs --dry-run`。
+
+### 每位 NPC 生成一個參考音候選
+
+[候選音腳本](generate_npc_voice_candidates.py) 用 MLX 的 VoiceDesign 1.7B 8-bit，為每位有可辨識固定對白的 NPC 選一段 SI 試讀稿。腳本使用簡體朗讀稿和台灣國語聲線指示。角色設計草稿提供預設描述，尚未定型的角色使用通用聲線指示供試聽。
+
+```bash
+si_usecode="$HOME/games/U7-dual/Ultima_7_SI/patch/usecode.zh"
+HF_HUB_OFFLINE=1 python tools/voice_acting/si/generate_npc_voice_candidates.py \
+  --usecode "$si_usecode"
+```
+
+輸出在 `voice/si/reference_candidates/`，每位角色一個 `<npc>_ref.wav`。 `transcripts.json` 保存參考音逐字稿、原文及生成設定。用同一條命令可繼續未完成的候選。試聽通過的候選音和逐字稿可交給全 NPC 的 Base 生成腳本，原有的 `voice/si/refs/` 可以繼續單獨使用。

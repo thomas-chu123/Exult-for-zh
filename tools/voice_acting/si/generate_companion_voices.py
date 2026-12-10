@@ -1,6 +1,7 @@
 """Render fixed dialogue in the three SI NPCs' main conversation functions."""
 
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -13,61 +14,116 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import disassemble_usecode as usecode
 
 NPCS = {"dupre": 1, "iolo": 3, "gwenno": 149}
-MODEL = "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit"
+MODELS = {
+    "mlx": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+    "cuda": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+}
+SI_HEADERS = Path(__file__).resolve().parents[3] / "content/sifixes/src/header/si"
 LANGUAGE = "chinese"
 
 
-def dialogue_jobs(data):
-    # Suppress Black Gate's name lookup and manual speaker overrides.
-    usecode.get_npc_name = lambda number: str(number) if 0x400 < number < 0x500 else ""
+def si_speakers():
+    """Read SI's NPC identifiers and map same-name low face slots to NPCs."""
+    npc_source = (SI_HEADERS / "si_npcs.uc").read_text(encoding="utf-8")
+    face_source = (SI_HEADERS / "si_faces.uc").read_text(encoding="utf-8")
+    npcs = {}
+    symbols = {}
+    for name, value in re.findall(r"^\s*([A-Z][A-Z0-9_]*)\s*=\s*-(\d+)\b", npc_source, re.M):
+        number = int(value)
+        if name not in {"PARTY", "AVATAR"}:
+            npcs.setdefault(number, name.lower())
+            symbols[name] = number
+    # SI uses the NPC number as the face number for ordinary low slots.
+    faces = {
+        int(value): symbols[name]
+        for name, value in re.findall(r"^\s*FACE_([A-Z0-9_]+)\s*=\s*(\d+)\b", face_source, re.M)
+        if name in symbols and int(value) == symbols[name] and int(value) < 256
+    }
+    return npcs, faces
+
+
+def si_dialogue_function(function):
+    instructions = []
+    for address, raw, opcode, args, comment in function["instructions"]:
+        if opcode in ("calli", "callis") and args:
+            intrinsic = args[0]
+            if intrinsic in (0x6A, 0xCD):  # SI book mode
+                return None
+            if intrinsic in (3, 5, 6):
+                opcode, args = "calli", (3, *args[1:])
+            elif intrinsic in (4, 7, 8):
+                opcode, args = "calli", (4, *args[1:])
+        instructions.append((address, raw, opcode, args, comment))
+    return {**function, "instructions": instructions}
+
+
+def dialogue_jobs(data, all_npcs=False):
+    if all_npcs:
+        npcs, faces = si_speakers()
+        # NPC IDs >= 256 can appear in face calls, but their derived
+        # function IDs are not reliable evidence of function ownership.
+        usecode.get_npc_name = lambda value: npcs.get(value - 0x400, "") if 0x400 < value < 0x500 else ""
+    else:
+        npcs = {number: name for name, number in NPCS.items()}
+        faces = {number: number for number in npcs}
+        usecode.get_npc_name = lambda value: str(value) if 0x400 < value < 0x500 else ""
+
     usecode.SPEAKER_OVERRIDES = {}
+    usecode.detect_book_mode = lambda _: False  # SI book calls are filtered above.
     jobs = {}
+    conflicting = set()
+    skipped = Counter()
     found = set()
     offset = usecode.skip_symbol_table(data, 0)
-    npcs_by_function = {0x400 + number: name for name, number in NPCS.items()}
+    npc_functions = {0x400 + number: number for number in npcs if number < 256}
     while offset < len(data):
         function_id, body, extended, end = usecode.parse_function(data, offset)
         if not offset < end <= len(data):
             raise ValueError(f"Invalid function at byte {offset}")
         offset = end
-        if function_id not in npcs_by_function:
+        if not all_npcs and function_id not in npc_functions:
             continue
         found.add(function_id)
-        npc = npcs_by_function[function_id]
-        number = NPCS[npc]
-        function = usecode.disassemble_function(function_id, body, extended)
-        instructions = []
-        for address, raw, opcode, args, comment in function["instructions"]:
-            if opcode in ("calli", "callis") and args:
-                intrinsic = args[0]
-                if intrinsic in (0x6A, 0xCD):  # SI book mode
-                    break
-                if intrinsic in (3, 5, 6):
-                    opcode, args = "calli", (3, *args[1:])
-                elif intrinsic in (4, 7, 8):
-                    opcode, args = "calli", (4, *args[1:])
-            instructions.append((address, raw, opcode, args, comment))
-        else:
-            # This extractor treats book mode as function-wide. Exclude any
-            # function with SI book mode before handing it dialogue.
-            usecode.detect_book_mode = lambda _: False
-            for row in usecode.extract_say_lines({**function, "instructions": instructions}):
-                if row["has_var"] or row["speaker_func_id"] not in (number, function_id):
-                    continue
-                offset_key = usecode._norm_offset_key(row["offset_key"])
-                if not re.fullmatch(r"[0-9a-f]+(?:_[0-9a-f]+)*", offset_key):
-                    continue
+        function = si_dialogue_function(usecode.disassemble_function(function_id, body, extended))
+        if function is None:
+            continue
+        for row in usecode.extract_say_lines(function):
+            if row["has_var"]:
+                skipped["dynamic_rows"] += 1
+                continue
+            speaker = row["speaker_func_id"]
+            if speaker == function_id:
+                number = npc_functions.get(function_id)
+            else:
+                number = faces.get(speaker, speaker - 0x400 if speaker > 0x400 else None)
+            if number not in npcs or (not all_npcs and number != npc_functions[function_id]):
+                skipped["unresolved_speaker_rows"] += 1
+                continue
+            offset_key = usecode._norm_offset_key(row["offset_key"])
+            if not re.fullmatch(r"[0-9a-f]+(?:_[0-9a-f]+)*", offset_key):
+                skipped["invalid_offset_rows"] += 1
+                continue
+            try:
                 text = row["text"].encode("latin-1").decode("utf-8").strip().strip("「」")
-                if not text or re.search(r"[<>~*]", text):
-                    continue
-                filename = f"{function_id:04x}_{offset_key}_{row['segment']}_npc{number}.wav"
-                job = {"npc": npc, "text": text, "filename": filename}
-                if filename in jobs and jobs[filename] != job:
+            except UnicodeError:
+                skipped["invalid_text_rows"] += 1
+                continue
+            if not text or re.search(r"[<>~*]", text):
+                skipped["invalid_text_rows"] += 1
+                continue
+            filename = f"{function_id:04x}_{offset_key}_{row['segment']}_npc{number}.wav"
+            job = {"npc": npcs[number], "text": text, "filename": filename}
+            if filename in jobs and jobs[filename] != job:
+                if not all_npcs:
                     raise ValueError(f"Conflicting dialogue for {filename}")
-                jobs[filename] = job
-    if found != set(npcs_by_function):
+                conflicting.add(filename)
+            jobs[filename] = job
+
+    if not all_npcs and found != set(npc_functions):
         raise ValueError("One or more of the three SI dialogue functions are missing")
-    return list(jobs.values())
+    if conflicting:
+        skipped["conflicting_keys"] = len(conflicting)
+    return [job for name, job in jobs.items() if name not in conflicting], skipped
 
 
 def valid_wav(path):
@@ -82,8 +138,51 @@ def valid_wav(path):
         return False
 
 
-def generate(model, jobs, refs, output, limit):
-    import mlx.core as mx
+def load_renderer(backend, model_name, device, refs):
+    if backend == "mlx":
+        import mlx.core as mx
+        import numpy as np
+        from mlx_audio.tts.utils import load_model
+
+        model = load_model(model_name)
+
+        def render(text, reference, index):
+            mx.random.seed(20240718 + index)
+            clips = list(model.generate(
+                text=text, lang_code=LANGUAGE,
+                ref_audio=str(reference["audio"]), ref_text=reference["text"],
+            ))
+            return np.concatenate([np.asarray(clip.audio) for clip in clips]), clips[0].sample_rate
+
+        return render
+
+    import torch
+    from qwen_tts import Qwen3TTSModel
+
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA backend requires an NVIDIA GPU and a CUDA-enabled PyTorch installation")
+    model = Qwen3TTSModel.from_pretrained(
+        model_name, device_map=device, dtype=torch.bfloat16, attn_implementation="sdpa",
+    )
+    prompts = {}
+    for name, reference in refs.items():
+        prompts[name] = model.create_voice_clone_prompt(
+            ref_audio=str(reference["audio"]), ref_text=reference["text"],
+            x_vector_only_mode=False,
+        )
+
+    def render(text, reference, index):
+        torch.manual_seed(20240718 + index)
+        wavs, rate = model.generate_voice_clone(
+            text=text, language="Chinese", voice_clone_prompt=prompts[reference["name"]],
+            non_streaming_mode=True,
+        )
+        return wavs[0], rate
+
+    return render
+
+
+def generate(render, jobs, refs, output, limit):
     import numpy as np
     import soundfile as sf
 
@@ -94,13 +193,9 @@ def generate(model, jobs, refs, output, limit):
         if limit == 0:
             break
         reference = refs[job["npc"]]
-        mx.random.seed(20240718 + index)
-        clips = list(model.generate(
-            text=job["tts_text"], lang_code=LANGUAGE,
-            ref_audio=str(reference["audio"]), ref_text=reference["text"],
-        ))
-        audio = np.concatenate([np.asarray(clip.audio) for clip in clips])
-        if clips[0].sample_rate != 24000 or not np.isfinite(audio).all() or np.max(np.abs(audio)) <= 0.001:
+        audio, rate = render(job["tts_text"], reference, index)
+        audio = np.asarray(audio)
+        if rate != 24000 or audio.ndim != 1 or not audio.size or not np.isfinite(audio).all() or np.max(np.abs(audio)) <= 0.001:
             raise ValueError(f"Invalid generated audio for {path.name}")
         with tempfile.TemporaryDirectory(dir=output) as temporary:
             staged = Path(temporary) / path.name
@@ -111,12 +206,19 @@ def generate(model, jobs, refs, output, limit):
             limit -= 1
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(all_npcs=False):
+    description = "Render fixed Serpent Isle dialogue for all identifiable NPCs." if all_npcs else __doc__
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--usecode", type=Path, required=True)
     parser.add_argument("--refs", type=Path, default=Path("voice/si/refs"),
                         help="Directory containing *_ref.wav and transcripts.json")
-    parser.add_argument("--output", type=Path, default=Path("voice/si/companions"))
+    parser.add_argument("--backend", choices=MODELS, default="mlx")
+    parser.add_argument("--model", help="Override the selected backend's Base model or use a local checkpoint")
+    parser.add_argument("--device", default="cuda:0", help="PyTorch device for the CUDA backend")
+    parser.add_argument("--output", type=Path)
+    if all_npcs:
+        parser.add_argument("--casting", type=Path, help="JSON object mapping NPC slugs to reference names")
+        parser.add_argument("--fallback-ref", help="Explicit shared reference name for unassigned NPCs")
     parser.add_argument("--limit", type=int, help="Maximum number of missing files to render")
     parser.add_argument("--dry-run", action="store_true", help="Count and list jobs without loading the model")
     args = parser.parse_args()
@@ -124,9 +226,18 @@ def main():
         parser.error("--limit must be positive")
 
     data = args.usecode.read_bytes()
-    jobs = dialogue_jobs(data)
-    for name in NPCS:
-        print(f"{name}: {sum(job['npc'] == name for job in jobs)} candidate clips")
+    jobs, skipped = dialogue_jobs(data, all_npcs=all_npcs)
+    counts = Counter(job["npc"] for job in jobs)
+    for name, count in sorted(counts.items()):
+        print(f"{name}: {count} candidate clips")
+    print(f"{len(jobs)} candidate clips across {len(counts)} NPCs")
+    if all_npcs:
+        print("Excluded rows/keys:", dict(skipped))
+    model_name = args.model or MODELS[args.backend]
+    scope = "all_npcs" if all_npcs else "companions"
+    if args.output is None:
+        suffix = "_cuda" if args.backend == "cuda" else ""
+        args.output = Path("voice/si") / (scope + suffix)
     if args.dry_run:
         for job in jobs:
             print(f"{job['filename']} {job['text']}")
@@ -139,26 +250,52 @@ def main():
         transcripts = json.loads(transcript_path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         parser.error(f"cannot read reference transcripts at {transcript_path}: {exc}")
-    refs = {}
-    for name in NPCS:
-        audio = args.refs / f"{name}_ref.wav"
+    if not isinstance(transcripts, dict):
+        parser.error(f"{transcript_path} must contain an object keyed by reference name")
+
+    casting = {}
+    if all_npcs and args.casting:
         try:
-            text = transcripts[name]["ref_text"]
+            casting = json.loads(args.casting.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            parser.error(f"cannot read casting file: {exc}")
+        if not isinstance(casting, dict) or any(
+            name not in counts or not isinstance(ref, str) for name, ref in casting.items()
+        ):
+            parser.error("--casting must map listed SI NPC slugs to reference names")
+
+    assignments = {}
+    for name in counts:
+        ref = casting.get(name)
+        if ref is None:
+            ref = name if name in transcripts or not all_npcs else args.fallback_ref
+        assignments[name] = ref
+    missing = sorted(name for name, ref in assignments.items() if ref is None)
+    if missing:
+        parser.error(f"{len(missing)} NPCs need a reference, e.g. {', '.join(missing[:8])}; "
+                     "use --casting or explicitly set --fallback-ref")
+
+    refs = {}
+    for ref in sorted(set(assignments.values())):
+        if not re.fullmatch(r"[a-zA-Z0-9_-]+", ref):
+            parser.error(f"invalid reference name: {ref!r}")
+        audio = args.refs / f"{ref}_ref.wav"
+        try:
+            text = transcripts[ref]["ref_text"]
         except (KeyError, TypeError):
-            parser.error(f"{transcript_path} is missing {name}.ref_text")
+            parser.error(f"{transcript_path} is missing {ref}.ref_text")
         if not isinstance(text, str) or not text.strip():
-            parser.error(f"{transcript_path} has an empty or invalid {name}.ref_text")
+            parser.error(f"{transcript_path} has an empty or invalid {ref}.ref_text")
         if not valid_wav(audio):
             parser.error(f"missing or invalid 24 kHz mono PCM reference WAV: {audio}")
-        refs[name] = {"audio": audio, "text": text}
+        refs[ref] = {"name": ref, "audio": audio, "text": text}
 
-    from mlx_audio.tts.utils import load_model
     from zhconv import convert
 
     for job in jobs:
         job["tts_text"] = convert(job["text"], "zh-cn")
     manifest = {
-        "model": MODEL,
+        "model": model_name,
         "language": LANGUAGE,
         "source_sha256": hashlib.sha256(data).hexdigest(),
         "references": {
@@ -167,6 +304,11 @@ def main():
         },
         "jobs": jobs,
     }
+    if args.backend == "cuda":
+        manifest["backend"] = "cuda"
+    if all_npcs:
+        manifest["casting"] = assignments
+        manifest["excluded"] = dict(skipped)
     args.output.mkdir(parents=True, exist_ok=True)
     manifest_path = args.output / "manifest.json"
     if manifest_path.exists():
@@ -182,7 +324,8 @@ def main():
     if all(valid_wav(audio_output / job["filename"]) for job in jobs):
         print("All candidate clips already generated.")
         return
-    generate(load_model(MODEL), jobs, refs, audio_output, args.limit)
+    render = load_renderer(args.backend, model_name, args.device, refs)
+    generate(render, jobs, {npc: refs[ref] for npc, ref in assignments.items()}, audio_output, args.limit)
 
 
 if __name__ == "__main__":
