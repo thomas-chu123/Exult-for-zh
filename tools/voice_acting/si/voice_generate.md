@@ -72,11 +72,11 @@ python tools/voice_acting/pack_voice.py verify --lang zh \
 
 相關文件：[Exult 音檔命名規則](../../../docs/voice_acting_guide.md) · [專案參考音製作流程](../doc/reference_voice_generation.md)
 
-## 三位 NPC 的固定台詞試作
+## 為 SI 全部夥伴生成固定台詞
 
-[批次腳本](generate_companion_voices.py) 處理 Dupre、Iolo 和 Gwenno 各自主對話函式中的固定台詞。它會排除動態台詞、書本及擷取器辨識為其他角色的段落。共用函式與需要在遊戲內確認歸屬的台詞，留待後續驗收。
+[批次腳本](generate_companion_voices.py) 依 SI 的 `party_members` 名單擷取 11 位夥伴各自主對話函式中的固定台詞，包含暫時入隊的角色。它會排除動態台詞、書本及擷取器辨識為其他角色的段落。共用函式與需要在遊戲內確認歸屬的台詞，留待後續驗收。
 
-預設參考音目錄是 `voice/si/refs`。可用 `--refs` 指定其他目錄，目錄內應有 `dupre_ref.wav`、`iolo_ref.wav`、`gwenno_ref.wav` 和 `transcripts.json`。逐字稿以角色小寫名稱為鍵，例如 `{"iolo": {"ref_text": "实际念出的简体台词"}}`，另外兩位同樣填寫。使用產出試聽檔的 24 kHz 單聲道 PCM WAV。
+預設使用 `voice/si/reference_candidates` 的候選聲線。可用 `--refs` 指定備妥全部 11 位參考音的目錄，每位角色都需要同名的 `<角色小寫名稱>_ref.wav` 和 `transcripts.json` 內的對應逐字稿，例如 `{"iolo": {"ref_text": "实际念出的简体台词"}}`。參考音使用 24 kHz 單聲道 PCM WAV。
 
 ```bash
 source .venv/bin/activate
@@ -88,10 +88,10 @@ python tools/voice_acting/si/generate_companion_voices.py \
 
 HF_HUB_OFFLINE=1 python tools/voice_acting/si/generate_companion_voices.py \
   --usecode "$si_usecode" \
-  --output voice/si/companions --limit 1
+  --limit 1
 ```
 
-先聽一段測試。全量生成時移除 `--limit 1`。產物在輸出目錄的 `zh/`，另有 `manifest.json` 記錄原文、簡體朗讀稿、音檔名、來源腳本和參考音識別資料。重跑同一命令會略過已寫完且可讀取的 WAV。來源腳本、參考音或語言設定有變動時，使用新的輸出目錄。先前以 `zh` 設定建立的批次輸出須另存，因為續跑時會核對 manifest 的語言。遊戲內驗收可將這批 WAV 部署到 SI 的 `patch/voice_acting/zh/`。
+先聽一段測試。全量生成時移除 `--limit 1`。完整批次預設輸出到 `voice/si/companions_full`（MLX）或 `voice/si/companions_full_cuda`（CUDA）。產物在輸出目錄的 `zh/`，另有 `manifest.json` 記錄原文、簡體朗讀稿、音檔名、來源腳本和參考音識別資料。重跑同一命令會略過已寫完且可讀取的 WAV。來源腳本、參考音或語言設定有變動時，使用新的輸出目錄。遊戲內驗收可將這批 WAV 部署到 SI 的 `patch/voice_acting/zh/`。
 
 ### 部署試作 WAV
 
@@ -99,10 +99,10 @@ HF_HUB_OFFLINE=1 python tools/voice_acting/si/generate_companion_voices.py \
 
 ```bash
 python tools/voice_acting/si/deploy_companion_voices.py \
-  --source voice/si/companions --dry-run
+  --source voice/si/companions_full --dry-run
 
 python tools/voice_acting/si/deploy_companion_voices.py \
-  --source voice/si/companions
+  --source voice/si/companions_full
 ```
 
 預設遊戲目錄是 `~/games/U7-dual/Ultima_7_SI`，可用 `--game-dir` 指定其他安裝位置。部署後以繁中語音進入 SI，觸發對話並核對 `voice_acting_log.csv`。

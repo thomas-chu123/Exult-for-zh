@@ -1,4 +1,4 @@
-"""Render fixed dialogue in the three SI NPCs' main conversation functions."""
+"""Render fixed dialogue in all SI companions' main conversation functions."""
 
 import argparse
 from collections import Counter
@@ -13,13 +13,24 @@ import wave
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import disassemble_usecode as usecode
 
-NPCS = {"dupre": 1, "iolo": 3, "gwenno": 149}
 MODELS = {
     "mlx": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
     "cuda": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
 }
 SI_HEADERS = Path(__file__).resolve().parents[3] / "content/sifixes/src/header/si"
 LANGUAGE = "chinese"
+
+
+def si_companions():
+    source = (SI_HEADERS / "si_npcs.uc").read_text(encoding="utf-8")
+    roster = re.search(r"\benum\s+party_members\s*\{([^}]*)\}", source)
+    if roster is None:
+        raise ValueError("Cannot find SI's party_members roster")
+    return {
+        int(value): name.lower()
+        for name, value in re.findall(r"^\s*([A-Z][A-Z0-9_]*)\s*=\s*-(\d+)\b", roster[1], re.M)
+        if name not in {"PARTY", "AVATAR"}
+    }
 
 
 def si_speakers():
@@ -64,7 +75,7 @@ def dialogue_jobs(data, all_npcs=False):
         # function IDs are not reliable evidence of function ownership.
         usecode.get_npc_name = lambda value: npcs.get(value - 0x400, "") if 0x400 < value < 0x500 else ""
     else:
-        npcs = {number: name for name, number in NPCS.items()}
+        npcs = si_companions()
         faces = {number: number for number in npcs}
         usecode.get_npc_name = lambda value: str(value) if 0x400 < value < 0x500 else ""
 
@@ -119,8 +130,10 @@ def dialogue_jobs(data, all_npcs=False):
                 conflicting.add(filename)
             jobs[filename] = job
 
-    if not all_npcs and found != set(npc_functions):
-        raise ValueError("One or more of the three SI dialogue functions are missing")
+    if not all_npcs:
+        missing = sorted(npcs[number] for function_id, number in npc_functions.items() if function_id not in found)
+        if missing:
+            raise ValueError(f"Missing SI companion dialogue functions: {', '.join(missing)}")
     if conflicting:
         skipped["conflicting_keys"] = len(conflicting)
     return [job for name, job in jobs.items() if name not in conflicting], skipped
@@ -210,7 +223,8 @@ def main(all_npcs=False):
     description = "Render fixed Serpent Isle dialogue for all identifiable NPCs." if all_npcs else __doc__
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--usecode", type=Path, required=True)
-    parser.add_argument("--refs", type=Path, default=Path("voice/si/refs"),
+    default_refs = Path("voice/si/refs" if all_npcs else "voice/si/reference_candidates")
+    parser.add_argument("--refs", type=Path, default=default_refs,
                         help="Directory containing *_ref.wav and transcripts.json")
     parser.add_argument("--backend", choices=MODELS, default="mlx")
     parser.add_argument("--model", help="Override the selected backend's Base model or use a local checkpoint")
@@ -234,7 +248,7 @@ def main(all_npcs=False):
     if all_npcs:
         print("Excluded rows/keys:", dict(skipped))
     model_name = args.model or MODELS[args.backend]
-    scope = "all_npcs" if all_npcs else "companions"
+    scope = "all_npcs" if all_npcs else "companions_full"
     if args.output is None:
         suffix = "_cuda" if args.backend == "cuda" else ""
         args.output = Path("voice/si") / (scope + suffix)
