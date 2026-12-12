@@ -1830,7 +1830,8 @@ int Usecode_internal::get_user_choice_num() {
 
 		hover_index = closest_index;
 		TileRect rect = conv->get_choice_rect(hover_index);
-		if (rect.w > 0) {
+		// Keep the pointer at the last click when a new set of choices appears in fullscreen.
+		if (rect.w > 0 && !gwin->get_win()->is_fullscreen()) {
 			int cx = rect.x + rect.w / 2;
 			int cy = rect.y + rect.h / 2;
 			int sx, sy;
