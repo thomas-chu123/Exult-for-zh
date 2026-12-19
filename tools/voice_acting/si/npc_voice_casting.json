@@ -5,10 +5,10 @@
     "source": "SI npc.dat tf_sex flag (bit 9) and SI NPC role comments; 17 name mismatches manually assigned",
     "npcs": 135,
     "gender_counts": {
-      "male": 99,
-      "female": 36
+      "male": 100,
+      "female": 35
     },
-    "note": "Gender controls voice presentation for synthesis; nonhuman/automaton roles have additional texture instructions. Manually assigned identity mismatches remain marked for review."
+    "note": "Gender controls voice presentation for synthesis; nonhuman/automaton roles have additional texture instructions. Manual identity mismatches and overrides are marked for review."
   },
   "cast": {
     "alyssand": {
@@ -590,10 +590,10 @@
     "lord_british": {
       "npc_number": 280,
       "character": "Lord British",
-      "gender": "female",
-      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
-      "voice_desc_zh": "成年女中音，溫暖圓潤，咬字清楚，語氣沉著，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
-      "ref_zh_text": ""
+      "gender": "male",
+      "gender_source": "manual override: Lord British is presented as a middle-aged/older male; NPC.dat record 280 tf_sex flag conflicts.",
+      "voice_desc_zh": "中老年男性中低音，莊嚴威儀、沉穩寬厚，帶有皇帝的從容與權威；節奏舒緩，重音克制，吐字清晰自然。不要年輕化、暴怒或戲劇化。使用台灣國語，不捲舌，不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "從你的眼神我看得出來，這件事還沒完。這真的是永別了，聖者。"
     },
     "lucilla": {
       "npc_number": 70,

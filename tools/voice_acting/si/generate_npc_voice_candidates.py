@@ -71,6 +71,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("voice/si/reference_candidates"))
     parser.add_argument("--cast-json", type=Path, default=CASTING,
                         help="Explicit SI NPC gender and VoiceDesign instruction assignments")
+    parser.add_argument("--npc", help="Regenerate only this NPC and safely update its transcript")
     parser.add_argument("--backend", choices=MODELS, default="mlx")
     parser.add_argument("--model", help="Override the selected backend's VoiceDesign model")
     parser.add_argument("--device", default="cuda:0", help="PyTorch device for the CUDA backend")
@@ -79,18 +80,27 @@ def main():
 
     model_name = args.model or MODELS[args.backend]
 
+    if not args.usecode.is_file():
+        parser.error(
+            f"--usecode must point to a file, got {str(args.usecode)!r}; "
+            "set si_usecode to the full path of patch/usecode.zh"
+        )
+
     from zhconv import convert
 
     source = args.usecode.read_bytes()
     jobs, _ = dialogue_jobs(source, all_npcs=True)
+    if args.npc and args.npc not in {job["npc"] for job in jobs}:
+        parser.error(f"unknown NPC slug: {args.npc}")
     casting = json.loads(args.cast_json.read_text(encoding="utf-8"))
     cast = casting.get("cast") if isinstance(casting, dict) else None
     if not isinstance(cast, dict):
         parser.error(f"{args.cast_json} must contain a 'cast' object")
-    rows = candidate_rows(jobs, cast, convert, model_name)
+    candidate_jobs = [job for job in jobs if not args.npc or job["npc"] == args.npc]
+    rows = candidate_rows(candidate_jobs, cast, convert, model_name)
     if not rows:
         parser.error("no NPC reference text found")
-    absent = sorted({job["npc"] for job in jobs} - rows.keys())
+    absent = [] if args.npc else sorted({job["npc"] for job in jobs} - rows.keys())
     print(f"{len(rows)} NPC reference candidates", flush=True)
     if absent:
         print("NPCs without a Chinese reference sentence:", ", ".join(absent), flush=True)
@@ -102,9 +112,20 @@ def main():
     source_hash = hashlib.sha256(source).hexdigest()
     for row in rows.values():
         row["source_sha256"] = source_hash
+    pending_transcript_update = False
+    existing = {}
     if transcripts.exists():
         existing = json.loads(transcripts.read_text(encoding="utf-8"))
-        if not isinstance(existing, dict) or any(existing.get(name) != row for name, row in rows.items()):
+        if not isinstance(existing, dict):
+            parser.error("existing candidate transcripts must be an object")
+        changed = [name for name, row in rows.items() if existing.get(name) != row]
+        if args.npc:
+            if any(name != args.npc for name in changed):
+                parser.error("non-target candidate transcripts differ; select a new --output directory")
+            if args.npc not in existing:
+                parser.error(f"cannot update {args.npc!r}: its existing transcript is missing")
+            pending_transcript_update = bool(changed)
+        elif changed:
             parser.error("existing candidate transcripts differ; select a new --output directory")
         for name in set(existing) - set(rows):
             if (not re.fullmatch(r"[a-zA-Z0-9_-]+", name)
@@ -115,10 +136,13 @@ def main():
                 parser.error(f"extra profile {name!r} has no valid transcript or WAV")
     elif any(args.output.glob("*_ref.wav")):
         parser.error("existing WAVs have no transcripts; select a new --output directory")
+    elif args.npc:
+        parser.error("--npc requires an existing transcripts.json so other candidates stay intact")
     else:
         transcripts.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    pending = [(name, row) for name, row in rows.items() if not valid_wav(args.output / f"{name}_ref.wav")]
+    pending = [(name, row) for name, row in rows.items()
+               if args.npc == name or not valid_wav(args.output / f"{name}_ref.wav")]
     if not pending:
         print("All candidates already generated.")
         return
@@ -170,6 +194,9 @@ def main():
             print(f"{index}/{len(rows)} {name}: {exc}", file=sys.stderr, flush=True)
     if failures:
         raise SystemExit("Failed candidates: " + ", ".join(failures))
+    if pending_transcript_update:
+        existing.update(rows)
+        transcripts.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -171,7 +171,7 @@ HF_HUB_OFFLINE=1 python tools/voice_acting/si/generate_npc_voice_candidates.py \
   --cast-json tools/voice_acting/si/npc_voice_casting.json
 ```
 
-只有要新增或重做聲線時才執行候選音腳本。主要參考音在 `voice/si/reference_candidates/`，舊版備份在 `voice/si/reference_candidates_old/`。要保留目前主目錄並另外試做時，可用 `--output` 指定新目錄。全 NPC 生成前可加 `--dry-run` 檢查 135 位角色都有明確男女聲和聲線描述。
+只有要新增或重做聲線時才執行候選音腳本。主要參考音在 `voice/si/reference_candidates/`，舊版備份在 `voice/si/reference_candidates_old/`。要只重做一位 NPC，可加 `--npc lord_british`；腳本會只替換該 WAV，成功後更新該筆逐字稿。要保留目前主目錄並另外試做時，可用 `--output` 指定新目錄。全 NPC 生成前可加 `--dry-run` 檢查 135 位角色都有明確男女聲和聲線描述。
 
 ### `voice/si/` 目錄用途
 
