@@ -14,7 +14,7 @@ from pack_voice import read_idx
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=Path("voice/si/companions"),
+    parser.add_argument("--source", type=Path, default=Path("voice/si/all_npcs_cuda"),
                         help="Generation output containing manifest.json and zh/")
     parser.add_argument("--game-dir", type=Path,
                         default=Path.home() / "games/U7-dual/Ultima_7_SI")

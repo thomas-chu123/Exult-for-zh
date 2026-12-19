@@ -1,4 +1,4 @@
-"""Make one local Qwen VoiceDesign reference candidate per identifiable SI NPC."""
+"""Make one Qwen VoiceDesign reference candidate per identifiable SI NPC."""
 
 import argparse
 import hashlib
@@ -10,13 +10,14 @@ import tempfile
 
 from generate_companion_voices import LANGUAGE, dialogue_jobs, valid_wav
 
-MODEL = "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit"
-DESIGNS = Path(__file__).with_name("npc_voice_designs.json")
-ACCENT = "標準台灣國語口音，不捲舌，字句清晰，無廣東話或方言口音，無大陸兒化音或是北京話。"
+MODELS = {
+    "mlx": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "cuda": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+}
+CASTING = Path(__file__).with_name("npc_voice_casting.json")
 
 
-def candidate_rows(jobs, designs, convert):
-    profiles = {entry["npc_number"]: entry for entry in designs.values()}
+def candidate_rows(jobs, cast, convert, model_name):
     by_npc = {}
     for job in jobs:
         by_npc.setdefault(job["npc"], []).append(job)
@@ -24,7 +25,13 @@ def candidate_rows(jobs, designs, convert):
     result = {}
     for npc, candidates in sorted(by_npc.items()):
         number = int(candidates[0]["filename"].rsplit("_npc", 1)[1][:-4])
-        profile = profiles.get(number, {})
+        profile = cast.get(npc)
+        if profile is None:
+            raise ValueError(f"NPC {npc!r} has no explicit voice cast entry")
+        if profile.get("npc_number") != number:
+            raise ValueError(f"NPC {npc!r} ID mismatch: dialogue={number}, cast={profile.get('npc_number')}")
+        if profile.get("gender") not in {"male", "female"}:
+            raise ValueError(f"NPC {npc!r} must have an explicit male/female voice assignment")
         preferred = profile.get("ref_zh_text")
         suitable = [
             job for job in candidates
@@ -39,15 +46,19 @@ def candidate_rows(jobs, designs, convert):
             job["text"] != preferred,
             abs(len(job["text"]) - 22),
         ))
-        description = profile.get("voice_desc_zh") or "台灣國語，語氣自然，語速適中。"
+        description = profile.get("voice_desc_zh")
+        if not description:
+            raise ValueError(f"NPC {npc!r} has no voice design instruction")
         result[npc] = {
-            "character": profile.get("npc") or npc.replace("_", " ").title(),
+            "character": profile.get("character") or npc.replace("_", " ").title(),
             "npc_number": number,
-            "instruct": description + ACCENT,
+            "gender": profile["gender"],
+            "gender_source": profile.get("gender_source", ""),
+            "instruct": description,
             "ref_text": convert(selected["text"], "zh-cn"),
             "source_ref_text": selected["text"],
             "source_clip": selected["filename"],
-            "model": MODEL,
+            "model": model_name,
             "language": LANGUAGE,
             "seed": 20240718 + number,
         }
@@ -58,15 +69,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--usecode", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("voice/si/reference_candidates"))
+    parser.add_argument("--cast-json", type=Path, default=CASTING,
+                        help="Explicit SI NPC gender and VoiceDesign instruction assignments")
+    parser.add_argument("--backend", choices=MODELS, default="mlx")
+    parser.add_argument("--model", help="Override the selected backend's VoiceDesign model")
+    parser.add_argument("--device", default="cuda:0", help="PyTorch device for the CUDA backend")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+
+    model_name = args.model or MODELS[args.backend]
 
     from zhconv import convert
 
     source = args.usecode.read_bytes()
     jobs, _ = dialogue_jobs(source, all_npcs=True)
-    designs = json.loads(DESIGNS.read_text(encoding="utf-8"))["designs"]
-    rows = candidate_rows(jobs, designs, convert)
+    casting = json.loads(args.cast_json.read_text(encoding="utf-8"))
+    cast = casting.get("cast") if isinstance(casting, dict) else None
+    if not isinstance(cast, dict):
+        parser.error(f"{args.cast_json} must contain a 'cast' object")
+    rows = candidate_rows(jobs, cast, convert, model_name)
     if not rows:
         parser.error("no NPC reference text found")
     absent = sorted({job["npc"] for job in jobs} - rows.keys())
@@ -82,8 +103,16 @@ def main():
     for row in rows.values():
         row["source_sha256"] = source_hash
     if transcripts.exists():
-        if json.loads(transcripts.read_text(encoding="utf-8")) != rows:
-            parser.error("existing transcripts differ; select a new --output directory")
+        existing = json.loads(transcripts.read_text(encoding="utf-8"))
+        if not isinstance(existing, dict) or any(existing.get(name) != row for name, row in rows.items()):
+            parser.error("existing candidate transcripts differ; select a new --output directory")
+        for name in set(existing) - set(rows):
+            if (not re.fullmatch(r"[a-zA-Z0-9_-]+", name)
+                    or not isinstance(existing[name], dict)
+                    or not isinstance(existing[name].get("ref_text"), str)
+                    or not existing[name]["ref_text"].strip()
+                    or not valid_wav(args.output / f"{name}_ref.wav")):
+                parser.error(f"extra profile {name!r} has no valid transcript or WAV")
     elif any(args.output.glob("*_ref.wav")):
         parser.error("existing WAVs have no transcripts; select a new --output directory")
     else:
@@ -94,22 +123,41 @@ def main():
         print("All candidates already generated.")
         return
 
-    import mlx.core as mx
     import numpy as np
     import soundfile as sf
-    from mlx_audio.tts.utils import load_model
+    if args.backend == "mlx":
+        import mlx.core as mx
+        from mlx_audio.tts.utils import load_model
 
-    model = load_model(MODEL)
+        model = load_model(model_name)
+    else:
+        import torch
+        from qwen_tts import Qwen3TTSModel
+
+        if not torch.cuda.is_available():
+            parser.error("CUDA backend requires an NVIDIA GPU and a CUDA-enabled PyTorch installation")
+        model = Qwen3TTSModel.from_pretrained(
+            model_name, device_map=args.device, dtype=torch.bfloat16,
+            attn_implementation="sdpa",
+        )
     failures = []
     for index, (name, row) in enumerate(pending, len(rows) - len(pending) + 1):
         output = args.output / f"{name}_ref.wav"
         try:
-            mx.random.seed(row["seed"])
-            clips = list(model.generate(
-                text=row["ref_text"], lang_code=LANGUAGE, instruct=row["instruct"], max_tokens=256,
-            ))
-            audio = np.concatenate([np.asarray(clip.audio) for clip in clips])
-            rate = clips[0].sample_rate
+            if args.backend == "mlx":
+                mx.random.seed(row["seed"])
+                clips = list(model.generate(
+                    text=row["ref_text"], lang_code=LANGUAGE, instruct=row["instruct"], max_tokens=256,
+                ))
+                audio = np.concatenate([np.asarray(clip.audio) for clip in clips])
+                rate = clips[0].sample_rate
+            else:
+                torch.manual_seed(row["seed"])
+                wavs, rate = model.generate_voice_design(
+                    text=row["ref_text"], language="Chinese", instruct=row["instruct"],
+                    max_new_tokens=512,
+                )
+                audio = np.asarray(wavs[0])
             if rate != 24000 or audio.ndim != 1 or not audio.size or not np.isfinite(audio).all() or np.max(np.abs(audio)) <= 0.001:
                 raise ValueError("invalid generated audio")
             with tempfile.TemporaryDirectory(dir=args.output) as temporary:

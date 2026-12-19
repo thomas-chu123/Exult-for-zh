@@ -1,0 +1,1095 @@
+{
+  "_meta": {
+    "game": "Serpent Isle / Silver Seed",
+    "status": "first_pass_casting_review",
+    "source": "SI npc.dat tf_sex flag (bit 9) and SI NPC role comments; 17 name mismatches manually assigned",
+    "npcs": 135,
+    "gender_counts": {
+      "male": 99,
+      "female": 36
+    },
+    "note": "Gender controls voice presentation for synthesis; nonhuman/automaton roles have additional texture instructions. Manually assigned identity mismatches remain marked for review."
+  },
+  "cast": {
+    "alyssand": {
+      "npc_number": 46,
+      "character": "Alyssand",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女中音，溫暖圓潤，咬字清楚，語氣沉著，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "你的思想比我期望的還要進步！但你肯定還有疑問吧…？"
+    },
+    "andral": {
+      "npc_number": 62,
+      "character": "Andral",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，音色沉穩厚實，吐字俐落，語速中等。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "蒙利多城人不是迷信的民族，但我們害怕那些古代遺跡。"
+    },
+    "andrio": {
+      "npc_number": 4,
+      "character": "Andrio",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，音色沉穩厚實，吐字俐落，語速中等。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我很高興你能成功地應付他，而沒讓他佔了你的便宜！"
+    },
+    "anti_sham": {
+      "npc_number": 264,
+      "character": "Anti Sham",
+      "gender": "male",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年男聲，中低音，溫和有親和力，語尾放鬆，節奏自然。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "argus": {
+      "npc_number": 38,
+      "character": "Argus",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音略帶沙啞，質樸直接，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "如果你等我們開門營業時再來，我會賣給你一杯飲料！"
+    },
+    "automaton_face": {
+      "npc_number": 298,
+      "character": "Automaton Face",
+      "gender": "female",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年女聲，中高音清亮，親切自然，語尾輕快，節奏中等。 聲線帶輕微金屬共鳴，發音規整、冷靜，不加入機械噪音。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "baiyanda": {
+      "npc_number": 143,
+      "character": "Baiyanda",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女低中音，柔和沉靜，聲線穩定，節奏舒緩。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "冰龍血救了 Neyobi 的命。非常感謝你，聖者。"
+    },
+    "beryl": {
+      "npc_number": 155,
+      "character": "Beryl",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女聲，中高音清亮，親切自然，語尾輕快，節奏中等。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "然後我們就能找到他力量的秘密，並阻止他妨礙我逃跑。"
+    },
+    "billy_cain": {
+      "npc_number": 257,
+      "character": "Billy Cain",
+      "gender": "male",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年男聲，中高音，斯文清晰，語氣克制，節奏均勻。 帶些粗礪、鼻腔共鳴和狡黠感，但每個字仍清楚可辨。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "boydon": {
+      "npc_number": 34,
+      "character": "Boydon",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音略帶沙啞，質樸直接，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "但你的旅行隊伍裡有這麼多人！我不習慣人群。"
+    },
+    "braccus": {
+      "npc_number": 212,
+      "character": "Braccus",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音略帶沙啞，質樸直接，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "是她掌握了虛空能量，直到最後她已不再屬於這個世界。"
+    },
+    "brenda": {
+      "npc_number": 268,
+      "character": "Brenda",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女低中音，柔和沉靜，聲線穩定，節奏舒緩。 納迦角色仍以清晰可懂的人聲說話，帶少量符合角色的粗糙或鼻腔質感，不模仿動物叫聲。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "brendann": {
+      "npc_number": 150,
+      "character": "Brendann",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，音色沉穩厚實，吐字俐落，語速中等。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "好吧，如果你是這麼想的…去吧。證明你的價值！去吧！"
+    },
+    "brunt": {
+      "npc_number": 127,
+      "character": "Brunt",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，音色沉穩厚實，吐字俐落，語速中等。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "殘廢就夠了，強大的 Brunt 。但隨你高興…"
+    },
+    "bucia": {
+      "npc_number": 13,
+      "character": "Bucia",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女中音，溫暖圓潤，咬字清楚，語氣沉著，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "從你的描述來看，這種長襪只有一種可能——月絲長襪。"
+    },
+    "bwundiai": {
+      "npc_number": 144,
+      "character": "Bwundiai",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，音色沉穩厚實，吐字俐落，語速中等。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "你可以看出這生物說你的語言時顯然有很大的困難。"
+    },
+    "byrin": {
+      "npc_number": 39,
+      "character": "Byrin",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中高音，斯文清晰，語氣克制，節奏均勻。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "有人說這些生物是適應了寒冷的某個失落的人類部落。"
+    },
+    "caladin": {
+      "npc_number": 63,
+      "character": "Caladin",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "恭喜你通過了騎士考驗！我幾乎把你當作兄弟般迎接你。"
+    },
+    "cantra": {
+      "npc_number": 64,
+      "character": "Cantra",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "兒童女聲，音色清楚自然，節奏稍活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我的父親是一名騎士，而且非常優秀。但他現在已經死了。"
+    },
+    "cellia": {
+      "npc_number": 65,
+      "character": "Cellia",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女聲，音色輕柔但咬字明確，親和自然，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "當你成為一名騎士後，我才能為你服務。在那之前，請便吧。"
+    },
+    "chuck": {
+      "npc_number": 274,
+      "character": "Chuck",
+      "gender": "male",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年男聲，低沉粗礪但吐字清楚，氣勢強，語速稍慢。 帶些粗礪、鼻腔共鳴和狡黠感，但每個字仍清楚可辨。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "cindy": {
+      "npc_number": 287,
+      "character": "Cindy",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女低中音，柔和沉靜，聲線穩定，節奏舒緩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "clone_dupre": {
+      "npc_number": 180,
+      "character": "Clone Dupre",
+      "gender": "male",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "蠕蟲只能用槌子殺死。每隻蠕蟲都只能被槌擊消滅。"
+    },
+    "clone_iolo": {
+      "npc_number": 178,
+      "character": "Clone Iolo",
+      "gender": "male",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年男中音，音色沉穩厚實，吐字俐落，語速中等。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "你要跟我來嗎？我可以幫你逃離這裡，去拯救你所愛的人。"
+    },
+    "clone_shamino": {
+      "npc_number": 179,
+      "character": "Clone Shamino",
+      "gender": "male",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年男聲，中高音，斯文清晰，語氣克制，節奏均勻。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "當我想按左邊那個按鈕時，這些漂亮的人們求我不要按。"
+    },
+    "columna": {
+      "npc_number": 14,
+      "character": "Columna",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女聲，音色明亮而有穿透力，俐落果斷，節奏稍快。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "如果不能實際看到你提到的物品，我什麼也無法告訴你。"
+    },
+    "crusty": {
+      "npc_number": 281,
+      "character": "Crusty",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女聲，音色明亮而有穿透力，俐落果斷，節奏稍快。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "d_ensorcio": {
+      "npc_number": 219,
+      "character": "D Ensorcio",
+      "gender": "female",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年女中音，略帶沙啞，成熟自信，吐字俐落，語速從容。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我是法師領主( MageLord )，而這個人是邪惡的。"
+    },
+    "dbeyer": {
+      "npc_number": 293,
+      "character": "Dbeyer",
+      "gender": "male",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年男聲，中低音，溫和有親和力，語尾放鬆，節奏自然。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "deadeye": {
+      "npc_number": 128,
+      "character": "Deadeye",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，音色沉穩厚實，吐字俐落，語速中等。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "啊，是的…我幾乎忘了。"
+    },
+    "delin": {
+      "npc_number": 47,
+      "character": "Delin",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "等一下，等一下…我要花點時間。他的字寫得太糟糕了！"
+    },
+    "delphynia": {
+      "npc_number": 48,
+      "character": "Delphynia",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女聲，音色輕柔但咬字明確，親和自然，節奏平穩。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "能再見到你真是高興，聖者。有什麼我可以為你效勞的嗎？"
+    },
+    "devra": {
+      "npc_number": 41,
+      "character": "Devra",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女中音，溫暖圓潤，咬字清楚，語氣沉著，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "每人費用是 8 個金幣。你需要訂一間今晚的房間嗎？"
+    },
+    "draxta": {
+      "npc_number": 213,
+      "character": "Draxta",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女聲，中音帶鼻腔共鳴，機靈健談，節奏活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "你的朋友 Gwenno 看起來不太對勁，偉大的人。"
+    },
+    "draygan": {
+      "npc_number": 156,
+      "character": "Draygan",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音略帶沙啞，質樸直接，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "別管我如何得知這種力量，只要知道我不會死就夠了。"
+    },
+    "ducio": {
+      "npc_number": 15,
+      "character": "Ducio",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男低音，共鳴深而不誇張，態度堅定，語速從容。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "這的確是一把魔法劍。我就姑且相信你說的惡魔這回事…"
+    },
+    "dupre": {
+      "npc_number": 1,
+      "character": "Dupre",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男低音，共鳴飽滿，語氣豪爽而可靠，吐字俐落。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "現在不是閒聊的時候。我們正在進行任務！"
+    },
+    "edrin": {
+      "npc_number": 16,
+      "character": "Edrin",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我是個人！我是個人！我無法告訴你當一隻鳥有多麼悲慘。"
+    },
+    "elsi": {
+      "npc_number": 278,
+      "character": "Elsi",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中低音，溫和有親和力，語尾放鬆，節奏自然。 牛角色仍以清晰可懂的人聲說話，帶少量符合角色的粗糙或鼻腔質感，不模仿動物叫聲。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "emmit": {
+      "npc_number": 279,
+      "character": "Emmit",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 鼠人角色仍以清晰可懂的人聲說話，帶少量符合角色的粗糙或鼻腔質感，不模仿動物叫聲。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "ensorcio": {
+      "npc_number": 81,
+      "character": "Ensorcio",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中低音，溫和有親和力，語尾放鬆，節奏自然。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我想巴特林發現了它的秘密…並製造了這些該死的風暴。"
+    },
+    "erstam": {
+      "npc_number": 35,
+      "character": "Erstam",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，低沉粗礪但吐字清楚，氣勢強，語速稍慢。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "沒錯， Vasel ！你應該回去做你被指定的工作！"
+    },
+    "fedabiblio": {
+      "npc_number": 17,
+      "character": "Fedabiblio",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男低音，共鳴深而不誇張，態度堅定，語速從容。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "是的，這是浮石——顏色是黑的，質地粗糙，重量很輕。"
+    },
+    "filbercio": {
+      "npc_number": 18,
+      "character": "Filbercio",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中低音，溫和有親和力，語尾放鬆，節奏自然。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "你竟敢誹謗好女人 Bucia ——我善良摯愛的朋友！"
+    },
+    "flicken": {
+      "npc_number": 80,
+      "character": "Flicken",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音略帶沙啞，質樸直接，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "又是一個陌生人！真是太可疑了。最近很少有旅行者經過。"
+    },
+    "flindo": {
+      "npc_number": 42,
+      "character": "Flindo",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，音色沉穩厚實，吐字俐落，語速中等。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "你這個吹牛大王，還說自己能航行穿過地獄之火再回來！"
+    },
+    "freli": {
+      "npc_number": 19,
+      "character": "Freli",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "兒童男聲，音色清楚自然，節奏稍活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "你看過之後，回來找我，我會解讀你所看到的景象。"
+    },
+    "frigidazzi": {
+      "npc_number": 20,
+      "character": "Frigidazzi",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女高音，清晰明快，帶精明自信與一點俏皮，節奏俐落。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "那個噁心的笨蛋！他想向我買巨蛇遺物，但我沒賣給他！"
+    },
+    "g_simon": {
+      "npc_number": 66,
+      "character": "G Simon",
+      "gender": "male",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年男聲，低沉粗礪但吐字清楚，氣勢強，語速稍慢。 哥布林角色仍以清晰可懂的人聲說話，帶少量符合角色的粗糙或鼻腔質感，不模仿動物叫聲。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "通道被一扇鐵門封鎖著，但你會在我脖子上找到綁著的鑰匙。"
+    },
+    "garg_prisoner": {
+      "npc_number": 266,
+      "character": "Garg Prisoner",
+      "gender": "male",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年男中音，音色沉穩厚實，吐字俐落，語速中等。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "garth": {
+      "npc_number": 49,
+      "character": "Garth",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，低沉粗礪但吐字清楚，氣勢強，語速稍慢。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "但風暴似乎被水吸引。它們也把船隻一艘一艘地帶走了。"
+    },
+    "gilwoyai": {
+      "npc_number": 153,
+      "character": "Gilwoyai",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中高音，斯文清晰，語氣克制，節奏均勻。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "要找冰龍巢穴，往北走。搭乘冰筏越過水道。小心正面入口！"
+    },
+    "gustacio": {
+      "npc_number": 22,
+      "character": "Gustacio",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中低音，溫和有親和力，語尾放鬆，節奏自然。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "喔，我多麼羨慕你！但我現在老了，只能安於我的研究。"
+    },
+    "gwenno": {
+      "npc_number": 149,
+      "character": "Gwenno",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女中音，溫柔沉靜，帶思念感但不虛弱，語速從容。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "這裡所有人民的祖先都是反對不列顛王統治的異議分子。"
+    },
+    "harnna": {
+      "npc_number": 67,
+      "character": "Harnna",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女聲，中音帶鼻腔共鳴，機靈健談，節奏活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我強烈懷疑，你感染的來源…就是你被刺上的那個刺青。"
+    },
+    "hawk": {
+      "npc_number": 40,
+      "character": "Hawk",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我有三名要去月影城( Moonshade )的乘客。"
+    },
+    "hazard": {
+      "npc_number": 275,
+      "character": "Hazard",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中低音，溫和有親和力，語尾放鬆，節奏自然。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "hench_man": {
+      "npc_number": 270,
+      "character": "Hench Man",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，低沉粗礪但吐字清楚，氣勢強，語速稍慢。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "henchman": {
+      "npc_number": 271,
+      "character": "Henchman",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男低音，共鳴深而不誇張，態度堅定，語速從容。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "hound_of_doskar": {
+      "npc_number": 269,
+      "character": "Hound Of Doskar",
+      "gender": "male",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年男聲，低沉粗礪但吐字清楚，氣勢強，語速稍慢。 獵犬角色仍以清晰可懂的人聲說話，帶少量符合角色的粗糙或鼻腔質感，不模仿動物叫聲。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "iolo": {
+      "npc_number": 3,
+      "character": "Iolo",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "年長男中音，溫暖略沙啞，親切睿智，語速舒緩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "你想讓我重唱一首你已經聽過的歌嗎？還是想聽首新歌？"
+    },
+    "jendon": {
+      "npc_number": 52,
+      "character": "Jendon",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中低音，溫和有親和力，語尾放鬆，節奏自然。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "但如果你想知道的話，我可以告訴你關於其他城鎮的事。"
+    },
+    "jorvin": {
+      "npc_number": 53,
+      "character": "Jorvin",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，低沉粗礪但吐字清楚，氣勢強，語速稍慢。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "聽起來你描述的是哥布林使用的髮刷。它是用人骨製成的…"
+    },
+    "joth": {
+      "npc_number": 50,
+      "character": "Joth",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女聲，中高音清亮，親切自然，語尾輕快，節奏中等。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "你傻了嗎？我說過我從未見過這個人。我無法發表意見。"
+    },
+    "julia": {
+      "npc_number": 23,
+      "character": "Julia",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女聲，中高音清亮，親切自然，語尾輕快，節奏中等。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "而懲罰可能小到只是口頭訓斥，也可能大到要了你的命。"
+    },
+    "kalen": {
+      "npc_number": 57,
+      "character": "Kalen",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，音色沉穩厚實，吐字俐落，語速中等。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "乖乖跑回鎮上吧。我相信夫人會覺得你是個有趣的寵物。"
+    },
+    "kane": {
+      "npc_number": 43,
+      "character": "Kane",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男低音，共鳴深而不誇張，態度堅定，語速從容。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "而 Edrin 自己一個人就能舉起兩隻成年的母羊！"
+    },
+    "kapyundi": {
+      "npc_number": 154,
+      "character": "Kapyundi",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中低音，溫和有親和力，語尾放鬆，節奏自然。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我們有三個人死在冰龍巢穴。我們兩個受傷了。必須羞愧地回到村莊。"
+    },
+    "karnax": {
+      "npc_number": 207,
+      "character": "Karnax",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，低沉粗礪但吐字清楚，氣勢強，語速稍慢。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "操縱時間和空間需要比一名僧侶所能引導的更多力量。"
+    },
+    "krayg": {
+      "npc_number": 68,
+      "character": "Krayg",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中高音，斯文清晰，語氣克制，節奏均勻。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "好吧，獵豹的愚蠢領袖現在死了。我想知道誰會取代他？"
+    },
+    "kylista": {
+      "npc_number": 54,
+      "character": "Kylista",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女中音，略帶沙啞，成熟自信，吐字俐落，語速從容。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "安靜，Voldin。你已經跌到谷底了，就像我一樣。"
+    },
+    "leon": {
+      "npc_number": 56,
+      "character": "Leon",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音清亮，反應敏捷，咬字清楚，節奏稍快。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "很遺憾你錯過了他。他已經前往內陸傳播友誼會的福音了。"
+    },
+    "lord_british": {
+      "npc_number": 280,
+      "character": "Lord British",
+      "gender": "female",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年女中音，溫暖圓潤，咬字清楚，語氣沉著，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "lucilla": {
+      "npc_number": 70,
+      "character": "Lucilla",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女中音，清晰克制，帶有威嚴感，語速適中。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "難道你不知道男人都是人渣嗎？但我們又不能不理他們…"
+    },
+    "luther": {
+      "npc_number": 71,
+      "character": "Luther",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中高音，斯文清晰，語氣克制，節奏均勻。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "他知道女人比較喜歡我而不是他，所以他密謀對付我！"
+    },
+    "lydia": {
+      "npc_number": 72,
+      "character": "Lydia",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女低中音，柔和沉靜，聲線穩定，節奏舒緩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "如果你在我工作時來我的店裡，我很樂意賜予你騎士標記。"
+    },
+    "marsten": {
+      "npc_number": 69,
+      "character": "Marsten",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，低沉粗礪但吐字清楚，氣勢強，語速稍慢。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "最後，不是人類就是哥布林——我們不能同時住在這裡。"
+    },
+    "meelose": {
+      "npc_number": 273,
+      "character": "Meelose",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音清亮，反應敏捷，咬字清楚，節奏稍快。 野人角色仍以清晰可懂的人聲說話，帶少量符合角色的粗糙或鼻腔質感，不模仿動物叫聲。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "melino": {
+      "npc_number": 24,
+      "character": "Melino",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男低音，共鳴深而不誇張，態度堅定，語速從容。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我相信我們沒見過面。很高興能認識一位年輕的新法師。"
+    },
+    "miggim": {
+      "npc_number": 209,
+      "character": "Miggim",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "她預言了將你帶到我們土地上的風暴，並看見了世界末日。"
+    },
+    "morghrim": {
+      "npc_number": 159,
+      "character": "Morghrim",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男低音，共鳴深而不誇張，態度堅定，語速從容。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "直到我的法球，伊勒里昂之心歸還之前，我都無法幫助你…"
+    },
+    "mortegro": {
+      "npc_number": 26,
+      "character": "Mortegro",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音略帶沙啞，質樸直接，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我失去了聯繫——有一股奇怪的力量與這個靈魂相連！"
+    },
+    "mosh": {
+      "npc_number": 27,
+      "character": "Mosh",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女聲，音色輕柔但咬字明確，親和自然，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "噢，是我的朋友！你有帶東西給我嗎？沒有，我想也是…"
+    },
+    "murder1": {
+      "npc_number": 94,
+      "character": "Murder1",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音清亮，反應敏捷，咬字清楚，節奏稍快。 聲線帶輕微金屬共鳴，發音規整、冷靜，不加入機械噪音。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我擔心有人摧毀了七號( Number 7 )，那是鑰匙的保管者！"
+    },
+    "murder2": {
+      "npc_number": 95,
+      "character": "Murder2",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音略帶沙啞，質樸直接，節奏平穩。 聲線帶輕微金屬共鳴，發音規整、冷靜，不加入機械噪音。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "誰知道現在有什麼邪惡被釋放到了這個世界上！"
+    },
+    "murder3": {
+      "npc_number": 96,
+      "character": "Murder3",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男低音，共鳴深而不誇張，態度堅定，語速從容。 聲線帶輕微金屬共鳴，發音規整、冷靜，不加入機械噪音。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我擔心我們現在可能永遠也找不到噴泉室的鑰匙了。"
+    },
+    "murder4": {
+      "npc_number": 97,
+      "character": "Murder4",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中高音，斯文清晰，語氣克制，節奏均勻。 聲線帶輕微金屬共鳴，發音規整、冷靜，不加入機械噪音。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "你在說什麼？！七號消失的時候，我和二號在一起！"
+    },
+    "murder5": {
+      "npc_number": 98,
+      "character": "Murder5",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男低音，共鳴深而不誇張，態度堅定，語速從容。 聲線帶輕微金屬共鳴，發音規整、冷靜，不加入機械噪音。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我只希望我和同伴們的失職沒有讓這個世界陷入太大的危險。"
+    },
+    "murder6": {
+      "npc_number": 99,
+      "character": "Murder6",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 聲線帶輕微金屬共鳴，發音規整、冷靜，不加入機械噪音。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "自從我和一號( Number 1 )在一起的那天後，我們就再也沒有人見過七號了。"
+    },
+    "murder7": {
+      "npc_number": 184,
+      "character": "Murder7",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，低沉粗礪但吐字清楚，氣勢強，語速稍慢。 聲線帶輕微金屬共鳴，發音規整、冷靜，不加入機械噪音。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "喔，卑鄙的背叛！4 號謀殺了我，並拿走了鑰匙！"
+    },
+    "mwaerno": {
+      "npc_number": 145,
+      "character": "Mwaerno",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "你看起來像聖者，」這隻猿怪用結巴的語氣說道。"
+    },
+    "myauri": {
+      "npc_number": 146,
+      "character": "Myauri",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，音色沉穩厚實，吐字俐落，語速中等。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "所有猿怪都非常高興知道 Gwenno 又活過來了！"
+    },
+    "neyobi": {
+      "npc_number": 147,
+      "character": "Neyobi",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "兒童女聲，音色清楚自然，節奏稍活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "Baiyanda 教我關於植物和各種事物。"
+    },
+    "olon": {
+      "npc_number": 58,
+      "character": "Olon",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音清亮，反應敏捷，咬字清楚，節奏稍快。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "這不是你常見的愛情故事，不是。這是關於龍的，冰龍。"
+    },
+    "palos": {
+      "npc_number": 272,
+      "character": "Palos",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，低沉粗礪但吐字清楚，氣勢強，語速稍慢。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "password": {
+      "npc_number": 129,
+      "character": "Password",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，音色沉穩厚實，吐字俐落，語速中等。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "你不該在這裡逗留。你必須立即離開這個地方。"
+    },
+    "petra": {
+      "npc_number": 28,
+      "character": "Petra",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女聲，中音帶鼻腔共鳴，機靈健談，節奏活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "然而，這種魔法並不是 Torrissio 首創的…"
+    },
+    "pibb": {
+      "npc_number": 284,
+      "character": "Pibb",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中低音，溫和有親和力，語尾放鬆，節奏自然。 哥布林角色仍以清晰可懂的人聲說話，帶少量符合角色的粗糙或鼻腔質感，不模仿動物叫聲。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "pothos": {
+      "npc_number": 29,
+      "character": "Pothos",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音清亮，反應敏捷，咬字清楚，節奏稍快。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "要呼叫那隻生物，去碼頭。在那裡，你會找到一個船鐘。"
+    },
+    "rabindrinath": {
+      "npc_number": 181,
+      "character": "Rabindrinath",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "天譴那汝所謂真理的虛假倒影！汝不曾飛翔至被詆毀聖者的拱頂陵墓，攫取太陽韁繩…"
+    },
+    "renfry": {
+      "npc_number": 73,
+      "character": "Renfry",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中低音，溫和有親和力，語尾放鬆，節奏自然。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "不，不，我不和陌生人說話…我只和我的騎士同伴說話。"
+    },
+    "rocco": {
+      "npc_number": 30,
+      "character": "Rocco",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音略帶沙啞，質樸直接，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我們提供的食物並不華麗，但能填飽肚子、溫暖靈魂。"
+    },
+    "rotoluncia": {
+      "npc_number": 31,
+      "character": "Rotoluncia",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女聲，中音帶鼻腔共鳴，機靈健談，節奏活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "世界分為兩種人——那些能使用魔法的人，以及普通人。"
+    },
+    "ruggs": {
+      "npc_number": 59,
+      "character": "Ruggs",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音略帶沙啞，質樸直接，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "自從我們被困在這裡後，他是唯一讓我們保持理智的人。"
+    },
+    "scots": {
+      "npc_number": 60,
+      "character": "Scots",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，音色沉穩厚實，吐字俐落，語速中等。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "Jorvin，如果那個人再說一句話，就用你的法杖轟他！"
+    },
+    "selina": {
+      "npc_number": 44,
+      "character": "Selina",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女聲，音色明亮而有穿透力，俐落果斷，節奏稍快。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "月光絲襪！喔，我多麼渴望能擁有一雙屬於我自己的！"
+    },
+    "sethys": {
+      "npc_number": 152,
+      "character": "Sethys",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音清亮，反應敏捷，咬字清楚，節奏稍快。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我完蛋了——我走出了神殿，現在歲月的重擔壓倒了我…"
+    },
+    "shamino": {
+      "npc_number": 2,
+      "character": "Shamino",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，溫厚沉穩，帶些歷練感，語速從容。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "僧侶們來了並把我帶到這裡，說我在這裡是非常重要的事。"
+    },
+    "shazzana": {
+      "npc_number": 74,
+      "character": "Shazzana",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女聲，音色明亮而有穿透力，俐落果斷，節奏稍快。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "你殺了哥布林國王 Pomdirgun 。太棒了！"
+    },
+    "shmed": {
+      "npc_number": 75,
+      "character": "Shmed",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中低音，溫和有親和力，語尾放鬆，節奏自然。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "所有蒙利多城人必須通過考驗才能被授予騎士頭銜。"
+    },
+    "simon": {
+      "npc_number": 76,
+      "character": "Simon",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男低音，共鳴深而不誇張，態度堅定，語速從容。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "沒錯。我在散步。有時候我想運動一下，享受新鮮空氣。"
+    },
+    "siranush": {
+      "npc_number": 182,
+      "character": "Siranush",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女中音，溫暖圓潤，咬字清楚，語氣沉著，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "如果你願意承擔我請求的任務，我將以巨蛇項鍊作為回報。"
+    },
+    "smithzhorse": {
+      "npc_number": 277,
+      "character": "Smithzhorse",
+      "gender": "male",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年男聲，中音清亮，反應敏捷，咬字清楚，節奏稍快。 馬匹角色仍以清晰可懂的人聲說話，帶少量符合角色的粗糙或鼻腔質感，不模仿動物叫聲。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "smudge": {
+      "npc_number": 261,
+      "character": "Smudge",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男低音，共鳴深而不誇張，態度堅定，語速從容。 貓角色仍以清晰可懂的人聲說話，帶少量符合角色的粗糙或鼻腔質感，不模仿動物叫聲。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "sonar": {
+      "npc_number": 276,
+      "character": "Sonar",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 狼角色仍以清晰可懂的人聲說話，帶少量符合角色的粗糙或鼻腔質感，不模仿動物叫聲。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "spektor": {
+      "npc_number": 77,
+      "character": "Spektor",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，音色沉穩厚實，吐字俐落，語速中等。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "你沒有 30 Monetari ！你想騙我嗎！呸！"
+    },
+    "standarr": {
+      "npc_number": 78,
+      "character": "Standarr",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音略帶沙啞，質樸直接，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我是盔甲匠 Standarr 。你找我有什麼事？"
+    },
+    "stefano": {
+      "npc_number": 168,
+      "character": "Stefano",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "讓我把這個給你，作為我對你救命之恩的崇高敬意的象徵。"
+    },
+    "steve_powers": {
+      "npc_number": 258,
+      "character": "Steve Powers",
+      "gender": "female",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年女聲，音色明亮而有穿透力，俐落果斷，節奏稍快。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "super_goblin": {
+      "npc_number": 256,
+      "character": "Super Goblin",
+      "gender": "male",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年男中音，音色沉穩厚實，吐字俐落，語速中等。 帶些粗礪、鼻腔共鳴和狡黠感，但每個字仍清楚可辨。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "templar": {
+      "npc_number": 79,
+      "character": "Templar",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音略帶沙啞，質樸直接，節奏平穩。 帶些粗礪、鼻腔共鳴和狡黠感，但每個字仍清楚可辨。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "但我不能和陌生人談論這些事情。你可能是他們的間諜…"
+    },
+    "thoxa": {
+      "npc_number": 211,
+      "character": "Thoxa",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女中音，溫暖圓潤，咬字清楚，語氣沉著，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我現在必須走了，免得那些反對我的人發現我來過這裡。"
+    },
+    "topo": {
+      "npc_number": 32,
+      "character": "Topo",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中高音，斯文清晰，語氣克制，節奏均勻。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "天啊，我不知道…這看起來不像我以前見過的任何東西。"
+    },
+    "torrissio": {
+      "npc_number": 33,
+      "character": "Torrissio",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男低音，共鳴深而不誇張，態度堅定，語速從容。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "畢竟， Columna 比你所能指望的更像個女人。"
+    },
+    "vasculio": {
+      "npc_number": 294,
+      "character": "Vasculio",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，低沉粗礪但吐字清楚，氣勢強，語速稍慢。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "vasel": {
+      "npc_number": 36,
+      "character": "Vasel",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男低音，共鳴深而不誇張，態度堅定，語速從容。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "與你在這裡能找到的東西相比，蛇就顯得令人愉快多了…"
+    },
+    "voldin": {
+      "npc_number": 51,
+      "character": "Voldin",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我們當然這麼做了，祭司。男人總是比弱女子更有優勢…"
+    },
+    "watson": {
+      "npc_number": 282,
+      "character": "Watson",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "wilfred": {
+      "npc_number": 45,
+      "character": "Wilfred",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中音略帶沙啞，質樸直接，節奏平穩。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "不像我那兄弟 Argus，他竟然跑回家來接管客棧。"
+    },
+    "xenka": {
+      "npc_number": 215,
+      "character": "Xenka",
+      "gender": "female",
+      "gender_source": "manual cast override based on SI character identity; verify against in-game presentation",
+      "voice_desc_zh": "成年女中音，略帶沙啞，成熟自信，吐字俐落，語速從容。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "還不如試圖站在一塊落下的巨石下，命令它停下來。"
+    },
+    "yearl": {
+      "npc_number": 267,
+      "character": "Yearl",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": ""
+    },
+    "yelinda": {
+      "npc_number": 55,
+      "character": "Yelinda",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女中音，溫暖圓潤，咬字清楚，語氣沉著，節奏平穩。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "我很高興你來了…但善良的吟遊詩人 Iolo 呢？"
+    },
+    "yenani": {
+      "npc_number": 148,
+      "character": "Yenani",
+      "gender": "female",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年女低中音，柔和沉靜，聲線穩定，節奏舒緩。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "記住，猿怪一族欠你的人情。也許有一天我們能報答你。"
+    },
+    "zhelkas": {
+      "npc_number": 170,
+      "character": "Zhelkas",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男中音，帶一點鼻腔共鳴，機敏健談，節奏活潑。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "你說你從試煉中回來了，正如夢境中說英雄會做的那樣。"
+    },
+    "zulith": {
+      "npc_number": 61,
+      "character": "Zulith",
+      "gender": "male",
+      "gender_source": "SI npc.dat tf_sex bit 9; matched stored NPC name",
+      "voice_desc_zh": "成年男聲，中高音，斯文清晰，語氣克制，節奏均勻。 帶輕微異族感，音色自然不誇張，避免卡通化。 使用台灣國語，不捲舌，咬字清楚；不使用方言腔、廣東話口音或北京兒化音。",
+      "ref_zh_text": "沒見過這個人，我對他沒什麼好說的。他需要刮鬍子了。"
+    }
+  }
+}

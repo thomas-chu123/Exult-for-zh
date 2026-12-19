@@ -223,7 +223,7 @@ def main(all_npcs=False):
     description = "Render fixed Serpent Isle dialogue for all identifiable NPCs." if all_npcs else __doc__
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--usecode", type=Path, required=True)
-    default_refs = Path("voice/si/refs" if all_npcs else "voice/si/reference_candidates")
+    default_refs = Path("voice/si/reference_candidates")
     parser.add_argument("--refs", type=Path, default=default_refs,
                         help="Directory containing *_ref.wav and transcripts.json")
     parser.add_argument("--backend", choices=MODELS, default="mlx")
@@ -248,7 +248,7 @@ def main(all_npcs=False):
     if all_npcs:
         print("Excluded rows/keys:", dict(skipped))
     model_name = args.model or MODELS[args.backend]
-    scope = "all_npcs" if all_npcs else "companions_full"
+    scope = "all_npcs" if all_npcs else "party_subset"
     if args.output is None:
         suffix = "_cuda" if args.backend == "cuda" else ""
         args.output = Path("voice/si") / (scope + suffix)
@@ -335,7 +335,9 @@ def main(all_npcs=False):
 
     audio_output = args.output / "zh"
     audio_output.mkdir(exist_ok=True)
-    if all(valid_wav(audio_output / job["filename"]) for job in jobs):
+    completed = sum(valid_wav(audio_output / job["filename"]) for job in jobs)
+    print(f"{completed}/{len(jobs)} clips already complete; {len(jobs) - completed} pending.")
+    if completed == len(jobs):
         print("All candidate clips already generated.")
         return
     render = load_renderer(args.backend, model_name, args.device, refs)
