@@ -19,6 +19,7 @@ MODELS = {
 }
 SI_HEADERS = Path(__file__).resolve().parents[3] / "content/sifixes/src/header/si"
 LANGUAGE = "chinese"
+REFERENCE_ALIASES = {"d_byrin": "byrin"}
 
 
 def si_companions():
@@ -66,6 +67,42 @@ def si_dialogue_function(function):
                 opcode, args = "calli", (4, *args[1:])
         instructions.append((address, raw, opcode, args, comment))
     return {**function, "instructions": instructions}
+
+
+def is_farewell_text(text):
+    try:
+        text = text.encode("latin-1").decode("utf-8")
+    except UnicodeError:
+        pass
+    text = text.casefold()
+    return any(term in text for term in (
+        "another time", "some other time", "some other night", "come again",
+        "goodbye", "farewell", "good night", "see you", "take care",
+        "改天", "下次", "再見", "再见", "晚安", "保重", "後會有期", "后会有期",
+        "回頭見", "回头见", "告辭", "告辞", "歡迎再來", "欢迎再来",
+    ))
+
+
+def is_target_finite_variant(row, variants):
+    """Keep fixed inquiry choices and finite farewell templates only."""
+    option_groups = row.get("finite_var_options") or []
+    question_marks = ("?", "？")
+    is_inquiry_choice = bool(option_groups) and all(
+        options and all(
+            _decode_usecode_text(option).rstrip().endswith(question_marks)
+            for option in options
+        )
+        for options in option_groups
+    )
+    is_farewell = any(is_farewell_text(text) for text in [row["text"], *variants])
+    return is_inquiry_choice or is_farewell
+
+
+def _decode_usecode_text(text):
+    try:
+        return text.encode("latin-1").decode("utf-8")
+    except UnicodeError:
+        return text
 
 
 def dialogue_jobs(data, all_npcs=False):
@@ -130,6 +167,9 @@ def dialogue_jobs(data, all_npcs=False):
                 if not variants:
                     skipped["dynamic_rows"] += 1
                     continue
+                if not is_target_finite_variant(row, variants):
+                    skipped["finite_out_of_scope_rows"] += 1
+                    continue
                 texts = variants
                 has_variant_key = True
                 skipped["expanded_finite_rows"] += 1
@@ -147,6 +187,9 @@ def dialogue_jobs(data, all_npcs=False):
                 skipped["unresolved_speaker_rows"] += 1
                 continue
             if all_npcs and function_id not in npc_functions:
+                if not is_target_finite_variant(row, texts) and not is_farewell_text(row["text"]):
+                    skipped["shared_out_of_scope_rows"] += 1
+                    continue
                 skipped["shared_function_rows"] += 1
             offset_key = usecode._norm_offset_key(row["offset_key"])
             if not re.fullmatch(r"[0-9a-f]+(?:_[0-9a-f]+)*", offset_key):
@@ -172,6 +215,10 @@ def dialogue_jobs(data, all_npcs=False):
                         variant_suffix = f"_v{digest}"
                     filename = f"{function_id:04x}_{offset_key}_{row['segment']}{variant_suffix}_npc{number}.wav"
                     job = {"npc": npcs[number], "text": text, "filename": filename}
+                    if has_variant_key:
+                        job["finite_variant"] = True
+                    if all_npcs and function_id not in npc_functions:
+                        job["speaker_source"] = "caller_graph"
                     if filename in jobs and jobs[filename] != job:
                         if not all_npcs:
                             raise ValueError(f"Conflicting dialogue for {filename}")
@@ -285,12 +332,21 @@ def main(all_npcs=False):
     parser.add_argument("--dry-run", action="store_true", help="Count and list jobs without loading the model")
     parser.add_argument("--merge-existing", action="store_true",
                         help="Append newly extracted jobs to an existing compatible manifest")
+    parser.add_argument("--targeted-fixes-only", action="store_true",
+                        help="With --merge-existing, generate only finite variants and shared-function attributions")
+    parser.add_argument("--skip-unassigned", action="store_true",
+                        help="Skip selected NPCs that have no matching reference voice")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
 
     data = args.usecode.read_bytes()
     jobs, skipped = dialogue_jobs(data, all_npcs=all_npcs)
+    if args.targeted_fixes_only:
+        if not args.merge_existing:
+            parser.error("--targeted-fixes-only requires --merge-existing")
+        jobs = [job for job in jobs if job.get("finite_variant")
+                or job.get("speaker_source") == "caller_graph"]
     counts = Counter(job["npc"] for job in jobs)
     for name, count in sorted(counts.items()):
         print(f"{name}: {count} candidate clips")
@@ -302,6 +358,13 @@ def main(all_npcs=False):
     if args.output is None:
         suffix = "_cuda" if args.backend == "cuda" else ""
         args.output = Path("voice/si") / (scope + suffix)
+    manifest_path = args.output / "manifest.json"
+    existing_manifest = None
+    if args.merge_existing and manifest_path.exists():
+        try:
+            existing_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            parser.error(f"cannot read existing manifest: {exc}")
     if args.dry_run:
         for job in jobs:
             print(f"{job['filename']} {job['text']}")
@@ -323,21 +386,35 @@ def main(all_npcs=False):
             casting = json.loads(args.casting.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
             parser.error(f"cannot read casting file: {exc}")
+        existing_casting = (existing_manifest or {}).get("casting", {})
         if not isinstance(casting, dict) or any(
-            name not in counts or not isinstance(ref, str) for name, ref in casting.items()
+            (name not in counts and name not in existing_casting) or not isinstance(ref, str)
+            for name, ref in casting.items()
         ):
             parser.error("--casting must map listed SI NPC slugs to reference names")
 
     assignments = {}
     for name in counts:
-        ref = casting.get(name)
+        ref = casting.get(name) or (existing_manifest or {}).get("casting", {}).get(name)
+        if ref is None:
+            alias = REFERENCE_ALIASES.get(name)
+            if alias in transcripts:
+                ref = alias
         if ref is None:
             ref = name if name in transcripts or not all_npcs else args.fallback_ref
         assignments[name] = ref
     missing = sorted(name for name, ref in assignments.items() if ref is None)
     if missing:
-        parser.error(f"{len(missing)} NPCs need a reference, e.g. {', '.join(missing[:8])}; "
-                     "use --casting or explicitly set --fallback-ref")
+        if not args.skip_unassigned:
+            parser.error(f"{len(missing)} NPCs need a reference, e.g. {', '.join(missing[:8])}; "
+                         "use --casting, --skip-unassigned, or explicitly set --fallback-ref")
+        jobs = [job for job in jobs if job["npc"] not in missing]
+        assignments = {name: ref for name, ref in assignments.items() if ref is not None}
+        counts = Counter(job["npc"] for job in jobs)
+        if all_npcs:
+            skipped["unassigned_reference_npcs"] = len(missing)
+    if not jobs:
+        parser.error("no candidate dialogue found after reference filtering")
 
     refs = {}
     for ref in sorted(set(assignments.values())):
@@ -374,19 +451,34 @@ def main(all_npcs=False):
         manifest["casting"] = assignments
         manifest["excluded"] = dict(skipped)
     args.output.mkdir(parents=True, exist_ok=True)
-    manifest_path = args.output / "manifest.json"
     if manifest_path.exists():
         existing_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         if existing_manifest != manifest:
             if not args.merge_existing:
                 parser.error("the output manifest differs from these inputs; choose a new --output directory or use --merge-existing")
-            invariant_keys = ("model", "language", "backend", "references", "casting")
+            invariant_keys = ("model", "language", "backend")
             if any(existing_manifest.get(key) != manifest.get(key) for key in invariant_keys):
-                parser.error("--merge-existing requires the same model, language, references, and casting")
+                parser.error("--merge-existing requires the same model, language, and backend")
+            merged_references = dict(existing_manifest.get("references", {}))
+            for name, reference in manifest.get("references", {}).items():
+                previous = merged_references.get(name)
+                if previous is not None and previous != reference:
+                    parser.error(f"reference changed for {name}; use a new --output directory")
+                merged_references[name] = reference
+            manifest["references"] = merged_references
+            if all_npcs:
+                merged_casting = dict(existing_manifest.get("casting", {}))
+                for name, reference in manifest.get("casting", {}).items():
+                    previous = merged_casting.get(name)
+                    if previous is not None and previous != reference:
+                        parser.error(f"casting changed for {name}; use a new --output directory")
+                    merged_casting[name] = reference
+                manifest["casting"] = merged_casting
             merged = {job["filename"]: job for job in existing_manifest.get("jobs", [])}
             for job in manifest["jobs"]:
                 previous = merged.get(job["filename"])
-                if previous is not None and previous != job:
+                core_fields = ("filename", "npc", "text")
+                if previous is not None and any(previous.get(key) != job.get(key) for key in core_fields):
                     parser.error(f"existing job differs for {job['filename']}; use a new --output directory")
                 merged[job["filename"]] = job
             manifest["jobs"] = [merged[name] for name in sorted(merged)]

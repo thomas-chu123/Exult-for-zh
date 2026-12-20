@@ -1047,6 +1047,11 @@ def extract_say_lines(func):
                     'addsv_labels': addsv_labels,
                     'var_info': say_var_info,
                     'text_variants': text_variants,
+                    'finite_var_options': (
+                        [finite_string_options(var_sources, value)
+                         for typ, value, _text in accum if typ == 'addsv']
+                        if has_var else []
+                    ),
                     'is_book': is_book,
                     'speaker': seg_speaker,
                     'speaker_func_id': current_face_npc,

@@ -148,11 +148,12 @@ python tools/voice_acting/si/generate_all_npc_voices.py \
   --usecode "$si_usecode" --dry-run
 ```
 
-要把新抽取的固定變體增量加入既有輸出，保留已完成的 WAV 並只生成新增檔案，可加 `--merge-existing`。模型、語言、參考音和 casting 必須與既有 manifest 相同。
+要把固定詢價候選和共用函式告別台詞增量加入既有輸出，保留已完成的 WAV 並只生成這些目標檔案，可加 `--merge-existing --targeted-fixes-only`。模型、語言和 backend 必須與既有 manifest 相同；既有 casting 會沿用。沒有參考音的 NPC 預設會停止；若要先產生其餘有 casting 的台詞，可加 `--skip-unassigned`。
 
 ```bash
 python tools/voice_acting/si/generate_all_npc_voices.py \
-  --usecode "$si_usecode" --backend cuda --merge-existing
+  --usecode "$si_usecode" --backend cuda \
+  --merge-existing --targeted-fixes-only --skip-unassigned
 ```
 
 預設從 `voice/si/reference_candidates/` 按 NPC slug 尋找同名參考音，例如 `iolo` 讀 `iolo_ref.wav` 和 `transcripts.json` 的 `iolo.ref_text`。要改用較早的三位聲線，將 `--refs` 指向 `voice/si/reference_candidates_old/`，再以 `--casting` 將 NPC 指派至 `iolo_legacy`、`dupre_legacy`、`gwenno_legacy`。要共用主要候選聲線，可用 `--casting` 指定 JSON 物件，例如 `{"marsten": "dupre"}`。以預覽列出的 slug 為準。要快速試作，也可明確加 `--fallback-ref dupre`，讓沒有指定聲線的 NPC 暫用 Dupre 的參考；工程驗收後再按類型分配聲線。
