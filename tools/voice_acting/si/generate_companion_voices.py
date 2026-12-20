@@ -85,6 +85,7 @@ def dialogue_jobs(data, all_npcs=False):
     conflicting = set()
     skipped = Counter()
     found = set()
+    records = []
     offset = usecode.skip_symbol_table(data, 0)
     npc_functions = {0x400 + number: number for number in npcs if number < 256}
     while offset < len(data):
@@ -92,43 +93,90 @@ def dialogue_jobs(data, all_npcs=False):
         if not offset < end <= len(data):
             raise ValueError(f"Invalid function at byte {offset}")
         offset = end
+        records.append((function_id, body, extended))
+
+    disassembled = {
+        fid: usecode.disassemble_function(fid, body, extended)
+        for fid, body, extended in records
+    }
+    callers_of = usecode.build_caller_map(disassembled) if all_npcs else {}
+
+    def caller_npc_numbers(function_id, visiting=None):
+        """Find NPC-owned callers for shared helper functions."""
+        direct = npc_functions.get(function_id)
+        if direct is not None:
+            return {direct}
+        visiting = set() if visiting is None else visiting
+        if function_id in visiting:
+            return set()
+        visiting.add(function_id)
+        found_numbers = set()
+        for caller_id in callers_of.get(function_id, ()):
+            found_numbers.update(caller_npc_numbers(caller_id, visiting.copy()))
+        return found_numbers
+
+    for function_id, _body, _extended in records:
         if not all_npcs and function_id not in npc_functions:
             continue
         found.add(function_id)
-        function = si_dialogue_function(usecode.disassemble_function(function_id, body, extended))
+        function = si_dialogue_function(disassembled[function_id])
         if function is None:
             continue
         for row in usecode.extract_say_lines(function):
+            texts = [row["text"]]
+            has_variant_key = False
             if row["has_var"]:
-                skipped["dynamic_rows"] += 1
-                continue
+                variants = row.get("text_variants")
+                if not variants:
+                    skipped["dynamic_rows"] += 1
+                    continue
+                texts = variants
+                has_variant_key = True
+                skipped["expanded_finite_rows"] += 1
+                skipped["expanded_finite_variants"] += len(variants)
             speaker = row["speaker_func_id"]
             if speaker == function_id:
-                number = npc_functions.get(function_id)
+                numbers = {npc_functions[function_id]} if function_id in npc_functions else caller_npc_numbers(function_id)
             else:
                 number = faces.get(speaker, speaker - 0x400 if speaker > 0x400 else None)
-            if number not in npcs or (not all_npcs and number != npc_functions[function_id]):
+                numbers = {number} if number in npcs else set()
+                if not numbers and all_npcs:
+                    numbers = caller_npc_numbers(function_id)
+            numbers = {number for number in numbers if number in npcs}
+            if not numbers or (not all_npcs and numbers != {npc_functions[function_id]}):
                 skipped["unresolved_speaker_rows"] += 1
                 continue
+            if all_npcs and function_id not in npc_functions:
+                skipped["shared_function_rows"] += 1
             offset_key = usecode._norm_offset_key(row["offset_key"])
             if not re.fullmatch(r"[0-9a-f]+(?:_[0-9a-f]+)*", offset_key):
                 skipped["invalid_offset_rows"] += 1
                 continue
-            try:
-                text = row["text"].encode("latin-1").decode("utf-8").strip().strip("「」")
-            except UnicodeError:
-                skipped["invalid_text_rows"] += 1
-                continue
-            if not text or re.search(r"[<>~*]", text):
-                skipped["invalid_text_rows"] += 1
-                continue
-            filename = f"{function_id:04x}_{offset_key}_{row['segment']}_npc{number}.wav"
-            job = {"npc": npcs[number], "text": text, "filename": filename}
-            if filename in jobs and jobs[filename] != job:
-                if not all_npcs:
-                    raise ValueError(f"Conflicting dialogue for {filename}")
-                conflicting.add(filename)
-            jobs[filename] = job
+            for number in sorted(numbers):
+                for text in texts:
+                    try:
+                        text = text.encode("latin-1").decode("utf-8").strip().strip("「」")
+                    except UnicodeError:
+                        skipped["invalid_text_rows"] += 1
+                        continue
+                    if not text or re.search(r"[<>~*]", text):
+                        skipped["invalid_text_rows"] += 1
+                        continue
+                    variant_suffix = ""
+                    if has_variant_key:
+                        # Match VoiceActingManager's 32-bit FNV-1a variant key.
+                        digest_value = 2166136261
+                        for byte in text.encode("utf-8"):
+                            digest_value = ((digest_value ^ byte) * 16777619) & 0xffffffff
+                        digest = f"{digest_value:08x}"
+                        variant_suffix = f"_v{digest}"
+                    filename = f"{function_id:04x}_{offset_key}_{row['segment']}{variant_suffix}_npc{number}.wav"
+                    job = {"npc": npcs[number], "text": text, "filename": filename}
+                    if filename in jobs and jobs[filename] != job:
+                        if not all_npcs:
+                            raise ValueError(f"Conflicting dialogue for {filename}")
+                        conflicting.add(filename)
+                    jobs[filename] = job
 
     if not all_npcs:
         missing = sorted(npcs[number] for function_id, number in npc_functions.items() if function_id not in found)
@@ -235,6 +283,8 @@ def main(all_npcs=False):
         parser.add_argument("--fallback-ref", help="Explicit shared reference name for unassigned NPCs")
     parser.add_argument("--limit", type=int, help="Maximum number of missing files to render")
     parser.add_argument("--dry-run", action="store_true", help="Count and list jobs without loading the model")
+    parser.add_argument("--merge-existing", action="store_true",
+                        help="Append newly extracted jobs to an existing compatible manifest")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
@@ -326,8 +376,21 @@ def main(all_npcs=False):
     args.output.mkdir(parents=True, exist_ok=True)
     manifest_path = args.output / "manifest.json"
     if manifest_path.exists():
-        if json.loads(manifest_path.read_text(encoding="utf-8")) != manifest:
-            parser.error("the output manifest differs from these inputs; choose a new --output directory")
+        existing_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if existing_manifest != manifest:
+            if not args.merge_existing:
+                parser.error("the output manifest differs from these inputs; choose a new --output directory or use --merge-existing")
+            invariant_keys = ("model", "language", "backend", "references", "casting")
+            if any(existing_manifest.get(key) != manifest.get(key) for key in invariant_keys):
+                parser.error("--merge-existing requires the same model, language, references, and casting")
+            merged = {job["filename"]: job for job in existing_manifest.get("jobs", [])}
+            for job in manifest["jobs"]:
+                previous = merged.get(job["filename"])
+                if previous is not None and previous != job:
+                    parser.error(f"existing job differs for {job['filename']}; use a new --output directory")
+                merged[job["filename"]] = job
+            manifest["jobs"] = [merged[name] for name in sorted(merged)]
+            manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     elif (args.output / "zh").exists():
         parser.error("the output has no manifest; choose a new --output directory")
     else:

@@ -31,6 +31,7 @@
 #include "utils.h"
 
 #include <chrono>
+#include <cstdint>
 #include <cstdio>
 #include <ctime>
 #include <iomanip>
@@ -45,6 +46,37 @@ std::string  VoiceActingManager::idx_path;
 std::vector<VoiceActingManager::VoicePackedEntry> VoiceActingManager::index;
 std::ifstream VoiceActingManager::pak_stream;
 static std::string packed_lang;  // language currently loaded in packed index
+
+/*
+ *  Return a stable key for finite addsv variants. The generator hashes the
+ *  same UTF-8 text after stripping the outer Chinese quote marks.
+ */
+static string voice_variant_suffix(const char* text) {
+	string value = text ? text : "";
+	while (!value.empty() && (value.front() == ' ' || value.front() == '\t'
+							 || value.front() == '\r' || value.front() == '\n')) {
+		value.erase(value.begin());
+	}
+	while (!value.empty() && (value.back() == ' ' || value.back() == '\t'
+							 || value.back() == '\r' || value.back() == '\n')) {
+		value.pop_back();
+	}
+	static const string open_quote  = "\xE3\x80\x8C";
+	static const string close_quote = "\xE3\x80\x8D";
+	while (value.size() >= open_quote.size() + close_quote.size()
+		   && value.compare(0, open_quote.size(), open_quote) == 0
+		   && value.compare(value.size() - close_quote.size(), close_quote.size(), close_quote) == 0) {
+		value.erase(value.size() - close_quote.size());
+		value.erase(0, open_quote.size());
+	}
+	std::uint32_t hash = 2166136261u;
+	for (unsigned char c : value) {
+		hash = (hash ^ c) * 16777619u;
+	}
+	char suffix[16];
+	std::snprintf(suffix, sizeof(suffix), "_v%08x", hash);
+	return suffix;
+}
 
 std::ofstream VoiceActingManager::log_file;
 std::string   VoiceActingManager::session_id;
@@ -508,6 +540,7 @@ bool VoiceActingManager::play_for_conversation(
 				 << ", offset " << offset_key << ", segment " << segment << std::endl;
 		}
 	}
+	const string variant_base = base + voice_variant_suffix(text);
 
 	// Try packed archive first.
 	if (use_packed) {
@@ -517,6 +550,20 @@ bool VoiceActingManager::play_for_conversation(
 		const bool avatar_pack = speaker_abs_pack == 356
 								|| (speaker_npc == 0 && caller_npc == 0);
 		const int caller_abs_pack = caller_npc < 0 ? -caller_npc : caller_npc;
+		if (avatar_pack) {
+			candidates.push_back(variant_base + get_avatar_voice_suffix());
+		}
+		if (speaker_npc != 0) {
+			char npc_suffix[16];
+			std::snprintf(npc_suffix, sizeof(npc_suffix), "_npc%d", speaker_abs_pack);
+			candidates.push_back(variant_base + npc_suffix);
+		}
+		if (!avatar_pack && caller_npc != 0 && caller_abs_pack != speaker_abs_pack) {
+			char npc_suffix[16];
+			std::snprintf(npc_suffix, sizeof(npc_suffix), "_npc%d", caller_abs_pack);
+			candidates.push_back(variant_base + npc_suffix);
+		}
+		candidates.push_back(variant_base);
 		if (avatar_pack) {
 			candidates.push_back(base + get_avatar_voice_suffix());
 		}
@@ -564,7 +611,10 @@ bool VoiceActingManager::play_for_conversation(
 
 	if (avatar_speaker) {
 		const string avatar_suffix = get_avatar_voice_suffix();
-		exists = find_voice_file(base + avatar_suffix, path);
+		exists = find_voice_file(variant_base + avatar_suffix, path);
+		if (!exists) {
+			exists = find_voice_file(base + avatar_suffix, path);
+		}
 		if (exists) {
 			filename = path.substr(path.find_last_of("/\\") + 1);
 		}
@@ -574,7 +624,10 @@ bool VoiceActingManager::play_for_conversation(
 		std::snprintf(npc_suffix, sizeof(npc_suffix), "_npc%d",
 					  speaker_abs);
 		if (!exists) {
-			exists = find_voice_file(base + npc_suffix, path);
+			exists = find_voice_file(variant_base + npc_suffix, path);
+			if (!exists) {
+				exists = find_voice_file(base + npc_suffix, path);
+			}
 			if (exists) {
 				// Reflect the actual extension resolved (.ogg or .wav) in the
 				// log, so auditing can distinguish compressed vs. raw builds.
@@ -592,7 +645,10 @@ bool VoiceActingManager::play_for_conversation(
 		&& caller_abs != speaker_abs) {
 		char npc_suffix[16];
 		std::snprintf(npc_suffix, sizeof(npc_suffix), "_npc%d", caller_abs);
-		exists = find_voice_file(base + npc_suffix, path);
+		exists = find_voice_file(variant_base + npc_suffix, path);
+		if (!exists) {
+			exists = find_voice_file(base + npc_suffix, path);
+		}
 		if (exists) {
 			filename = path.substr(path.find_last_of("/\\") + 1);
 		}
@@ -600,7 +656,10 @@ bool VoiceActingManager::play_for_conversation(
 
 	// Fall back to generic file.
 	if (!exists) {
-		exists = find_voice_file(base, path);
+		exists = find_voice_file(variant_base, path);
+		if (!exists) {
+			exists = find_voice_file(base, path);
+		}
 		if (exists) {
 			filename = path.substr(path.find_last_of("/\\") + 1);
 		} else {

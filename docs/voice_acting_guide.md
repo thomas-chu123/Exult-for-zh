@@ -39,7 +39,7 @@ Exult 支援為遊戲對話加入語音功能。語音系統會在 NPC 說話時
 語音檔案的檔名由 usecode 資訊自動組合而成，格式如下：
 
 ```
-<funcID>_<offsetKey>_<segment>[_(npc<N>|avatar_<gender>)][.ogg|.wav]
+<funcID>_<offsetKey>_<segment>[_v<textHash>][_(npc<N>|avatar_<gender>)][.ogg|.wav]
 ```
 
 各欄位說明：
@@ -51,6 +51,7 @@ Exult 支援為遊戲對話加入語音功能。語音系統會在 NPC 說話時
 | `segment` | 分段編號（從 0 開始），一段對話可能被分割成多個語音 | `0` |
 | `npc<N>` | NPC 專屬語音，N 為 NPC 編號 | `npc286` |
 | `avatar_<gender>` | Avatar 專屬語音，依角色性別 | `avatar_male` 或 `avatar_female` |
+| `v<textHash>` | 有限動態選項的文字辨識碼，避免同一組 offset 的多個完整句子共用檔名 | `v1a2b3c4d` |
 
 ### 搜索優先順序
 

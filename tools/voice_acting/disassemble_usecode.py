@@ -557,6 +557,8 @@ def trace_variable_sources(func):
     tos_type = None   # 'string' | 'number' | 'label' | 'extern' | 'copy' | 'bool' | 'empty' | 'unknown'
     tos_value = None  # the string value, number value, extern id, or None
     tos_label = None  # '<PLAYER_NAME>', '<HONORIFIC>', '<PRONOUN>', or None
+    prior_push = None
+    previous_was_push = False
 
     def emit(var_idx):
         nonlocal tos_type, tos_value, tos_label
@@ -576,6 +578,13 @@ def trace_variable_sources(func):
         tos_label = None
 
     for addr, raw_bytes, name, params, comment in instructions:
+        if name in ('pushs', 'push', 'pushi', 'pushb', 'call', 'calli', 'callis'):
+            prior_push = ({'type': tos_type, 'value': tos_value, 'label': tos_label}
+                          if previous_was_push and tos_type is not None else None)
+            previous_was_push = True
+        elif name != 'add':
+            prior_push = None
+            previous_was_push = False
         if name == 'pushs' and params:
             s = strings.get(params[0], None)
             if s is not None and s:
@@ -594,12 +603,31 @@ def trace_variable_sources(func):
             var_idx = params[0]
             srcs = var_sources.get(var_idx, [])
             if srcs:
-                # Copy the most recent source info
-                tos_type = srcs[-1]['type'] if srcs else 'unknown'
-                tos_value = srcs[-1]['value'] if srcs else None
-                tos_label = srcs[-1].get('label') if srcs else None
-                if tos_type != 'unknown':
-                    tos_type = 'copy'
+                options = []
+                only_strings = True
+                for source in srcs:
+                    if source['type'] == 'string':
+                        values = [source.get('value') or '']
+                    elif source['type'] == 'string_options':
+                        values = source.get('value', [])
+                    elif source['type'] == 'empty':
+                        values = ['']
+                    else:
+                        only_strings = False
+                        continue
+                    for value in values:
+                        if value not in options:
+                            options.append(value)
+                if only_strings and options:
+                    tos_type = 'string_options'
+                    tos_value = options
+                    tos_label = None
+                else:
+                    tos_type = srcs[-1]['type']
+                    tos_value = srcs[-1]['value']
+                    tos_label = srcs[-1].get('label')
+                    if tos_type != 'unknown':
+                        tos_type = 'copy'
             else:
                 tos_type = 'unknown'
                 tos_value = None
@@ -642,6 +670,21 @@ def trace_variable_sources(func):
             tos_type = 'unknown'
             tos_value = None
             tos_label = None
+        elif name == 'add':
+            right_type, right_value = tos_type, tos_value
+            if prior_push and prior_push['type'] in ('string', 'string_options') \
+                    and right_type in ('string', 'string_options'):
+                left_values = prior_push['value'] if prior_push['type'] == 'string_options' else [prior_push['value']]
+                right_values = right_value if right_type == 'string_options' else [right_value]
+                tos_type = 'string_options'
+                tos_value = list(dict.fromkeys(left + right for left in left_values for right in right_values))
+                tos_label = None
+            else:
+                tos_type = 'unknown'
+                tos_value = None
+                tos_label = None
+            prior_push = None
+            previous_was_push = False
         elif name == 'pop' and params:
             emit(params[0])
         elif name == 'popf' and params:
@@ -711,13 +754,18 @@ def resolve_var_values(var_sources, var_idx):
             v = v.rstrip()
         return v
 
-    if types == {'string'} or types == {'empty', 'string'} or types == {'string', 'empty'}:
+    if types <= {'string', 'string_options', 'empty'} and types & {'string', 'string_options'}:
         # All literal strings — prefer the first in linear instruction order,
         # which is the fall-through (default) branch value for runtime-variant
         # variables (e.g. IsPlayerFemale → "Abraham"/"Elizabeth"). The longest
         # string is NOT the default situation: it picked "Elizabeth" for
         # Tseramed's var6 (should be "Abraham") and "she" for a male-only NPC.
-        candidates = [s['value'] for s in srcs if s['type'] == 'string' and s['value']]
+        candidates = []
+        for source in srcs:
+            if source['type'] == 'string' and source.get('value'):
+                candidates.append(source['value'])
+            elif source['type'] == 'string_options':
+                candidates.extend(value for value in source.get('value', []) if value)
         if candidates:
             best = _clean(candidates[0])
             return (best, '', False)  # ZH will be translated from the resolved EN
@@ -740,7 +788,12 @@ def resolve_var_values(var_sources, var_idx):
 
     # Check for mixed: some strings, some empty (branch-dependent)
     # Return the fall-through (default) value: first string in linear order
-    candidates = [s['value'] for s in srcs if s['type'] == 'string' and s['value']]
+    candidates = []
+    for source in srcs:
+        if source['type'] == 'string' and source.get('value'):
+            candidates.append(source['value'])
+        elif source['type'] == 'string_options':
+            candidates.extend(value for value in source.get('value', []) if value)
     if candidates:
         best = _clean(candidates[0])
         return (best, '', False)
@@ -782,6 +835,63 @@ def build_var_indices_for_say(accum, var_sources):
                 'fallback': is_fallback,
             })
     return var_info
+
+
+def finite_string_options(var_sources, var_idx):
+    """Return every statically-known string value for a variable, or None.
+
+    Variables with numbers, extern results, copies we cannot resolve, or any
+    other runtime-dependent source are intentionally not considered finite.
+    """
+    sources = var_sources.get(var_idx, [])
+    if not sources or any(s.get('type') not in ('string', 'string_options', 'empty') for s in sources):
+        return None
+    values = []
+    for source in sources:
+        source_values = source.get('value') or ''
+        if source.get('type') == 'string_options':
+            source_values = source_values if isinstance(source_values, list) else []
+        else:
+            source_values = [source_values]
+        for value in source_values:
+            if value not in values:
+                values.append(value)
+    return values or None
+
+
+def finite_text_variants(accum, var_sources, limit=64):
+    """Expand a say template only when every addsv has finite string sources."""
+    choices = []
+    for typ, value, text in accum:
+        if typ == 'addsv':
+            options = finite_string_options(var_sources, value)
+            if options is None:
+                return None
+            choices.append(options)
+    if not choices:
+        return None
+
+    count = 1
+    for options in choices:
+        count *= len(options)
+        if count > limit:
+            return None
+
+    variants = []
+    def visit(index, selected):
+        if index == len(choices):
+            selected_iter = iter(selected)
+            parts = [text if typ == 'addsi' else next(selected_iter)
+                     for typ, _value, text in accum]
+            rendered = ''.join(parts).strip().strip('「」')
+            if rendered and rendered not in variants:
+                variants.append(rendered)
+            return
+        for option in choices[index]:
+            visit(index + 1, selected + [option])
+
+    visit(0, [])
+    return variants or None
 
 
 def detect_book_mode(func):
@@ -899,6 +1009,7 @@ def extract_say_lines(func):
 
             # Resolve variables for this say-line
             say_var_info = build_var_indices_for_say(accum, var_sources) if has_var else []
+            text_variants = finite_text_variants(accum, var_sources) if has_var else None
 
             # Determine the speaker
             speaker_npc = get_npc_name(current_face_npc)
@@ -935,6 +1046,7 @@ def extract_say_lines(func):
                     'has_var': has_var,
                     'addsv_labels': addsv_labels,
                     'var_info': say_var_info,
+                    'text_variants': text_variants,
                     'is_book': is_book,
                     'speaker': seg_speaker,
                     'speaker_func_id': current_face_npc,

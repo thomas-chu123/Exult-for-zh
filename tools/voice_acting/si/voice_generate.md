@@ -140,12 +140,19 @@ python tools/voice_acting/si/generate_companion_voices.py \
 
 ## 為 SI 所有可辨識的 NPC 生成固定台詞
 
-[全 NPC 腳本](generate_all_npc_voices.py) 讀取 SI 的 NPC 與頭像編號，擷取各 NPC 的主對話及可由頭像辨識的共用函式台詞。預覽會列出 NPC slug、段數、檔名和原文，並統計未能歸屬、動態變數或其他被排除的台詞。書本函式、無法確定說話者的台詞和含動態變數的台詞需另外處理。
+[全 NPC 腳本](generate_all_npc_voices.py) 讀取 SI 的 NPC、頭像編號及 usecode 呼叫關係，擷取各 NPC 的主對話、可由頭像辨識的共用函式台詞，以及可由固定字串候選完全展開的有限變體。不同變體使用文字雜湊後綴，遊戲可按實際句子查找。含價格、商品名等無法靜態列舉的值仍會略過；預覽會統計有限變體、共用函式、未能歸屬及其他排除項目。
 
 ```bash
 si_usecode="$HOME/games/U7-dual/Ultima_7_SI/patch/usecode.zh"
 python tools/voice_acting/si/generate_all_npc_voices.py \
   --usecode "$si_usecode" --dry-run
+```
+
+要把新抽取的固定變體增量加入既有輸出，保留已完成的 WAV 並只生成新增檔案，可加 `--merge-existing`。模型、語言、參考音和 casting 必須與既有 manifest 相同。
+
+```bash
+python tools/voice_acting/si/generate_all_npc_voices.py \
+  --usecode "$si_usecode" --backend cuda --merge-existing
 ```
 
 預設從 `voice/si/reference_candidates/` 按 NPC slug 尋找同名參考音，例如 `iolo` 讀 `iolo_ref.wav` 和 `transcripts.json` 的 `iolo.ref_text`。要改用較早的三位聲線，將 `--refs` 指向 `voice/si/reference_candidates_old/`，再以 `--casting` 將 NPC 指派至 `iolo_legacy`、`dupre_legacy`、`gwenno_legacy`。要共用主要候選聲線，可用 `--casting` 指定 JSON 物件，例如 `{"marsten": "dupre"}`。以預覽列出的 slug 為準。要快速試作，也可明確加 `--fallback-ref dupre`，讓沒有指定聲線的 NPC 暫用 Dupre 的參考；工程驗收後再按類型分配聲線。
