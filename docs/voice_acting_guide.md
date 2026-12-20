@@ -56,9 +56,10 @@ Exult 支援為遊戲對話加入語音功能。語音系統會在 NPC 說話時
 
 當 NPC 說話時，系統依以下順序嘗試播放語音：
 
-1. **封裝檔（pack）**：先從 `<lang>_voices.pak` 中搜尋（avatar → NPC → generic）
+1. **封裝檔（pack）**：先從 `<lang>_voices.pak` 中搜尋（avatar → 目前說話者 NPC → 對話 caller NPC → generic）
 2. **各別目錄檔案**：若封裝檔中找不到，再到 `<PATCH>/voice_acting/<lang>/` 目錄下搜尋：
-   - NPC 專屬語音（`009a_12df_0_npc286.ogg`）
+   - 目前說話者 NPC 專屬語音（`009a_12df_0_npc286.ogg`）
+   - 若不存在，再查對話 caller NPC 的專屬語音
    - 通用語音（`009a_12df_0.ogg`）
    - 若以上皆無，切換到 `second_source/` 子目錄再次嘗試
 3. **跨語言備援**：若目前語言目錄都找不到，嘗試另一語言的目錄（重複上述流程）

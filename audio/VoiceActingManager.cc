@@ -434,7 +434,7 @@ static string get_avatar_voice_suffix() {
 
 /*
  *  Play voice acting for conversation text.
- *  Tries NPC-specific file first, then falls back to generic:
+ *  Tries speaker-specific, conversation-caller-specific, then generic:
  *    0. <funcID>_<offset_key>_<segment>_avatar_<male|female>  (Avatar only)
  *    1. <funcID>_<offset_key>_<segment>_npc<N>  (per-NPC voice)
  *    2. <funcID>_<offset_key>_<segment>         (generic fallback)
@@ -511,17 +511,26 @@ bool VoiceActingManager::play_for_conversation(
 
 	// Try packed archive first.
 	if (use_packed) {
-		// Build candidate names in order: avatar → NPC → generic.
+		// Build candidate names in order: avatar → speaker NPC → caller NPC → generic.
 		std::vector<std::string> candidates;
 		const int speaker_abs_pack = speaker_npc < 0 ? -speaker_npc : speaker_npc;
 		const bool avatar_pack = speaker_abs_pack == 356
 								|| (speaker_npc == 0 && caller_npc == 0);
+		const int caller_abs_pack = caller_npc < 0 ? -caller_npc : caller_npc;
 		if (avatar_pack) {
 			candidates.push_back(base + get_avatar_voice_suffix());
 		}
 		if (speaker_npc != 0) {
 			char npc_suffix[16];
 			std::snprintf(npc_suffix, sizeof(npc_suffix), "_npc%d", speaker_abs_pack);
+			candidates.push_back(base + npc_suffix);
+		}
+		// Some usecode lines keep the conversation caller as their static
+		// speaker, while the face tracker still names a companion or Avatar.
+		// Preserve the visible speaker's priority, then try the caller's clip.
+		if (!avatar_pack && caller_npc != 0 && caller_abs_pack != speaker_abs_pack) {
+			char npc_suffix[16];
+			std::snprintf(npc_suffix, sizeof(npc_suffix), "_npc%d", caller_abs_pack);
 			candidates.push_back(base + npc_suffix);
 		}
 		candidates.push_back(base);  // generic fallback
@@ -573,6 +582,19 @@ bool VoiceActingManager::play_for_conversation(
 			} else {
 				filename = base + npc_suffix + ".wav";
 			}
+		}
+	}
+	// If the current face has no matching clip, try the NPC that originated
+	// the conversation. The generated all-NPC batch is keyed to that caller
+	// for many shared usecode functions.
+	const int caller_abs = caller_npc < 0 ? -caller_npc : caller_npc;
+	if (!exists && !avatar_speaker && caller_npc != 0
+		&& caller_abs != speaker_abs) {
+		char npc_suffix[16];
+		std::snprintf(npc_suffix, sizeof(npc_suffix), "_npc%d", caller_abs);
+		exists = find_voice_file(base + npc_suffix, path);
+		if (exists) {
+			filename = path.substr(path.find_last_of("/\\") + 1);
 		}
 	}
 
