@@ -83,8 +83,17 @@ def is_farewell_text(text):
     ))
 
 
+def is_honorific_text(text):
+    """Recognize dialogue variants whose finite choice is a form of address."""
+    text = _decode_usecode_text(text).casefold()
+    return any(term in text for term in (
+        "女士", "先生", "小姐", "大人", "閣下", "阁下", "聖者", "圣者",
+        "milady", "my lady", "sir", "madam", "miss", "master avatar",
+    ))
+
+
 def is_target_finite_variant(row, variants):
-    """Keep fixed inquiry choices and finite farewell templates only."""
+    """Keep fixed inquiry choices, farewells, and forms of address."""
     option_groups = row.get("finite_var_options") or []
     question_marks = ("?", "？")
     is_inquiry_choice = bool(option_groups) and all(
@@ -95,7 +104,10 @@ def is_target_finite_variant(row, variants):
         for options in option_groups
     )
     is_farewell = any(is_farewell_text(text) for text in [row["text"], *variants])
-    return is_inquiry_choice or is_farewell
+    is_honorific = bool(option_groups) and any(
+        is_honorific_text(text) for text in [row["text"], *variants]
+    )
+    return is_inquiry_choice or is_farewell or is_honorific
 
 
 def _decode_usecode_text(text):
@@ -187,7 +199,9 @@ def dialogue_jobs(data, all_npcs=False):
                 skipped["unresolved_speaker_rows"] += 1
                 continue
             if all_npcs and function_id not in npc_functions:
-                if not is_target_finite_variant(row, texts) and not is_farewell_text(row["text"]):
+                if (not is_target_finite_variant(row, texts)
+                        and not is_farewell_text(row["text"])
+                        and not is_honorific_text(row["text"])):
                     skipped["shared_out_of_scope_rows"] += 1
                     continue
                 skipped["shared_function_rows"] += 1
