@@ -527,7 +527,7 @@ def analyze_variables(func):
     return var_labels
 
 
-def trace_variable_sources(func):
+def trace_variable_sources(func, finite_returns=None):
     """
     Trace all instructions to determine what each local variable can contain.
 
@@ -640,7 +640,11 @@ def trace_variable_sources(func):
             extern_idx = params[0]
             if extern_idx < len(externs):
                 ext_func = externs[extern_idx]
-                if ext_func == 0x908:
+                if finite_returns and ext_func in finite_returns:
+                    tos_type = 'string_options'
+                    tos_value = finite_returns[ext_func]
+                    tos_label = None
+                elif ext_func == 0x908:
                     tos_type = 'label'
                     tos_value = None
                     tos_label = '<PLAYER_NAME>'
@@ -861,12 +865,15 @@ def finite_string_options(var_sources, var_idx):
 
 def finite_text_variants(accum, var_sources, limit=64):
     """Expand a say template only when every addsv has finite string sources."""
+    # Multiple reads of the same local in a line share one choice.
+    slots = {}
     choices = []
     for typ, value, text in accum:
-        if typ == 'addsv':
+        if typ == 'addsv' and value not in slots:
             options = finite_string_options(var_sources, value)
             if options is None:
                 return None
+            slots[value] = len(choices)
             choices.append(options)
     if not choices:
         return None
@@ -880,9 +887,8 @@ def finite_text_variants(accum, var_sources, limit=64):
     variants = []
     def visit(index, selected):
         if index == len(choices):
-            selected_iter = iter(selected)
-            parts = [text if typ == 'addsi' else next(selected_iter)
-                     for typ, _value, text in accum]
+            parts = [text if typ == 'addsi' else selected[slots[value]]
+                     for typ, value, text in accum]
             rendered = ''.join(parts).strip().strip('「」')
             if rendered and rendered not in variants:
                 variants.append(rendered)
@@ -911,7 +917,7 @@ def detect_book_mode(func):
     return False
 
 
-def extract_say_lines(func):
+def extract_say_lines(func, finite_returns=None):
     """
     Extract all say-string lines from a function by tracing addsi/addsv -> say
     sequences linearly. Tracks show_npc_face (calli 0003) calls to determine
@@ -950,7 +956,7 @@ def extract_say_lines(func):
     var_labels = analyze_variables(func)
 
     # Trace all variable sources for runtime resolution
-    var_sources = trace_variable_sources(func)
+    var_sources = trace_variable_sources(func, finite_returns)
 
     for addr, raw_bytes, name, params, comment in func['instructions']:
         if name == 'pushi' and params:

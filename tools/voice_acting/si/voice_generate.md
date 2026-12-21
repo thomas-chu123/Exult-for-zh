@@ -148,7 +148,7 @@ python tools/voice_acting/si/generate_all_npc_voices.py \
   --usecode "$si_usecode" --dry-run
 ```
 
-要把固定詢價候選和共用函式告別台詞增量加入既有輸出，保留已完成的 WAV 並只生成這些目標檔案，可加 `--merge-existing --targeted-fixes-only`。模型、語言和 backend 必須與既有 manifest 相同；既有 casting 會沿用。沒有參考音的 NPC 預設會停止；若要先產生其餘有 casting 的台詞，可加 `--skip-unassigned`。
+使用 `--merge-existing --targeted-fixes-only` 可增量補齊詢價、告別及稱謂台詞。產生器會讀取 SI 函式 `0x0954` 的兩個字串回傳值（大人、女士），同一句重複使用同一變數時會沿用相同稱謂。每個版本各需一個完整的 WAV，已完成的檔案會跳過。模型、語言和 backend 必須與既有 manifest 相同，既有 casting 會沿用。沒有參考音的 NPC 預設會停止，可加 `--skip-unassigned` 跳過。
 
 ```bash
 python tools/voice_acting/si/generate_all_npc_voices.py \
@@ -190,3 +190,20 @@ HF_HUB_OFFLINE=1 python tools/voice_acting/si/generate_npc_voice_candidates.py \
 | `all_npcs_cuda/zh/` | 全 NPC 台詞主輸出；包含 `companions_full` 的 523 段和目前 CUDA 試作 | 可續跑；混合後端來源見 `supplemental_sources.json` |
 | `all_npcs_cuda/alternates/companions/zh/` | 舊 `companions/` 的 137 段台詞 | 保留不同舊參考音生成的替代版本 |
 | `party_subset/` | 重新單獨生成夥伴台詞時的輸出目錄 | 獨立於全 NPC 批次 |
+
+### SI 全 NPC 補錄與檢查
+
+`auto_messenger`、`butler`、`jail_02`、`jail_03`、`prison2` 預設共用中年男性聲線 `group_middle_male_serious`。腳本以 ffprobe 讀取 `voice/refs/group_middle_male_serious_zh_ref.ogg` 的逐字稿，再以 ffmpeg 暫時轉成 24 kHz 單聲道 WAV。既有 manifest 的配音指派優先於預設值。
+
+在專案根目錄執行預覽，再啟動 CUDA 補錄。若先前的生成程序仍在寫入同一目錄，等它結束再啟動，避免兩個程序同時更新 manifest。
+
+```bash
+bash tools/voice_acting/si/run_final_batch.sh --dry-run
+bash tools/voice_acting/si/run_final_batch.sh
+```
+
+腳本使用專案的 `.venv/bin/python`、`$HOME/games/U7-dual/Ultima_7_SI/patch/usecode.zh` 與 `voice/si/all_npcs_cuda`。可透過 `SI_PYTHON`、`SI_USECODE`、`SI_OUTPUT` 覆寫。使用 `--casting 檔名.json` 指定缺少的聲線，或用 `--limit 10` 限制本輪生成量。
+
+`--final-batch` 同時處理普通台詞、可解析的有限變體、獨立段落及共用函式。對經過 `0x0992` 選人的插話，會為可能的隊友預先生成多個版本，實際遊戲未必會用到每個版本。無法解析的動態參數仍可能缺音。重跑會跳過有效的 WAV 並續補清單中未完成的工作。
+
+生成後自動寫入輸出目錄上一層的 `coverage.csv`。先檢查 `wav` 與 `log,uncovered`，再確認 `review` 的未歸屬候選。腳本不會更新 ZIP 或部署遊戲檔案。

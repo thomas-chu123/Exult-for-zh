@@ -6,12 +6,14 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import wave
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import disassemble_usecode as usecode
+import final_batch as batch
 
 MODELS = {
     "mlx": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
@@ -19,7 +21,32 @@ MODELS = {
 }
 SI_HEADERS = Path(__file__).resolve().parents[3] / "content/sifixes/src/header/si"
 LANGUAGE = "chinese"
-REFERENCE_ALIASES = {"d_byrin": "byrin"}
+MIDDLE_MALE = "group_middle_male_serious"
+REFERENCE_ALIASES = {
+    "d_byrin": "byrin",
+    "auto_messenger": MIDDLE_MALE,
+    "butler": MIDDLE_MALE,
+    "jail_02": MIDDLE_MALE,
+    "jail_03": MIDDLE_MALE,
+    "prison2": MIDDLE_MALE,
+}
+
+
+def middle_male_reference(directory):
+    """Use the shared Chinese Ogg and its embedded Qwen transcript."""
+    source = Path(__file__).resolve().parents[3] / "voice/refs" / f"{MIDDLE_MALE}_zh_ref.ogg"
+    audio = Path(directory) / f"{MIDDLE_MALE}_ref.wav"
+    text = subprocess.check_output([
+        "ffprobe", "-v", "error", "-select_streams", "a:0",
+        "-show_entries", "stream_tags=comment", "-of", "default=nw=1:nk=1", str(source),
+    ], text=True, encoding="utf-8").strip()
+    subprocess.run([
+        "ffmpeg", "-nostdin", "-v", "error", "-i", str(source),
+        "-ac", "1", "-ar", "24000", "-c:a", "pcm_s16le", str(audio),
+    ], check=True)
+    if not text or not valid_wav(audio):
+        raise ValueError(f"Invalid shared reference or missing transcript: {source}")
+    return {"name": MIDDLE_MALE, "audio": audio, "text": text}
 
 
 def si_companions():
@@ -117,7 +144,22 @@ def _decode_usecode_text(text):
         return text
 
 
-def dialogue_jobs(data, all_npcs=False):
+def si_finite_returns(functions):
+    """Read the two literal returns of SI's is_pc_female() address helper."""
+    helper = functions.get(0x0954)
+    if not helper:
+        return {}
+    code = helper["instructions"]
+    if ([op[2] for op in code] != [
+            "callis", "pushi", "cmpeq", "jne", "pushs", "retv", "pushs", "retv"]
+            or code[0][3] != [0x6F, 0] or code[1][3] != [0]
+            or code[3][3] != [code[6][0]]):
+        return {}
+    options = [helper["strings"].get(code[i][3][0]) for i in (4, 6)]
+    return {0x0954: options} if all(options) else {}
+
+
+def dialogue_jobs(data, all_npcs=False, final_batch=False):
     if all_npcs:
         npcs, faces = si_speakers()
         # NPC IDs >= 256 can appear in face calls, but their derived
@@ -149,6 +191,7 @@ def dialogue_jobs(data, all_npcs=False):
         for fid, body, extended in records
     }
     callers_of = usecode.build_caller_map(disassembled) if all_npcs else {}
+    finite_returns = si_finite_returns(disassembled)
 
     def caller_npc_numbers(function_id, visiting=None):
         """Find NPC-owned callers for shared helper functions."""
@@ -164,6 +207,11 @@ def dialogue_jobs(data, all_npcs=False):
             found_numbers.update(caller_npc_numbers(caller_id, visiting.copy()))
         return found_numbers
 
+    if final_batch:
+        for job in batch.interjections(disassembled, finite_returns, npcs, si_companions()):
+            jobs[job["filename"]] = job
+        skipped["interjection_candidates"] = len(jobs)
+
     for function_id, _body, _extended in records:
         if not all_npcs and function_id not in npc_functions:
             continue
@@ -171,19 +219,19 @@ def dialogue_jobs(data, all_npcs=False):
         function = si_dialogue_function(disassembled[function_id])
         if function is None:
             continue
-        for row in usecode.extract_say_lines(function):
+        for row in usecode.extract_say_lines(function, finite_returns):
             texts = [row["text"]]
             has_variant_key = False
             if row["has_var"]:
-                variants = row.get("text_variants")
+                variants = batch.segments(row) if final_batch else row.get("text_variants")
                 if not variants:
                     skipped["dynamic_rows"] += 1
                     continue
-                if not is_target_finite_variant(row, variants):
+                if not final_batch and not is_target_finite_variant(row, variants):
                     skipped["finite_out_of_scope_rows"] += 1
                     continue
                 texts = variants
-                has_variant_key = True
+                has_variant_key = not (final_batch and row["total_segments"] > 1 and "<" not in row["text"])
                 skipped["expanded_finite_rows"] += 1
                 skipped["expanded_finite_variants"] += len(variants)
             speaker = row["speaker_func_id"]
@@ -202,8 +250,17 @@ def dialogue_jobs(data, all_npcs=False):
                 if (not is_target_finite_variant(row, texts)
                         and not is_farewell_text(row["text"])
                         and not is_honorific_text(row["text"])):
-                    skipped["shared_out_of_scope_rows"] += 1
-                    continue
+                    if not final_batch:
+                        skipped["shared_out_of_scope_rows"] += 1
+                        continue
+                    # Avoid multiplying ambiguous indirect callers across the graph.
+                    if speaker == function_id and len(numbers) > 1:
+                        numbers &= {npc_functions[f] for f in callers_of.get(function_id, ())
+                                    if f in npc_functions}
+                    if not numbers or (speaker != function_id and speaker - 0x400 not in npcs
+                                       and speaker not in faces):
+                        skipped["ambiguous_shared_rows"] += 1
+                        continue
                 skipped["shared_function_rows"] += 1
             offset_key = usecode._norm_offset_key(row["offset_key"])
             if not re.fullmatch(r"[0-9a-f]+(?:_[0-9a-f]+)*", offset_key):
@@ -212,21 +269,19 @@ def dialogue_jobs(data, all_npcs=False):
             for number in sorted(numbers):
                 for text in texts:
                     try:
-                        text = text.encode("latin-1").decode("utf-8").strip().strip("「」")
+                        raw_text = text.encode("latin-1").decode("utf-8")
+                        text = raw_text.strip().strip("「」")
                     except UnicodeError:
                         skipped["invalid_text_rows"] += 1
                         continue
+                    if final_batch and "*" in text:
+                        text = text.replace("*", " ").strip()
                     if not text or re.search(r"[<>~*]", text):
                         skipped["invalid_text_rows"] += 1
                         continue
                     variant_suffix = ""
                     if has_variant_key:
-                        # Match VoiceActingManager's 32-bit FNV-1a variant key.
-                        digest_value = 2166136261
-                        for byte in text.encode("utf-8"):
-                            digest_value = ((digest_value ^ byte) * 16777619) & 0xffffffff
-                        digest = f"{digest_value:08x}"
-                        variant_suffix = f"_v{digest}"
+                        variant_suffix = batch.suffix(raw_text if final_batch else text)
                     filename = f"{function_id:04x}_{offset_key}_{row['segment']}{variant_suffix}_npc{number}.wav"
                     job = {"npc": npcs[number], "text": text, "filename": filename}
                     if has_variant_key:
@@ -329,6 +384,11 @@ def generate(render, jobs, refs, output, limit):
 
 
 def main(all_npcs=False):
+    with tempfile.TemporaryDirectory(prefix="si-refs-") as directory:
+        run_generator(all_npcs, directory)
+
+
+def run_generator(all_npcs, directory):
     description = "Render fixed Serpent Isle dialogue for all identifiable NPCs." if all_npcs else __doc__
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--usecode", type=Path, required=True)
@@ -350,12 +410,16 @@ def main(all_npcs=False):
                         help="With --merge-existing, generate only finite variants and shared-function attributions")
     parser.add_argument("--skip-unassigned", action="store_true",
                         help="Skip selected NPCs that have no matching reference voice")
+    parser.add_argument("--final-batch", action="store_true",
+                        help="Include shared dialogue, segmented lines and SI party interjections")
     args = parser.parse_args()
+    if args.final_batch and (not all_npcs or args.targeted_fixes_only or not args.merge_existing):
+        parser.error("--final-batch requires all NPCs and --merge-existing without --targeted-fixes-only")
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
 
     data = args.usecode.read_bytes()
-    jobs, skipped = dialogue_jobs(data, all_npcs=all_npcs)
+    jobs, skipped = dialogue_jobs(data, all_npcs=all_npcs, final_batch=args.final_batch)
     if args.targeted_fixes_only:
         if not args.merge_existing:
             parser.error("--targeted-fixes-only requires --merge-existing")
@@ -379,7 +443,15 @@ def main(all_npcs=False):
             existing_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
             parser.error(f"cannot read existing manifest: {exc}")
-    if args.dry_run:
+    if args.final_batch and existing_manifest:
+        if existing_manifest["source_sha256"] != hashlib.sha256(data).hexdigest():
+            parser.error("final batch needs the same usecode as the existing manifest")
+        # Resume earlier jobs even if their extraction rule has since changed.
+        names = {job["filename"] for job in jobs}
+        jobs.extend(job for job in existing_manifest["jobs"] if job["filename"] not in names
+                    and not valid_wav(args.output / "zh" / job["filename"]))
+        counts = Counter(job["npc"] for job in jobs)
+    if args.dry_run and not args.final_batch:
         for job in jobs:
             print(f"{job['filename']} {job['text']}")
         return
@@ -412,7 +484,7 @@ def main(all_npcs=False):
         ref = casting.get(name) or (existing_manifest or {}).get("casting", {}).get(name)
         if ref is None:
             alias = REFERENCE_ALIASES.get(name)
-            if alias in transcripts:
+            if alias in transcripts or alias == MIDDLE_MALE:
                 ref = alias
         if ref is None:
             ref = name if name in transcripts or not all_npcs else args.fallback_ref
@@ -430,8 +502,17 @@ def main(all_npcs=False):
     if not jobs:
         parser.error("no candidate dialogue found after reference filtering")
 
+    if args.final_batch and missing:
+        print("Skipped unassigned NPCs:", ", ".join(missing))
     refs = {}
     for ref in sorted(set(assignments.values())):
+        if ref == MIDDLE_MALE and ref not in transcripts:
+            try:
+                refs[ref] = middle_male_reference(directory)
+            except (OSError, subprocess.CalledProcessError, ValueError) as exc:
+                parser.error(f"cannot prepare {ref} with ffmpeg/ffprobe: {exc}")
+            print(f"{ref}: {', '.join(sorted(n for n, r in assignments.items() if r == ref))}")
+            continue
         if not re.fullmatch(r"[a-zA-Z0-9_-]+", ref):
             parser.error(f"invalid reference name: {ref!r}")
         audio = args.refs / f"{ref}_ref.wav"
@@ -444,6 +525,14 @@ def main(all_npcs=False):
         if not valid_wav(audio):
             parser.error(f"missing or invalid 24 kHz mono PCM reference WAV: {audio}")
         refs[ref] = {"name": ref, "audio": audio, "text": text}
+
+    if args.final_batch and args.dry_run:
+        pending = [j for j in jobs if not valid_wav(args.output / "zh" / j["filename"])]
+        print(f"Pending: {len(pending)}, unassigned NPCs: {missing}")
+        print("Pending by source:", dict(Counter(j.get("speaker_source", "npc") for j in pending)))
+        for job in pending:
+            print(f"{job['filename']} {job['text']}")
+        return
 
     from zhconv import convert
 

@@ -31,7 +31,7 @@ def main():
         parser.error(f"{patch / 'usecode.zh'} differs from the script used to generate these clips")
 
     filenames = [job["filename"] for job in manifest["jobs"]]
-    pattern = r"[0-9a-f]{4,}_(?:[0-9a-f]+_)+[0-9]+_npc[1-9][0-9]*\.wav"
+    pattern = r"[0-9a-f]{4,}_(?:[0-9a-f]+_)+[0-9]+(?:_v[0-9a-f]{8})?_npc[1-9][0-9]*\.wav"
     if len(filenames) != len(set(filenames)) or any(not re.fullmatch(pattern, name) for name in filenames):
         parser.error("the manifest contains duplicate or invalid WAV filenames")
 
