@@ -98,10 +98,10 @@ labelFunc0488_0167:
 	UI_remove_npc_face(0xFF7A);
 	UI_show_npc_face(0xFF78, 0x0000);
 labelFunc0488_0198:
-	UI_add_answer(["職業", "海盜巢穴"]);
+	UI_add_answer(["Robin 的職業", "海盜巢穴"]);
 	UI_remove_answer("Robin");
 labelFunc0488_01AC:
-	case "職業" attend labelFunc0488_01E8:
+	case "Robin 的職業" attend labelFunc0488_01E8:
 	message("「賭博是 Robin 賺錢的方式。但他花了很多時間談論不列顛王，你甚至會以為他是皇室成員還是什麼的！」");
 	say();
 	if (!var0002) goto labelFunc0488_01E1;
@@ -113,7 +113,7 @@ labelFunc0488_01AC:
 	UI_remove_npc_face(0xFF7A);
 	UI_show_npc_face(0xFF78, 0x0000);
 labelFunc0488_01E1:
-	UI_remove_answer("職業");
+	UI_remove_answer("Robin 的職業");
 labelFunc0488_01E8:
 	case "海盜巢穴" attend labelFunc0488_0208:
 	message("「我們上次在那裡遇到了一些不幸。遊戲廳的『先生』得知了 Robin 少爺的作弊系統，讓他輸掉了很多黃金。」");

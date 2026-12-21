@@ -63,14 +63,14 @@ labelFunc0486_00D3:
 	case "職業" attend labelFunc0486_00E6:
 	message("「我父親，一位受人尊敬的貴族——為了不玷污他的名聲，我就不提他的名字了——他不承認我是他的合法子嗣，並與我斷絕了關係。但他確實教會了我謀生的職業。」");
 	say();
-	UI_add_answer("職業");
+	UI_add_answer("謀生方式");
 labelFunc0486_00E6:
-	case "職業" attend labelFunc0486_00FF:
+	case "謀生方式" attend labelFunc0486_00FF:
 	message("「哎呀，當然是那個最迷人、最受人尊敬的職業，");
 	message(var0000);
 	message("。那就是在賭局中贏錢。」");
 	say();
-	UI_remove_answer("職業");
+	UI_remove_answer("謀生方式");
 labelFunc0486_00FF:
 	case "New Magincia" attend labelFunc0486_0125:
 	message("「我不是本地人。在與賭場老闆發生爭執後，我和我的同僚們不得不迅速離開海盜巢穴 (Buccaneer's Den)。那也是一段艱辛的航程。」");

@@ -407,14 +407,14 @@ labelFunc0402_05F0:
 	case "卷軸" attend labelFunc0402_060E:
 	message("「我不確定是不是同一個，但我一兩天前好像看到父親拿著一個跟那個一模一樣的卷軸。我知道他在為某人製作特別的東西。我相當肯定是他在鐵匠鋪裡做的。」");
 	say();
-	UI_add_answer("鐵匠鋪");
+	UI_add_answer("店鋪位置");
 	UI_remove_answer("卷軸");
 	var0005 = true;
 labelFunc0402_060E:
-	case "鐵匠鋪" attend labelFunc0402_0621:
+	case "店鋪位置" attend labelFunc0402_0621:
 	message("「它在城鎮的西南角。」");
 	say();
-	UI_remove_answer("鐵匠鋪");
+	UI_remove_answer("店鋪位置");
 labelFunc0402_0621:
 	case "Inamo" attend labelFunc0402_0634:
 	message("「他是個非常好的石像鬼。他幫了父親很多忙，還在馬廄裡幫忙做事。我想不通為什麼會有人想要殺他！」");

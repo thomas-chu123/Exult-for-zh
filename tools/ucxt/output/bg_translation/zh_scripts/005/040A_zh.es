@@ -114,7 +114,7 @@ labelFunc040A_0148:
 	UI_add_answer("隱士");
 labelFunc040A_0168:
 	if (!var0017) goto labelFunc040A_0175;
-	UI_add_answer("黏怪");
+	UI_add_answer("史萊姆");
 labelFunc040A_0175:
 	if (!var0018) goto labelFunc040A_0182;
 	UI_add_answer("狐狸");
@@ -413,10 +413,10 @@ labelFunc040A_062A:
 	say();
 	message("「森林裡也有很好的獵物：狐狸之類的。」");
 	say();
-	UI_add_answer(["史萊姆", "狐狸", "鳥身女妖 (harpies)", "蜜蜂"]);
+	UI_add_answer(["史萊姆", "狐狸", "鳥身女妖", "蜜蜂"]);
 labelFunc040A_0654:
-	case "鳥身女妖 (harpies)" attend labelFunc040A_0674:
-	UI_remove_answer("鳥身女妖 (harpies)");
+	case "鳥身女妖" attend labelFunc040A_0674:
+	UI_remove_answer("鳥身女妖");
 	if (!var0019) goto labelFunc040A_0670;
 	message("「鳥身女妖！準備戰鬥！我們立刻殺了牠們！」");
 	say();

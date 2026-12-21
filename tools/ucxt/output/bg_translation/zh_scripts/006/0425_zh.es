@@ -140,12 +140,12 @@ labelFunc0425_020B:
 	say();
 labelFunc0425_020F:
 	UI_remove_answer("狂歡");
-	UI_add_answer("狂歡");
+	UI_add_answer("狂歡活動");
 labelFunc0425_021D:
-	case "狂歡" attend labelFunc0425_0230:
+	case "狂歡活動" attend labelFunc0425_0230:
 	message("Lucy 笑了。「狂歡！唱歌！跳舞！吃東西！喝酒！在一個可以讓人停下來享受生活的地方和時刻！我看得出來，你已經很久沒有品嚐不列顛尼亞生活中簡單的樂趣了！」");
 	say();
-	UI_remove_answer("狂歡");
+	UI_remove_answer("狂歡活動");
 labelFunc0425_0230:
 	case "聖者旅團" attend labelFunc0425_0249:
 	message("「他們是當地受歡迎的合唱團。我相信你會喜歡他們的，");

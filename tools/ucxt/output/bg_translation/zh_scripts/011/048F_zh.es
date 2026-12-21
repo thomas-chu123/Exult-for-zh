@@ -214,14 +214,14 @@ labelFunc048F_030A:
 	if (!(!var0005)) goto labelFunc048F_032B;
 	UI_add_answer("Caine");
 labelFunc048F_032B:
-	UI_add_answer("配方");
+	UI_add_answer("調製方法");
 	var000B = true;
 	var000C = true;
 labelFunc048F_033A:
-	case "配方" attend labelFunc048F_035B:
+	case "調製方法" attend labelFunc048F_035B:
 	message("「那只是幾種材料的簡單混合。它本來應該會起作用的。」她瞇起了眼睛。~~「我想是我們那位鎮長， Forsythe ，把事情搞砸了！」");
 	say();
-	UI_remove_answer("配方");
+	UI_remove_answer("調製方法");
 	if (!(!var0003)) goto labelFunc048F_035B;
 	UI_add_answer("鎮長");
 labelFunc048F_035B:
