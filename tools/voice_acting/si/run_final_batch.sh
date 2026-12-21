@@ -18,19 +18,24 @@ for si_log in voice/si/voice_acting_log.csv "$(dirname "$si_usecode")/voice_acti
         si_logs+=(--log "$si_log")
     fi
 done
-"$si_python" -u "$si_tools/generate_all_npc_voices.py" \
-    --usecode "$si_usecode" --backend cuda --output "$si_output" \
-    --merge-existing --final-batch --skip-unassigned "$@"
-publish=1
-for si_arg in "$@"; do
-    case "$si_arg" in
-        --dry-run|--help|-h) exit 0 ;;
-        --limit|--limit=*) publish=0 ;;
-    esac
-done
-if [[ $publish == 1 ]]; then
-    "$si_python" "$si_tools/package_voices.py" --usecode "$si_usecode" --output "$si_output"
-fi
-"$si_python" "$si_tools/audit_si_voices.py" --final-batch \
-    --usecode "$si_usecode" --output "$si_output" "${si_logs[@]}" \
-    --report "$si_output/../coverage.csv"
+# Parse the entire sequence before generation starts. An in-place edit during
+# a long render must not change the shell commands read after it finishes.
+run_si_batch() {
+    local publish=1 si_arg
+    "$si_python" -u "$si_tools/generate_all_npc_voices.py" \
+        --usecode "$si_usecode" --backend cuda --output "$si_output" \
+        --merge-existing --final-batch --skip-unassigned "$@"
+    for si_arg in "$@"; do
+        case "$si_arg" in
+            --dry-run|--help|-h) return 0 ;;
+            --limit|--limit=*) publish=0 ;;
+        esac
+    done
+    if [[ $publish == 1 ]]; then
+        "$si_python" "$si_tools/package_voices.py" --usecode "$si_usecode" --output "$si_output"
+    fi
+    "$si_python" "$si_tools/audit_si_voices.py" --final-batch \
+        --usecode "$si_usecode" --output "$si_output" "${si_logs[@]}" \
+        --report "$si_output/../coverage.csv"
+}
+run_si_batch "$@"; exit $?
