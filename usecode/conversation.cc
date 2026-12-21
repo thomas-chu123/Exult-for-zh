@@ -40,6 +40,7 @@
 #include "useval.h"
 #include <algorithm>
 #include <cstring>
+#include <utility>
 
 using std::size_t;
 using std::string;
@@ -690,6 +691,23 @@ void Conversation::clear_text_pending() {
 }
 
 namespace {
+// A bilingual choice can have separate @...@ delimiters on each line.
+void strip_choice_delimiters(std::string& text) {
+	size_t start = 0;
+	while (start < text.size()) {
+		size_t end = text.find('\n', start);
+		if (end == std::string::npos) {
+			end = text.size();
+		}
+		if (end - start >= 2 && text[start] == '@' && text[end - 1] == '@') {
+			text.erase(end - 1, 1);
+			text.erase(start, 1);
+			end -= 2;
+		}
+		start = end + 1;
+	}
+}
+
 // # of rendered rows for a choice: 1 + count of embedded '\n'.
 int choice_line_count(const char* choice) {
 	int lines = 1;
@@ -755,25 +773,25 @@ void Conversation::show_avatar_choices(int num_choices, char** choices) {
 	// In zh/dual text mode the question rows must render with the CJK TTF
 	// font at the dialogue size (font_size_dialog), even if a given choice
 	// is pure English, so the options scale with the font setting.
-	if (BilingualManager::get().is_zh_text()) {
+	const bool zh_text = BilingualManager::get().is_zh_text();
+	if (zh_text) {
 		has_chinese = true;
 	}
-	// Dual-mode answers are merged "ZH\nEN" templates that may carry
-	// <PLAYER_NAME>/<HONORIFIC>/<VAR>-style tokens baked in at generation
-	// time; resolve them here so the avatar's questions match the rest of
-	// the bilingual dialogue.
+	// Measure and paint the same display copies. Keep the original answers
+	// intact for usecode comparisons.
 	std::vector<std::string> resolved_choices;
 	std::vector<char*>       resolved_ptrs;
-	if (BilingualManager::get().is_zh_text()) {
-		resolved_choices.reserve(num_choices);
-		resolved_ptrs.reserve(num_choices);
-		for (int i = 0; i < num_choices; i++) {
-			resolved_choices.push_back(
-					choices[i] ? resolve_dialogue_tokens(choices[i]) : std::string());
-			resolved_ptrs.push_back(resolved_choices.back().data());
+	resolved_choices.reserve(num_choices);
+	resolved_ptrs.reserve(num_choices);
+	for (int i = 0; i < num_choices; i++) {
+		auto& display = resolved_choices.emplace_back(choices[i] ? choices[i] : "");
+		strip_choice_delimiters(display);
+		if (zh_text) {
+			display = resolve_dialogue_tokens(std::move(display));
 		}
-		choices = resolved_ptrs.data();    // local param copy; vectors outlive use
+		resolved_ptrs.push_back(display.data());
 	}
+	choices = resolved_ptrs.data();
 	struct AvatarChoicesFontAdjuster {
 		AvatarChoicesFontAdjuster() {
 			Font::is_painting_avatar_choices = true;
