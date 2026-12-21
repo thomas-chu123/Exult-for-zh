@@ -224,6 +224,12 @@ def dialogue_jobs(data, all_npcs=False, final_batch=False):
             has_variant_key = False
             if row["has_var"]:
                 variants = batch.segments(row) if final_batch else row.get("text_variants")
+                if not variants and final_batch:
+                    key = usecode._norm_offset_key(row["offset_key"])
+                    base = f"{function_id:04x}_{key}_{row['segment']}"
+                    for job in batch.reviewed_dialogue(base, _decode_usecode_text(row["text"]), npcs):
+                        jobs[job["filename"]] = job
+                        skipped["reviewed_variants"] += 1
                 if not variants:
                     skipped["dynamic_rows"] += 1
                     continue

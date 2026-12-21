@@ -92,3 +92,25 @@ def interjections(functions, returns, npcs, companions):
                         yield {"filename": filename, "npc": npcs[number],
                                "text": text.strip().strip("@「」"), "finite_variant": True,
                                "speaker_source": "interjection"}
+
+
+def reviewed_dialogue(base, template, npcs):
+    """Only substitute reviewed SI shop values, keyed by both script and offset."""
+    if base == "043e_92_9f_0" and template == "「歡迎，<VAR>。我能為你提供什麼服務？」":
+        # Player names are arbitrary. Leave the name in subtitles only.
+        yield {"filename": base + "_npc62.wav", "npc": npcs[62],
+               "text": "歡迎。我能為你提供什麼服務？", "speaker_source": "reviewed"}
+        return
+    prices = {
+        "0842_145_168_0": ("「鎮上最好的皮甲一套要 <VAR> 蒙里他利幣！」", "75"),
+        "0842_3dc_3f6_0": ("「啊，只要低廉的 <VAR> 蒙里他利幣，我就能賣你一把好鏟子。」", "40"),
+        "0842_56b_5a2_1ab_0": ("「我的肉乾保存完好，可以放好幾個月，<VAR>。兩條我的價格是 <VAR> 蒙里他利幣。」", "6"),
+        "0844_76c_711_0": ("「如果你認為我會接受這種荒謬的出價，那你一定是瘋了！維持我先前的價格，<VAR> 蒙里他利幣。」", "6"),
+    }
+    if base not in prices or prices[base][0] != template:
+        return
+    line = template.replace("<VAR> 蒙里他利幣", prices[base][1] + " 蒙里他利幣")
+    for title in (["女士", "先生"] if "<VAR>" in line else [""]):
+        text = line.replace("<VAR>", title)
+        yield {"filename": base + suffix(text) + "_npc68.wav", "npc": npcs[68],
+               "text": text[1:-1], "finite_variant": True, "speaker_source": "reviewed"}

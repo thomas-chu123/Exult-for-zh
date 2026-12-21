@@ -206,4 +206,19 @@ bash tools/voice_acting/si/run_final_batch.sh
 
 `--final-batch` 同時處理普通台詞、可解析的有限變體、獨立段落及共用函式。對經過 `0x0992` 選人的插話，會為可能的隊友預先生成多個版本，實際遊戲未必會用到每個版本。無法解析的動態參數仍可能缺音。重跑會跳過有效的 WAV 並續補清單中未完成的工作。
 
-生成後自動寫入輸出目錄上一層的 `coverage.csv`。先檢查 `wav` 與 `log,uncovered`，再確認 `review` 的未歸屬候選。腳本不會更新 ZIP 或部署遊戲檔案。
+生成後自動寫入輸出目錄上一層的 `coverage.csv`。先檢查 `wav` 與 `log,uncovered`，再確認 `review` 的未歸屬候選。完整批次會先驗證並更新 ZIP，再稽核。指定 `--limit` 只補錄和稽核。兩種模式都不會直接安裝到遊戲。
+
+### 發行與驗證
+
+完整批次會以同一份 `usecode.zh` 驗證 manifest，逐一檢查 24 kHz 單聲道 16-bit PCM 音檔，產生只含 `zh/*.wav` 的暫存 ZIP，檢查檔案清單和 CRC 後才替換 `zh.zip`。舊 ZIP 若有清單以外的項目會停止，請先備份確認。Linux 有 `flock` 時，同一輸出目錄只允許一個批次執行。
+
+若只需重建壓縮檔，在專案根目錄執行下列指令。補錄期間可加 `--partial` 產生階段性快照，正式發行時請省略該參數。
+
+```bash
+.venv/bin/python tools/voice_acting/si/package_voices.py --usecode "$HOME/games/U7-dual/Ultima_7_SI/patch/usecode.zh"
+python3 -m pytest -q tools/voice_acting/si/test_voice_release.py tools/voice_acting/test_gen_dual_usecode.py
+```
+
+測試需要 C++17 編譯器。發行前核對 `coverage.csv` 的 `wav`、`zip` 與 `log` 列。清單完整度與實際遊戲的動態對白覆蓋率應分開檢查。玩家姓名保留於字幕，歡迎詞配音省略姓名。已核對的商店報價採用完整台詞比對，金額改變時不會沿用舊報價。
+
+Windows 主程式發行可執行 `./deploy.ps1 -Dist 'D:\Game\Ultima7_VO_1.1'` 或設定 `EXULT_DIST`。只打包已備妥的目錄時加 `-ArchiveOnly`。腳本會排除 STATIC、gamedat、存檔、記錄、環境設定與備份檔，7-Zip 測試通過後才會發布新檔。SI 的 `zh.zip` 獨立發行，解壓至 `Ultima_7_SI/patch/voice_acting/`。本機安裝前可先以 `deploy_companion_voices.py --dry-run` 檢查既有 PAK 與 Ogg 優先權。

@@ -21,6 +21,7 @@
 #endif
 
 #include "VoiceActingManager.h"
+#include "VoiceLookup.h"
 
 #include "Audio.h"
 #include "actors.h"
@@ -46,37 +47,6 @@ std::string  VoiceActingManager::idx_path;
 std::vector<VoiceActingManager::VoicePackedEntry> VoiceActingManager::index;
 std::ifstream VoiceActingManager::pak_stream;
 static std::string packed_lang;  // language currently loaded in packed index
-
-/*
- *  Return a stable key for finite addsv variants. The generator hashes the
- *  same UTF-8 text after stripping the outer Chinese quote marks.
- */
-static string voice_variant_suffix(const char* text) {
-	string value = text ? text : "";
-	while (!value.empty() && (value.front() == ' ' || value.front() == '\t'
-							 || value.front() == '\r' || value.front() == '\n')) {
-		value.erase(value.begin());
-	}
-	while (!value.empty() && (value.back() == ' ' || value.back() == '\t'
-							 || value.back() == '\r' || value.back() == '\n')) {
-		value.pop_back();
-	}
-	static const string open_quote  = "\xE3\x80\x8C";
-	static const string close_quote = "\xE3\x80\x8D";
-	while (value.size() >= open_quote.size() + close_quote.size()
-		   && value.compare(0, open_quote.size(), open_quote) == 0
-		   && value.compare(value.size() - close_quote.size(), close_quote.size(), close_quote) == 0) {
-		value.erase(value.size() - close_quote.size());
-		value.erase(0, open_quote.size());
-	}
-	std::uint32_t hash = 2166136261u;
-	for (unsigned char c : value) {
-		hash = (hash ^ c) * 16777619u;
-	}
-	char suffix[16];
-	std::snprintf(suffix, sizeof(suffix), "_v%08x", hash);
-	return suffix;
-}
 
 std::ofstream VoiceActingManager::log_file;
 std::string   VoiceActingManager::session_id;
@@ -540,48 +510,8 @@ bool VoiceActingManager::play_for_conversation(
 				 << ", offset " << offset_key << ", segment " << segment << std::endl;
 		}
 	}
-	const string variant_base = base + voice_variant_suffix(text);
-
-	// Try packed archive first.
+	const auto candidates = voice_lookup::candidates(base, text, speaker_npc, caller_npc, get_avatar_voice_suffix());
 	if (use_packed) {
-		// Build candidate names in order: avatar → speaker NPC → caller NPC → generic.
-		std::vector<std::string> candidates;
-		const int speaker_abs_pack = speaker_npc < 0 ? -speaker_npc : speaker_npc;
-		const bool avatar_pack = speaker_abs_pack == 356
-								|| (speaker_npc == 0 && caller_npc == 0);
-		const int caller_abs_pack = caller_npc < 0 ? -caller_npc : caller_npc;
-		if (avatar_pack) {
-			candidates.push_back(variant_base + get_avatar_voice_suffix());
-		}
-		if (speaker_npc != 0) {
-			char npc_suffix[16];
-			std::snprintf(npc_suffix, sizeof(npc_suffix), "_npc%d", speaker_abs_pack);
-			candidates.push_back(variant_base + npc_suffix);
-		}
-		if (!avatar_pack && caller_npc != 0 && caller_abs_pack != speaker_abs_pack) {
-			char npc_suffix[16];
-			std::snprintf(npc_suffix, sizeof(npc_suffix), "_npc%d", caller_abs_pack);
-			candidates.push_back(variant_base + npc_suffix);
-		}
-		candidates.push_back(variant_base);
-		if (avatar_pack) {
-			candidates.push_back(base + get_avatar_voice_suffix());
-		}
-		if (speaker_npc != 0) {
-			char npc_suffix[16];
-			std::snprintf(npc_suffix, sizeof(npc_suffix), "_npc%d", speaker_abs_pack);
-			candidates.push_back(base + npc_suffix);
-		}
-		// Some usecode lines keep the conversation caller as their static
-		// speaker, while the face tracker still names a companion or Avatar.
-		// Preserve the visible speaker's priority, then try the caller's clip.
-		if (!avatar_pack && caller_npc != 0 && caller_abs_pack != speaker_abs_pack) {
-			char npc_suffix[16];
-			std::snprintf(npc_suffix, sizeof(npc_suffix), "_npc%d", caller_abs_pack);
-			candidates.push_back(base + npc_suffix);
-		}
-		candidates.push_back(base);  // generic fallback
-
 		for (const auto& candidate : candidates) {
 			std::vector<char> pak_data;
 			if (find_in_pak(candidate, pak_data)) {
@@ -601,69 +531,14 @@ bool VoiceActingManager::play_for_conversation(
 		// All candidates failed in packed archive — fall through to file search.
 	}
 
-	// Try NPC-specific file first (using absolute NPC number).
-	string filename;
+	string filename = base + ".wav";
 	string path;
-	bool   exists = false;
-	const int speaker_abs = speaker_npc < 0 ? -speaker_npc : speaker_npc;
-	const bool avatar_speaker = speaker_abs == 356
-								|| (speaker_npc == 0 && caller_npc == 0);
-
-	if (avatar_speaker) {
-		const string avatar_suffix = get_avatar_voice_suffix();
-		exists = find_voice_file(variant_base + avatar_suffix, path);
-		if (!exists) {
-			exists = find_voice_file(base + avatar_suffix, path);
-		}
-		if (exists) {
+	bool exists = false;
+	for (const auto& candidate : candidates) {
+		if (find_voice_file(candidate, path)) {
 			filename = path.substr(path.find_last_of("/\\") + 1);
-		}
-	}
-	if (speaker_npc != 0) {
-		char npc_suffix[16];
-		std::snprintf(npc_suffix, sizeof(npc_suffix), "_npc%d",
-					  speaker_abs);
-		if (!exists) {
-			exists = find_voice_file(variant_base + npc_suffix, path);
-			if (!exists) {
-				exists = find_voice_file(base + npc_suffix, path);
-			}
-			if (exists) {
-				// Reflect the actual extension resolved (.ogg or .wav) in the
-				// log, so auditing can distinguish compressed vs. raw builds.
-				filename = path.substr(path.find_last_of("/\\") + 1);
-			} else {
-				filename = base + npc_suffix + ".wav";
-			}
-		}
-	}
-	// If the current face has no matching clip, try the NPC that originated
-	// the conversation. The generated all-NPC batch is keyed to that caller
-	// for many shared usecode functions.
-	const int caller_abs = caller_npc < 0 ? -caller_npc : caller_npc;
-	if (!exists && !avatar_speaker && caller_npc != 0
-		&& caller_abs != speaker_abs) {
-		char npc_suffix[16];
-		std::snprintf(npc_suffix, sizeof(npc_suffix), "_npc%d", caller_abs);
-		exists = find_voice_file(variant_base + npc_suffix, path);
-		if (!exists) {
-			exists = find_voice_file(base + npc_suffix, path);
-		}
-		if (exists) {
-			filename = path.substr(path.find_last_of("/\\") + 1);
-		}
-	}
-
-	// Fall back to generic file.
-	if (!exists) {
-		exists = find_voice_file(variant_base, path);
-		if (!exists) {
-			exists = find_voice_file(base, path);
-		}
-		if (exists) {
-			filename = path.substr(path.find_last_of("/\\") + 1);
-		} else {
-			filename = base + ".wav";
+			exists = true;
+			break;
 		}
 	}
 

@@ -31,6 +31,7 @@ libaudio_la_SOURCES =	\
 	RawAudioSample.h  \
 	VocAudioSample.cc \
 	VocAudioSample.h  \
+	VoiceLookup.h \
 	VoiceActingManager.cc \
 	VoiceActingManager.h  \
 	WavAudioSample.cc \
