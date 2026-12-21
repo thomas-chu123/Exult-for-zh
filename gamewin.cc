@@ -1572,6 +1572,10 @@ void Game_window::read_map() {
  */
 
 void Game_window::reload_usecode() {
+	// Language can change at the main menu, before a game is loaded.
+	if (!usecode) {
+		return;
+	}
 	// In zh/dual text mode the active machine (gwin->usecode) is a bilingual
 	// machine (usecode_zh / usecode_dual). Reload it from its own source file
 	// so the gameplay-language branch below doesn't clobber it with the
