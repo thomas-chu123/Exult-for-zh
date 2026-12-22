@@ -83,17 +83,33 @@ def si_speakers():
 
 def si_dialogue_function(function):
     instructions = []
+    slots = {}
+    speaker_changes = {}
     for address, raw, opcode, args, comment in function["instructions"]:
         if opcode in ("calli", "callis") and args:
             intrinsic = args[0]
             if intrinsic in (0x6A, 0xCD):  # SI book mode
                 return None
+            # Preserve explicit SI portrait slots before normalizing to BG calls.
+            # Only an immediate pushi establishes a known NPC or slot.
+            previous = instructions[-1] if instructions else None
+            value = previous[3][0] if previous and previous[2] == "pushi" else None
+            if intrinsic in (5, 6):
+                slots[intrinsic - 5] = value
+            elif intrinsic in (7, 8):
+                slots.pop(intrinsic - 7, None)
+                if len(slots) == 1:
+                    speaker_changes[address] = next(iter(slots.values()))
+            elif intrinsic == 9 and value in slots:
+                speaker_changes[address] = slots[value]
+            elif intrinsic in (3, 4):
+                slots.clear()  # Automatic placement or removal by shape.
             if intrinsic in (3, 5, 6):
                 opcode, args = "calli", (3, *args[1:])
             elif intrinsic in (4, 7, 8):
                 opcode, args = "calli", (4, *args[1:])
         instructions.append((address, raw, opcode, args, comment))
-    return {**function, "instructions": instructions}
+    return {**function, "instructions": instructions, "speaker_changes": speaker_changes}
 
 
 def is_farewell_text(text):

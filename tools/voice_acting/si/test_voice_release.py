@@ -94,3 +94,26 @@ def test_reviewed_lines():
         "043e_92_9f_0", "「歡迎，<VAR>。我能為你提供什麼服務？」", npcs)
     assert welcome["filename"] == "043e_92_9f_0_npc62.wav"
     assert "<VAR>" not in welcome["text"]
+
+
+@pytest.mark.parametrize("resume", [
+    [("pushi", [0]), ("calli", [9, 1])],  # Select the host while Dupre remains visible.
+    [("calli", [8, 0])],  # Remove the guest portrait.
+])
+def test_si_interjection_returns_to_host(resume):
+    ops = [
+        ("pushi", [0]), ("pushi", [-69]), ("calli", [5, 2]),
+        ("pushi", [0]), ("pushi", [-1]), ("calli", [6, 2]),
+        ("pushi", [1]), ("calli", [9, 1]),
+        ("addsi", [0xa76]), ("say", []),
+        *resume,
+        ("addsi", [0xaaa]), ("say", []),
+        ("addsi", [0xb0e]), ("say", []),
+    ]
+    function = generator.si_dialogue_function({
+        "id": 0x445, "externs": [],
+        "strings": {0xa76: "Guest", 0xaaa: "Host", 0xb0e: "Host again"},
+        "instructions": [(i, b"", op, args, "") for i, (op, args) in enumerate(ops)],
+    })
+    rows = generator.usecode.extract_say_lines(function)
+    assert [row["speaker_func_id"] for row in rows] == [0x401, 0x445, 0x445]

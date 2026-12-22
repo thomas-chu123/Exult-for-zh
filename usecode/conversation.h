@@ -25,6 +25,7 @@
 
 #include <array>
 #include <deque>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -56,7 +57,8 @@ public:
 	}
 
 	void init_faces();
-	void show_face(int shape, int frame, int slot = -1);
+	void show_face(int shape, int frame, int slot = -1, std::optional<int> speaker = std::nullopt);
+	std::optional<int> get_voice_speaker() const;
 	void change_face_frame(int frame, int slot);
 	void remove_face(int shape);
 	void remove_slot_face(int slot);    // SI.

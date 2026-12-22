@@ -58,7 +58,7 @@ class Npc_face_info {
 public:
 	ShapeID shape;
 	int     face_num;    // NPC's face shape #.
-	// int frame;
+	std::optional<int> voice_speaker;    // NPC identity may differ from the portrait shape.
 	bool text_pending;    // Text has been written, but user
 	//   has not yet been prompted.
 	bool     no_show_face;        // Whether this specific face should be hidden
@@ -268,7 +268,7 @@ void Conversation::set_face_rect(Npc_face_info* info, Npc_face_info* prev, int s
  *  If shape < 0, an empty space is shown.
  */
 
-void Conversation::show_face(int shape, int frame, int slot) {
+void Conversation::show_face(int shape, int frame, int slot, std::optional<int> speaker) {
 	// Clamp out-of-range slots (-1 = find a free spot); face_info has only
 	// two entries and an OOB index here would be a write past the array.
 	if (slot < -1 || slot >= static_cast<int>(face_info.size())) {
@@ -317,6 +317,7 @@ void Conversation::show_face(int shape, int frame, int slot) {
 		face_info[slot] = info;
 		set_face_rect(info, prev, screenw, screenh);
 	}
+	info->voice_speaker = speaker;
 	gwin->get_win()->set_clip(0, 0, screenw, screenh);
 	paint_faces();    // Paint all faces.
 	if (touchui != nullptr) {
@@ -329,6 +330,13 @@ void Conversation::show_face(int shape, int frame, int slot) {
 		ShortcutBar_gump::HideGump();
 	}
 	gwin->get_win()->clear_clip();
+}
+
+std::optional<int> Conversation::get_voice_speaker() const {
+	if (static_cast<unsigned>(last_face_shown) >= face_info.size() || !face_info[last_face_shown]) {
+		return std::nullopt;
+	}
+	return face_info[last_face_shown]->voice_speaker;
 }
 
 /*
@@ -517,6 +525,7 @@ void Conversation::show_npc_message(const char* msg) {
 	// tail cleanup calls init_faces() and wipes the conversation's face
 	// state; without restoring it, this message's text (and the portrait)
 	// would silently disappear even though the voice plays.
+	const auto saved_speaker = get_voice_speaker();
 	const int  saved_last_face = last_face_shown;
 	int        saved_shape_num = -1;
 	int        saved_frame     = 0;
@@ -550,7 +559,7 @@ void Conversation::show_npc_message(const char* msg) {
 		// A reentrant callback cleared the face during the sprite wait.
 		// Restore the speaker's portrait so the dialogue still displays.
 		if (saved_shape_num >= 0) {
-			show_face(saved_shape_num, saved_frame, -1);
+			show_face(saved_shape_num, saved_frame, -1, saved_speaker);
 		}
 		if (static_cast<unsigned>(last_face_shown) >= face_info.size() || !face_info[last_face_shown]) {
 			return;

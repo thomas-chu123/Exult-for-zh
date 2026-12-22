@@ -626,11 +626,8 @@ void Usecode_internal::say_string() {
 			}
 		}
 	}
-	// Use the current face NPC as the speaker (tracks show_npc_face calls).
-	// Falls back to caller_npc if no face has been set.
-	const int voice_speaker_npc = voice_current_face_npc != VOICE_NO_FACE
-	                            ? voice_current_face_npc
-	                            : voice_caller_npc;
+	// SI can switch speakers by selecting a slot without showing a new face.
+	const int voice_speaker_npc = conv->get_voice_speaker().value_or(voice_caller_npc);
 
 	// Build the offset key from the voice_string_trace. Includes addsi
 	// entries from the current function plus pushs entries from caller
@@ -807,11 +804,11 @@ void Usecode_internal::show_npc_face(
 	int       frame = arg2.get_int_value();
 	const int shape = get_face_shape(arg1, npc, frame);
 
-	// Track the current face NPC for voice acting matching.
+	std::optional<int> speaker;
 	if (npc && npc->get_npc_num() > 0) {
-		voice_current_face_npc = npc->get_npc_num();
+		speaker = npc->get_npc_num();
 	} else if (arg1.is_int()) {
-		voice_current_face_npc = arg1.get_int_value();
+		speaker = arg1.get_int_value();
 	}
 
 	if (shape < 0) {
@@ -835,7 +832,7 @@ void Usecode_internal::show_npc_face(
 		init_conversation();    // jsf-Added 4/20/01 for SI-Lydia.
 	}
 	gwin->paint_dirty();
-	conv->show_face(shape, frame, slot);
+	conv->show_face(shape, frame, slot, speaker);
 	//	user_choice = 0;     // Seems like a good idea.
 	// Also seems to create a conversation bug in Test of Love :-(
 }

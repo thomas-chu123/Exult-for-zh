@@ -950,6 +950,7 @@ def extract_say_lines(func, finite_returns=None):
         default_face_npc = func['id']
 
     current_face_npc = default_face_npc
+    speaker_changes = func.get('speaker_changes', {})
     last_pushi_values = []
 
     # Analyze variables to label player name, pronouns, etc.
@@ -959,7 +960,10 @@ def extract_say_lines(func, finite_returns=None):
     var_sources = trace_variable_sources(func, finite_returns)
 
     for addr, raw_bytes, name, params, comment in func['instructions']:
-        if name == 'pushi' and params:
+        if speaker_changes.get(addr) is not None:
+            npc_num = speaker_changes[addr]
+            current_face_npc = 0x400 + abs(npc_num) if npc_num < 0 else npc_num
+        elif name == 'pushi' and params:
             last_pushi_values.append(params[0])
             if len(last_pushi_values) > 4:
                 last_pushi_values.pop(0)

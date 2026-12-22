@@ -94,8 +94,6 @@ class Usecode_internal : public Usecode_machine {
 	static constexpr int VOICE_TRACE_ADDSV      = -1;             // Marker for variable insertion.
 	static constexpr int VOICE_TRACE_PUSHS_FLAG = 0x40000000;     // Flag: entry is from a pushs trace.
 	std::vector<std::pair<int, int>> voice_string_trace;  // (func_id, offset/raw) pairs.
-	static constexpr int VOICE_NO_FACE = -999;          // Sentinel: no face has been set yet.
-	int                  voice_current_face_npc = VOICE_NO_FACE; // NPC whose face is currently shown (via show_npc_face).
 
 	int        telekenesis_fun = -1;              // For next Usecode call from spell.
 
